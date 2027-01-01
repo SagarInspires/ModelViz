@@ -33,12 +33,17 @@ def collapse_to_stage_overview(ir: ModelIR, *, max_nodes: int = 16) -> ModelIR:
         return node.name
 
     raw_keys: dict[str, str] = {n.id: raw_stage_key(n) for n in ir.nodes}
+    io_ids = {n.id for n in ir.nodes if n.op_type in {"input", "output"}}
     resolved_keys: dict[str, str] = {}
     for n in ir.nodes:
         if n.group or n.op_type in {"input", "output"}:
             resolved_keys[n.id] = raw_keys[n.id]
         else:
-            preds = [resolved_keys.get(e.source, raw_keys.get(e.source, "")) for e in incoming_by_node.get(n.id, ())]
+            preds = [
+                resolved_keys.get(e.source, raw_keys.get(e.source, ""))
+                for e in incoming_by_node.get(n.id, ())
+                if e.source not in io_ids
+            ]
             pred_stages = {p for p in preds if p}
             if len(pred_stages) == 1:
                 resolved_keys[n.id] = next(iter(pred_stages))

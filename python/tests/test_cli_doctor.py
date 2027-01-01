@@ -18,7 +18,7 @@ from modelviz.cli import collect_doctor_report
 
 class TestPackagingAndDoctor(unittest.TestCase):
     def test_version_matches_release(self) -> None:
-        self.assertEqual(modelviz.__version__, "0.8.6")
+        self.assertEqual(modelviz.__version__, "0.8.7")
 
     def test_resolve_rust_binary_returns_existing_file(self) -> None:
         path, source = resolve_rust_binary()
@@ -45,7 +45,7 @@ class TestPackagingAndDoctor(unittest.TestCase):
             env={**__import__("os").environ, **env},
         )
         self.assertEqual(v.returncode, 0)
-        self.assertIn("0.8.6", v.stdout)
+        self.assertIn("0.8.7", v.stdout)
 
         d = subprocess.run(
             [sys.executable, "-m", "modelviz", "doctor", "--json"],
