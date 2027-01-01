@@ -1,0 +1,25 @@
+{
+  "name": "GAT-MPNN",
+  "description": "Message passing graph neural network with attention aggregation",
+  "family": "gnn",
+  "summary": {"nodes": 7, "edges": 6, "groups": 1, "total_params": 76170, "trainable_params": 76170, "total_flops": 0, "verified_nodes": 7, "non_verified_nodes": 0},
+  "provenance": {"framework": "modelviz-zoo", "framework_version": "0.1.0", "extraction_mode": "verified_spec", "tool_version": "0.1.0"},
+  "groups": [{"id": "mp", "label": "Message Passing Layers", "parent": null, "role": "block"}],
+  "nodes": [
+    {"id": "in", "name": "Graph (X, E)", "op": "Input", "category": "I/O", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [], "outputs": [{"name":"node_feat","shape":"[1, 64]","dtype":"f32"}], "group": null},
+    {"id": "proj", "name": "Node Embed", "op": "Linear 64→128", "category": "Linear / MLP", "coverage": "verified", "params": {"total": 8320, "trainable": 8320, "shared": false}, "inputs": [], "outputs": [], "group": null},
+    {"id": "mp1", "name": "MPNN Layer 1", "op": "GATConv (agg=attn)", "category": "Graph / MPNN", "coverage": "verified", "params": {"total": 33280, "trainable": 33280, "shared": false}, "inputs": [], "outputs": [], "group": "mp"},
+    {"id": "mp2", "name": "MPNN Layer 2", "op": "GATConv (agg=sum)", "category": "Graph / MPNN", "coverage": "verified", "params": {"total": 33280, "trainable": 33280, "shared": false}, "inputs": [], "outputs": [], "group": "mp"},
+    {"id": "pool", "name": "Global Pool", "op": "MeanPool", "category": "Pooling / Resize", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [], "outputs": [{"name":"g_emb","shape":"[1, 128]","dtype":"f32"}], "group": null},
+    {"id": "head", "name": "Readout", "op": "Linear 128→10", "category": "Linear / MLP", "coverage": "verified", "params": {"total": 1290, "trainable": 1290, "shared": false}, "inputs": [], "outputs": [], "group": null},
+    {"id": "out", "name": "Graph Label", "op": "Output", "category": "I/O", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [], "outputs": [], "group": null}
+  ],
+  "edges": [
+    {"id": "g1", "source": "in", "target": "proj", "kind": "data_flow"},
+    {"id": "g2", "source": "proj", "target": "mp1", "kind": "message_passing"},
+    {"id": "g3", "source": "mp1", "target": "mp2", "kind": "message_passing", "label": "messages"},
+    {"id": "g4", "source": "mp2", "target": "pool", "kind": "data_flow"},
+    {"id": "g5", "source": "pool", "target": "head", "kind": "data_flow"},
+    {"id": "g6", "source": "head", "target": "out", "kind": "data_flow"}
+  ]
+}

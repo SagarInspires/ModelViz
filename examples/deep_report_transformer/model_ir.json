@@ -1,0 +1,352 @@
+{
+  "name": "MiniViTEncoder",
+  "description": "Extracted from PyTorch nn.Module",
+  "family": "transformer",
+  "provenance": {
+    "framework": "pytorch",
+    "framework_version": "2.16.0+cpu",
+    "extraction_mode": "static_fx",
+    "tool_version": "0.2.0"
+  },
+  "groups": [],
+  "nodes": [
+    {
+      "id": "x",
+      "name": "x",
+      "op": "Input",
+      "op_type": "input",
+      "group": null,
+      "coverage": "verified",
+      "params": {
+        "total": 0,
+        "trainable": 0,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "x",
+          "shape": "[1, 16, 64]",
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "id": "ln1",
+      "name": "ln1",
+      "op": "LayerNorm",
+      "op_type": "norm",
+      "group": null,
+      "coverage": "verified",
+      "params": {
+        "total": 128,
+        "trainable": 128,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "ln1",
+          "shape": "[1, 16, 64]",
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "id": "attn",
+      "name": "attn",
+      "op": "MHA (4 heads × 16d)",
+      "op_type": "mha",
+      "group": null,
+      "coverage": "verified",
+      "params": {
+        "total": 16640,
+        "trainable": 16640,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": [],
+      "heads": 4,
+      "head_dim": 16
+    },
+    {
+      "id": "getitem",
+      "name": "getitem",
+      "op": "getitem",
+      "op_type": "custom",
+      "group": null,
+      "coverage": "verified",
+      "params": {
+        "total": 0,
+        "trainable": 0,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "getitem",
+          "shape": "[1, 16, 64]",
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "id": "getitem_1",
+      "name": "getitem",
+      "op": "getitem",
+      "op_type": "custom",
+      "group": null,
+      "coverage": "verified",
+      "params": {
+        "total": 0,
+        "trainable": 0,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "getitem_1",
+          "shape": "[1, 16, 16]",
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "id": "add",
+      "name": "add",
+      "op": "Add (⊕)",
+      "op_type": "add",
+      "group": null,
+      "coverage": "verified",
+      "params": {
+        "total": 0,
+        "trainable": 0,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "add",
+          "shape": "[1, 16, 64]",
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "id": "ln2",
+      "name": "ln2",
+      "op": "LayerNorm",
+      "op_type": "norm",
+      "group": null,
+      "coverage": "verified",
+      "params": {
+        "total": 128,
+        "trainable": 128,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "ln2",
+          "shape": "[1, 16, 64]",
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "id": "fc1",
+      "name": "fc1",
+      "op": "Linear 64→128",
+      "op_type": "linear",
+      "group": null,
+      "coverage": "verified",
+      "params": {
+        "total": 8320,
+        "trainable": 8320,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "fc1",
+          "shape": "[1, 16, 128]",
+          "dtype": "float32"
+        }
+      ],
+      "in_features": 64,
+      "out_features": 128
+    },
+    {
+      "id": "gelu",
+      "name": "gelu",
+      "op": "GELU",
+      "op_type": "activation",
+      "group": null,
+      "coverage": "verified",
+      "params": {
+        "total": 0,
+        "trainable": 0,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "gelu",
+          "shape": "[1, 16, 128]",
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "id": "fc2",
+      "name": "fc2",
+      "op": "Linear 128→64",
+      "op_type": "linear",
+      "group": null,
+      "coverage": "verified",
+      "params": {
+        "total": 8256,
+        "trainable": 8256,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "fc2",
+          "shape": "[1, 16, 64]",
+          "dtype": "float32"
+        }
+      ],
+      "in_features": 128,
+      "out_features": 64
+    },
+    {
+      "id": "add_1",
+      "name": "add",
+      "op": "Add (⊕)",
+      "op_type": "add",
+      "group": null,
+      "coverage": "verified",
+      "params": {
+        "total": 0,
+        "trainable": 0,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "add_1",
+          "shape": "[1, 16, 64]",
+          "dtype": "float32"
+        }
+      ]
+    },
+    {
+      "id": "output",
+      "name": "Output",
+      "op": "Output",
+      "op_type": "output",
+      "group": null,
+      "coverage": "verified",
+      "params": {
+        "total": 0,
+        "trainable": 0,
+        "shared": false
+      },
+      "inputs": [
+        {
+          "name": "output",
+          "shape": "[1, 16, 64]",
+          "dtype": "float32"
+        }
+      ],
+      "outputs": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "x",
+      "target": "ln1",
+      "kind": "data_flow"
+    },
+    {
+      "id": "e2",
+      "source": "ln1",
+      "target": "attn",
+      "kind": "data_flow"
+    },
+    {
+      "id": "e3",
+      "source": "attn",
+      "target": "getitem",
+      "kind": "data_flow"
+    },
+    {
+      "id": "e4",
+      "source": "attn",
+      "target": "getitem_1",
+      "kind": "data_flow"
+    },
+    {
+      "id": "e5",
+      "source": "x",
+      "target": "add",
+      "kind": "residual_skip"
+    },
+    {
+      "id": "e6",
+      "source": "getitem",
+      "target": "add",
+      "kind": "data_flow"
+    },
+    {
+      "id": "e7",
+      "source": "add",
+      "target": "ln2",
+      "kind": "data_flow"
+    },
+    {
+      "id": "e8",
+      "source": "ln2",
+      "target": "fc1",
+      "kind": "data_flow"
+    },
+    {
+      "id": "e9",
+      "source": "fc1",
+      "target": "gelu",
+      "kind": "data_flow"
+    },
+    {
+      "id": "e10",
+      "source": "gelu",
+      "target": "fc2",
+      "kind": "data_flow"
+    },
+    {
+      "id": "e11",
+      "source": "add",
+      "target": "add_1",
+      "kind": "data_flow"
+    },
+    {
+      "id": "e12",
+      "source": "fc2",
+      "target": "add_1",
+      "kind": "residual_skip"
+    },
+    {
+      "id": "e13",
+      "source": "add_1",
+      "target": "output",
+      "kind": "data_flow"
+    }
+  ],
+  "inputs": [
+    "x"
+  ],
+  "outputs": [
+    "output"
+  ]
+}

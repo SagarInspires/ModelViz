@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420">
+  <rect width="880" height="420" fill="#0B1120"/>
+  <text x="36" y="42" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#F1F5F9">Architecture Comparison: ResNet-18 vs ViT-Base Encoder</text>
+  <text x="36" y="64" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">Structural complexity, parameter footprint, compute FLOPs, and IR verification coverage</text>
+  <text x="36" y="134.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#F1F5F9">Graph Nodes</text>
+  <rect x="220.0" y="114.0" width="472.7" height="18" rx="4" fill="#60A5FA"/>
+  <text x="702.7" y="127.5" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#F1F5F9">10</text>
+  <rect x="220.0" y="138.0" width="520.0" height="18" rx="4" fill="#C084FC"/>
+  <text x="750.0" y="151.5" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#F1F5F9">11</text>
+  <text x="36" y="202.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#F1F5F9">Total Parameters</text>
+  <rect x="220.0" y="182.0" width="81.0" height="18" rx="4" fill="#60A5FA"/>
+  <text x="311.0" y="195.5" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#F1F5F9">1.20M</text>
+  <rect x="220.0" y="206.0" width="520.0" height="18" rx="4" fill="#C084FC"/>
+  <text x="750.0" y="219.5" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#F1F5F9">7.68M</text>
+  <text x="36" y="270.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#F1F5F9">Estimated FLOPs</text>
+  <rect x="220.0" y="250.0" width="185.7" height="18" rx="4" fill="#60A5FA"/>
+  <text x="415.7" y="263.5" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#F1F5F9">992.51M</text>
+  <rect x="220.0" y="274.0" width="520.0" height="18" rx="4" fill="#C084FC"/>
+  <text x="750.0" y="287.5" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#F1F5F9">2.78B</text>
+  <text x="36" y="338.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#F1F5F9">Verified Coverage %</text>
+  <rect x="220.0" y="318.0" width="520.0" height="18" rx="4" fill="#60A5FA"/>
+  <text x="750.0" y="331.5" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#F1F5F9">100.0%</text>
+  <rect x="220.0" y="342.0" width="520.0" height="18" rx="4" fill="#C084FC"/>
+  <text x="750.0" y="355.5" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#F1F5F9">100.0%</text>
+  <rect x="36" y="382" width="12" height="12" rx="3" fill="#60A5FA"/>
+  <text x="54" y="392" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#F1F5F9">ResNet-18</text>
+  <rect x="260" y="382" width="12" height="12" rx="3" fill="#C084FC"/>
+  <text x="278" y="392" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#F1F5F9">ViT-Base Encoder</text>
+</svg>

@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4716" height="388" viewBox="0 0 4716.0 388.0" role="img" aria-label="MiniResNet">
+  <defs>
+    <filter id="cardShadow" x="-12%" y="-12%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#020617" flood-opacity="0.52"/>
+    </filter>
+    <pattern id="bgGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#1E293B"/>
+    </pattern>
+    <marker id="arrow-data_flow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arrow-residual_skip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#F472B6"/>
+    </marker>
+    <marker id="arrow-skip_concat" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrow-attention_map" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#C084FC"/>
+    </marker>
+    <marker id="arrow-recurrent_state" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#FB7185"/>
+    </marker>
+    <marker id="arrow-message_passing" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrow-ensemble_vote" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#A3E635"/>
+    </marker>
+    <marker id="arrow-control_flow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#FBBF24"/>
+    </marker>
+  </defs>
+  <rect width="4716.0" height="388.0" fill="#0B1120"/>
+  <rect y="86.0" width="4716.0" height="240.0" fill="url(#bgGrid)"/>
+  <rect width="4716.0" height="86.0" fill="#111827"/>
+  <line x1="0" y1="86.0" x2="4716.0" y2="86.0" stroke="#334155" stroke-width="1"/>
+  <text x="28" y="34" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#F1F5F9">MiniResNet</text>
+  <text x="28" y="56" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">CNN / Residual Network · Extracted from PyTorch nn.Module</text>
+  <rect x="4306.0" y="18" width="88.0" height="48" rx="7" fill="#172033" stroke="#334155" stroke-width="1"/>
+  <text x="4350.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#94A3B8">NODES</text>
+  <text x="4350.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#F1F5F9">22</text>
+  <rect x="4404.0" y="18" width="88.0" height="48" rx="7" fill="#172033" stroke="#334155" stroke-width="1"/>
+  <text x="4448.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#94A3B8">PARAMS</text>
+  <text x="4448.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#F1F5F9">38.4K</text>
+  <rect x="4502.0" y="18" width="88.0" height="48" rx="7" fill="#172033" stroke="#334155" stroke-width="1"/>
+  <text x="4546.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#94A3B8">FLOPS</text>
+  <text x="4546.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#F1F5F9">—</text>
+  <rect x="4600.0" y="18" width="88.0" height="48" rx="7" fill="#172033" stroke="#334155" stroke-width="1"/>
+  <text x="4644.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#94A3B8">VERIFIED</text>
+  <text x="4644.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#F1F5F9">100%</text>
+  <g transform="translate(0.0, 86.0)">
+    <rect x="902.0" y="64.0" width="1426.0" height="140.0" rx="10" fill="rgba(30, 41, 59, 0.55)" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="914.0" y="79.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#94A3B8">block1</text>
+    <rect x="2366.0" y="64.0" width="1426.0" height="140.0" rx="10" fill="rgba(30, 41, 59, 0.55)" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="2378.0" y="79.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#94A3B8">block2</text>
+    <path d="M 180.0 142.0 C 215.1 142.0, 222.9 142.0, 258.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 420.0 142.0 C 455.1 142.0, 462.9 142.0, 498.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 632.0 142.0 C 667.1 142.0, 674.9 142.0, 710.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 844.0 142.0 C 879.1 142.0, 886.9 142.0, 922.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 1084.0 142.0 C 1119.1 142.0, 1126.9 142.0, 1162.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 1296.0 142.0 C 1331.1 142.0, 1338.9 142.0, 1374.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 1508.0 142.0 C 1543.1 142.0, 1550.9 142.0, 1586.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 1748.0 142.0 C 1783.1 142.0, 1790.9 142.0, 1826.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 1893.0 112.0 C 1893.0 70.0, 2067.0 70.0, 2067.0 113.0" fill="none" stroke="#F472B6" stroke-width="2.0" stroke-dasharray="6,4" marker-end="url(#arrow-residual_skip)"/>
+    <path d="M 777.0 112.0 C 777.0 48.0, 2067.0 48.0, 2067.0 113.0" fill="none" stroke="#F472B6" stroke-width="2.0" stroke-dasharray="6,4" marker-end="url(#arrow-residual_skip)"/>
+    <path d="M 2096.0 142.0 C 2131.1 142.0, 2138.9 142.0, 2174.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 2308.0 142.0 C 2343.1 142.0, 2350.9 142.0, 2386.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 2548.0 142.0 C 2583.1 142.0, 2590.9 142.0, 2626.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 2760.0 142.0 C 2795.1 142.0, 2802.9 142.0, 2838.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 2972.0 142.0 C 3007.1 142.0, 3014.9 142.0, 3050.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 3212.0 142.0 C 3247.1 142.0, 3254.9 142.0, 3290.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 3357.0 112.0 C 3357.0 26.0, 3531.0 26.0, 3531.0 113.0" fill="none" stroke="#F472B6" stroke-width="2.0" stroke-dasharray="6,4" marker-end="url(#arrow-residual_skip)"/>
+    <path d="M 2241.0 112.0 C 2241.0 70.0, 3531.0 70.0, 3531.0 113.0" fill="none" stroke="#F472B6" stroke-width="2.0" stroke-dasharray="6,4" marker-end="url(#arrow-residual_skip)"/>
+    <path d="M 3560.0 142.0 C 3595.1 142.0, 3602.9 142.0, 3638.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 3772.0 142.0 C 3807.1 142.0, 3814.9 142.0, 3850.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 3994.0 142.0 C 4029.1 142.0, 4036.9 142.0, 4072.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 4226.0 142.0 C 4261.1 142.0, 4268.9 142.0, 4304.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 4458.0 142.0 C 4493.1 142.0, 4500.9 142.0, 4536.0 142.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <g class="mv-node" data-node-id="x" style="cursor:pointer">
+      <rect x="56.0" y="114.0" width="124.0" height="56.0" rx="28.0" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.8" filter="url(#cardShadow)"/>
+      <text x="118.0" y="138.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#F1F5F9">x</text>
+      <text x="118.0" y="155.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#94A3B8">[1, 3, 64, 64]</text>
+    </g>
+    <g class="mv-node" data-node-id="stem" style="cursor:pointer">
+      <rect x="267.0" y="92.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="262.5" y="96.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="258.0" y="100.0" width="162.0" height="84.0" rx="10" fill="#172033" stroke="#60A5FA" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="259.0" y="101.0" width="160.0" height="22.0" rx="9" fill="#1E3A8A"/>
+      <text x="267.0" y="115.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">stem</text>
+      <text x="267.0" y="139.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">Conv2d k=3x3 s=2 p=1</text>
+      <text x="267.0" y="156.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">[1, 32, 32, 32] · 896 params</text>
+    </g>
+    <g class="mv-node" data-node-id="bn" style="cursor:pointer">
+      <rect x="498.0" y="112.0" width="134.0" height="60.0" rx="10" fill="#172033" stroke="#FBBF24" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="499.0" y="113.0" width="132.0" height="22.0" rx="9" fill="#78350F"/>
+      <text x="507.0" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">bn</text>
+      <text x="507.0" y="151.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">BatchNorm2d</text>
+    </g>
+    <g class="mv-node" data-node-id="relu" style="cursor:pointer">
+      <rect x="710.0" y="112.0" width="134.0" height="60.0" rx="10" fill="#172033" stroke="#FB923C" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="711.0" y="113.0" width="132.0" height="22.0" rx="9" fill="#7C2D12"/>
+      <text x="719.0" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">relu</text>
+      <text x="719.0" y="151.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">ReLU</text>
+    </g>
+    <g class="mv-node" data-node-id="block1_conv1" style="cursor:pointer">
+      <rect x="931.0" y="92.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="926.5" y="96.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="922.0" y="100.0" width="162.0" height="84.0" rx="10" fill="#172033" stroke="#60A5FA" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="923.0" y="101.0" width="160.0" height="22.0" rx="9" fill="#1E3A8A"/>
+      <text x="931.0" y="115.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">block1.conv1</text>
+      <text x="931.0" y="139.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">Conv2d k=3x3 s=1 p=1</text>
+      <text x="931.0" y="156.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">[1, 32, 32, 32] · 9.2K params</text>
+    </g>
+    <g class="mv-node" data-node-id="block1_bn1" style="cursor:pointer">
+      <rect x="1162.0" y="112.0" width="134.0" height="60.0" rx="10" fill="#172033" stroke="#FBBF24" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="1163.0" y="113.0" width="132.0" height="22.0" rx="9" fill="#78350F"/>
+      <text x="1171.0" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">block1.bn1</text>
+      <text x="1171.0" y="151.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">BatchNorm2d</text>
+    </g>
+    <g class="mv-node" data-node-id="block1_relu" style="cursor:pointer">
+      <rect x="1374.0" y="112.0" width="134.0" height="60.0" rx="10" fill="#172033" stroke="#FB923C" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="1375.0" y="113.0" width="132.0" height="22.0" rx="9" fill="#7C2D12"/>
+      <text x="1383.0" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">block1.relu</text>
+      <text x="1383.0" y="151.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">ReLU</text>
+    </g>
+    <g class="mv-node" data-node-id="block1_conv2" style="cursor:pointer">
+      <rect x="1595.0" y="92.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="1590.5" y="96.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="1586.0" y="100.0" width="162.0" height="84.0" rx="10" fill="#172033" stroke="#60A5FA" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="1587.0" y="101.0" width="160.0" height="22.0" rx="9" fill="#1E3A8A"/>
+      <text x="1595.0" y="115.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">block1.conv2</text>
+      <text x="1595.0" y="139.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">Conv2d k=3x3 s=1 p=1</text>
+      <text x="1595.0" y="156.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">[1, 32, 32, 32] · 9.2K params</text>
+    </g>
+    <g class="mv-node" data-node-id="block1_bn2" style="cursor:pointer">
+      <rect x="1826.0" y="112.0" width="134.0" height="60.0" rx="10" fill="#172033" stroke="#FBBF24" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="1827.0" y="113.0" width="132.0" height="22.0" rx="9" fill="#78350F"/>
+      <text x="1835.0" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">block1.bn2</text>
+      <text x="1835.0" y="151.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">BatchNorm2d</text>
+    </g>
+    <g class="mv-node" data-node-id="add" style="cursor:pointer">
+      <circle cx="2067.0" cy="142.0" r="27.8" fill="#831843" stroke="#F472B6" stroke-width="2" filter="url(#cardShadow)"/>
+      <text x="2067.0" y="149.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#F472B6">+</text>
+    </g>
+    <g class="mv-node" data-node-id="block1_relu_1" style="cursor:pointer">
+      <rect x="2174.0" y="112.0" width="134.0" height="60.0" rx="10" fill="#172033" stroke="#FB923C" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="2175.0" y="113.0" width="132.0" height="22.0" rx="9" fill="#7C2D12"/>
+      <text x="2183.0" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">block1.relu</text>
+      <text x="2183.0" y="151.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">ReLU</text>
+    </g>
+    <g class="mv-node" data-node-id="block2_conv1" style="cursor:pointer">
+      <rect x="2395.0" y="92.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="2390.5" y="96.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="2386.0" y="100.0" width="162.0" height="84.0" rx="10" fill="#172033" stroke="#60A5FA" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="2387.0" y="101.0" width="160.0" height="22.0" rx="9" fill="#1E3A8A"/>
+      <text x="2395.0" y="115.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">block2.conv1</text>
+      <text x="2395.0" y="139.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">Conv2d k=3x3 s=1 p=1</text>
+      <text x="2395.0" y="156.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">[1, 32, 32, 32] · 9.2K params</text>
+    </g>
+    <g class="mv-node" data-node-id="block2_bn1" style="cursor:pointer">
+      <rect x="2626.0" y="112.0" width="134.0" height="60.0" rx="10" fill="#172033" stroke="#FBBF24" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="2627.0" y="113.0" width="132.0" height="22.0" rx="9" fill="#78350F"/>
+      <text x="2635.0" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">block2.bn1</text>
+      <text x="2635.0" y="151.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">BatchNorm2d</text>
+    </g>
+    <g class="mv-node" data-node-id="block2_relu" style="cursor:pointer">
+      <rect x="2838.0" y="112.0" width="134.0" height="60.0" rx="10" fill="#172033" stroke="#FB923C" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="2839.0" y="113.0" width="132.0" height="22.0" rx="9" fill="#7C2D12"/>
+      <text x="2847.0" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">block2.relu</text>
+      <text x="2847.0" y="151.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">ReLU</text>
+    </g>
+    <g class="mv-node" data-node-id="block2_conv2" style="cursor:pointer">
+      <rect x="3059.0" y="92.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="3054.5" y="96.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="3050.0" y="100.0" width="162.0" height="84.0" rx="10" fill="#172033" stroke="#60A5FA" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="3051.0" y="101.0" width="160.0" height="22.0" rx="9" fill="#1E3A8A"/>
+      <text x="3059.0" y="115.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">block2.conv2</text>
+      <text x="3059.0" y="139.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">Conv2d k=3x3 s=1 p=1</text>
+      <text x="3059.0" y="156.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">[1, 32, 32, 32] · 9.2K params</text>
+    </g>
+    <g class="mv-node" data-node-id="block2_bn2" style="cursor:pointer">
+      <rect x="3290.0" y="112.0" width="134.0" height="60.0" rx="10" fill="#172033" stroke="#FBBF24" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="3291.0" y="113.0" width="132.0" height="22.0" rx="9" fill="#78350F"/>
+      <text x="3299.0" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">block2.bn2</text>
+      <text x="3299.0" y="151.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">BatchNorm2d</text>
+    </g>
+    <g class="mv-node" data-node-id="add_1" style="cursor:pointer">
+      <circle cx="3531.0" cy="142.0" r="27.8" fill="#831843" stroke="#F472B6" stroke-width="2" filter="url(#cardShadow)"/>
+      <text x="3531.0" y="149.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#F472B6">+</text>
+    </g>
+    <g class="mv-node" data-node-id="block2_relu_1" style="cursor:pointer">
+      <rect x="3638.0" y="112.0" width="134.0" height="60.0" rx="10" fill="#172033" stroke="#FB923C" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="3639.0" y="113.0" width="132.0" height="22.0" rx="9" fill="#7C2D12"/>
+      <text x="3647.0" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">block2.relu</text>
+      <text x="3647.0" y="151.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">ReLU</text>
+    </g>
+    <g class="mv-node" data-node-id="pool" style="cursor:pointer">
+      <rect x="3850.0" y="108.0" width="144.0" height="68.0" rx="10" fill="#172033" stroke="#2DD4BF" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="3851.0" y="109.0" width="142.0" height="22.0" rx="9" fill="#134E4A"/>
+      <text x="3859.0" y="123.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">pool</text>
+      <text x="3859.0" y="147.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">AdaptiveAvgPool2d</text>
+      <text x="3859.0" y="164.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">[1, 32, 1, 1]</text>
+    </g>
+    <g class="mv-node" data-node-id="flatten" style="cursor:pointer">
+      <rect x="4072.0" y="105.0" width="154.0" height="74.0" rx="10" fill="#172033" stroke="#F472B6" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="4073.0" y="106.0" width="152.0" height="22.0" rx="9" fill="#831843"/>
+      <text x="4081.0" y="120.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">flatten</text>
+      <text x="4081.0" y="144.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">Flatten</text>
+      <text x="4081.0" y="161.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">[1, 32]</text>
+    </g>
+    <g class="mv-node" data-node-id="fc" style="cursor:pointer">
+      <rect x="4304.0" y="105.0" width="154.0" height="74.0" rx="10" fill="#172033" stroke="#34D399" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="4305.0" y="106.0" width="152.0" height="22.0" rx="9" fill="#064E3B"/>
+      <text x="4313.0" y="120.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">fc</text>
+      <text x="4313.0" y="144.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">Linear 32→10</text>
+      <text x="4313.0" y="161.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">[1, 10] · 330 params</text>
+    </g>
+    <g class="mv-node" data-node-id="output" style="cursor:pointer">
+      <rect x="4536.0" y="114.0" width="124.0" height="56.0" rx="28.0" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.8" filter="url(#cardShadow)"/>
+      <text x="4598.0" y="138.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#F1F5F9">Output</text>
+      <text x="4598.0" y="155.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#94A3B8">[1, 10]</text>
+    </g>
+  </g>
+  <line x1="0" y1="326.0" x2="4716.0" y2="326.0" stroke="#334155" stroke-width="1"/>
+  <rect y="326.0" width="4716.0" height="62.0" fill="#111827"/>
+  <rect x="28.0" y="341.0" width="11" height="11" rx="2.5" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="44.0" y="350.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">I/O</text>
+  <rect x="74.6" y="341.0" width="11" height="11" rx="2.5" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="90.6" y="350.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">Convolution</text>
+  <rect x="170.8" y="341.0" width="11" height="11" rx="2.5" fill="#78350F" stroke="#FBBF24" stroke-width="1.4"/>
+  <text x="186.8" y="350.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">Normalization</text>
+  <rect x="279.4" y="341.0" width="11" height="11" rx="2.5" fill="#7C2D12" stroke="#FB923C" stroke-width="1.4"/>
+  <text x="295.4" y="350.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">Activation</text>
+  <rect x="369.4" y="341.0" width="11" height="11" rx="2.5" fill="#831843" stroke="#F472B6" stroke-width="1.4"/>
+  <text x="385.4" y="350.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">Structural / Merge</text>
+  <rect x="509.0" y="341.0" width="11" height="11" rx="2.5" fill="#134E4A" stroke="#2DD4BF" stroke-width="1.4"/>
+  <text x="525.0" y="350.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">Pooling / Resize</text>
+  <rect x="636.2" y="341.0" width="11" height="11" rx="2.5" fill="#064E3B" stroke="#34D399" stroke-width="1.4"/>
+  <text x="652.2" y="350.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">Linear / MLP</text>
+  <text x="4688.0" y="372.0" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#94A3B8">Generated by ModelViz v0.1.0 · pytorch (static_fx)</text>
+</svg>

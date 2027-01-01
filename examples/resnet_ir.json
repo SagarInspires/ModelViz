@@ -1,0 +1,33 @@
+{
+  "name": "ResNet-18",
+  "description": "ImageNet classification backbone with residual skip connections",
+  "family": "cnn",
+  "summary": {"nodes": 10, "edges": 11, "groups": 4, "total_params": 1196072, "trainable_params": 1196072, "total_flops": 992512000, "verified_nodes": 10, "non_verified_nodes": 0},
+  "provenance": {"framework": "modelviz-zoo", "framework_version": "0.1.0", "extraction_mode": "verified_spec", "tool_version": "0.1.0"},
+  "groups": [{"id": "stem", "label": "Stem", "parent": null, "role": "stem"}, {"id": "stage1", "label": "Stage 1 · 64ch", "parent": null, "role": "block"}, {"id": "stage2", "label": "Stage 2 · 128ch", "parent": null, "role": "block"}, {"id": "head", "label": "Classifier Head", "parent": null, "role": "head"}],
+  "nodes": [
+    {"id": "input", "name": "Input Image", "op": "Input", "category": "I/O", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [], "outputs": [{"name":"x","shape":"[1, 3, 224, 224]","dtype":"f32"}], "group": null},
+    {"id": "conv1", "name": "Conv1 + BN + ReLU", "op": "Conv2d k=7x7 s=2 p=3", "category": "Convolution", "coverage": "verified", "params": {"total": 9536, "trainable": 9536, "shared": false}, "inputs": [], "outputs": [{"name":"c1","shape":"[1, 64, 112, 112]","dtype":"f32"}], "group": "stem"},
+    {"id": "pool1", "name": "MaxPool", "op": "MaxPool2d 3×3", "category": "Pooling / Resize", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [], "outputs": [{"name":"p1","shape":"[1, 64, 56, 56]","dtype":"f32"}], "group": "stem"},
+    {"id": "s1_b1", "name": "BasicBlock 1", "op": "Conv3×3 ×2", "category": "Convolution", "coverage": "verified", "params": {"total": 147968, "trainable": 147968, "shared": false}, "inputs": [], "outputs": [{"name":"s1","shape":"[1, 64, 56, 56]","dtype":"f32"}], "group": "stage1"},
+    {"id": "s1_add", "name": "Add", "op": "Add (⊕)", "category": "Structural / Merge", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [], "outputs": [{"name":"s1_out","shape":"[1, 64, 56, 56]","dtype":"f32"}], "group": "stage1"},
+    {"id": "s2_b1", "name": "BasicBlock 2", "op": "Conv3×3 (s=2)", "category": "Convolution", "coverage": "verified", "params": {"total": 525568, "trainable": 525568, "shared": false}, "inputs": [], "outputs": [{"name":"s2","shape":"[1, 128, 28, 28]","dtype":"f32"}], "group": "stage2"},
+    {"id": "s2_add", "name": "Add", "op": "Add (⊕)", "category": "Structural / Merge", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [], "outputs": [{"name":"s2_out","shape":"[1, 128, 28, 28]","dtype":"f32"}], "group": "stage2"},
+    {"id": "gap", "name": "Global AvgPool", "op": "AdaptiveAvgPool", "category": "Pooling / Resize", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [], "outputs": [{"name":"g","shape":"[1, 512, 1, 1]","dtype":"f32"}], "group": "head"},
+    {"id": "fc", "name": "Classifier", "op": "Linear 512→1000", "category": "Linear / MLP", "coverage": "verified", "params": {"total": 513000, "trainable": 513000, "shared": false}, "inputs": [], "outputs": [{"name":"logits","shape":"[1, 1000]","dtype":"f32"}], "group": "head"},
+    {"id": "output", "name": "Logits", "op": "Output", "category": "I/O", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [{"name":"logits","shape":"[1, 1000]","dtype":"f32"}], "outputs": [], "group": null}
+  ],
+  "edges": [
+    {"id": "e1", "source": "input", "target": "conv1", "kind": "data_flow", "tensor": {"name":"x","shape":"[1, 3, 224, 224]","dtype":"f32"}},
+    {"id": "e2", "source": "conv1", "target": "pool1", "kind": "data_flow"},
+    {"id": "e3", "source": "pool1", "target": "s1_b1", "kind": "data_flow"},
+    {"id": "e4", "source": "s1_b1", "target": "s1_add", "kind": "data_flow"},
+    {"id": "e5", "source": "pool1", "target": "s1_add", "kind": "residual_skip", "label": "identity"},
+    {"id": "e6", "source": "s1_add", "target": "s2_b1", "kind": "data_flow"},
+    {"id": "e7", "source": "s2_b1", "target": "s2_add", "kind": "data_flow"},
+    {"id": "e8", "source": "s1_add", "target": "s2_add", "kind": "residual_skip", "label": "1×1 proj"},
+    {"id": "e9", "source": "s2_add", "target": "gap", "kind": "data_flow"},
+    {"id": "e10", "source": "gap", "target": "fc", "kind": "data_flow"},
+    {"id": "e11", "source": "fc", "target": "output", "kind": "data_flow"}
+  ]
+}

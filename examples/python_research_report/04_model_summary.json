@@ -1,0 +1,171 @@
+{
+  "name": "PythonUNetDemo",
+  "description": "Generated from Python ModelIR through the Rust rendering engine",
+  "family": "unet",
+  "provenance": {
+    "framework": "python-api",
+    "framework_version": "0.2.0",
+    "extraction_mode": "verified_spec",
+    "tool_version": "0.2.0"
+  },
+  "groups": [
+    {
+      "id": "enc",
+      "label": "Encoder",
+      "parent": null,
+      "role": "encoder"
+    },
+    {
+      "id": "bot",
+      "label": "Bottleneck",
+      "parent": null,
+      "role": "bottleneck"
+    },
+    {
+      "id": "dec",
+      "label": "Decoder",
+      "parent": null,
+      "role": "decoder"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "in",
+      "name": "Input CT",
+      "op": "Input",
+      "op_type": "input",
+      "group": null,
+      "coverage": "verified",
+      "params": {
+        "total": 0,
+        "trainable": 0,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "x",
+          "shape": "[1, 1, 256, 256]",
+          "dtype": "f32"
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "name": "Enc Block 1",
+      "op": "Conv2d k=3x3 s=1 p=1",
+      "op_type": "conv2d",
+      "group": "enc",
+      "coverage": "verified",
+      "params": {
+        "total": 37504,
+        "trainable": 37504,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "e1",
+          "shape": "[1, 64, 256, 256]",
+          "dtype": "f32"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "name": "Bottleneck",
+      "op": "Conv2d k=3x3 s=1 p=1",
+      "op_type": "conv2d",
+      "group": "bot",
+      "coverage": "verified",
+      "params": {
+        "total": 590080,
+        "trainable": 590080,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "b1",
+          "shape": "[1, 256, 64, 64]",
+          "dtype": "f32"
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "name": "Dec Block 1",
+      "op": "ConvT2d k=2x2 s=2",
+      "op_type": "conv_transpose2d",
+      "group": "dec",
+      "coverage": "verified",
+      "params": {
+        "total": 65600,
+        "trainable": 65600,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "d1",
+          "shape": "[1, 64, 256, 256]",
+          "dtype": "f32"
+        }
+      ]
+    },
+    {
+      "id": "out",
+      "name": "Seg Mask",
+      "op": "Output",
+      "op_type": "output",
+      "group": null,
+      "coverage": "verified",
+      "params": {
+        "total": 0,
+        "trainable": 0,
+        "shared": false
+      },
+      "inputs": [],
+      "outputs": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "in",
+      "target": "e1",
+      "kind": "data_flow"
+    },
+    {
+      "id": "e2",
+      "source": "e1",
+      "target": "b1",
+      "kind": "data_flow"
+    },
+    {
+      "id": "e3",
+      "source": "b1",
+      "target": "d1",
+      "kind": "data_flow"
+    },
+    {
+      "id": "e4",
+      "source": "e1",
+      "target": "d1",
+      "kind": "skip_concat",
+      "label": "skip 64ch"
+    },
+    {
+      "id": "e5",
+      "source": "d1",
+      "target": "out",
+      "kind": "data_flow"
+    }
+  ],
+  "inputs": [
+    "in"
+  ],
+  "outputs": [
+    "out"
+  ]
+}

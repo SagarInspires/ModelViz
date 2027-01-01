@@ -1,0 +1,18 @@
+[package]
+name = "modelviz-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Command-line interface and built-in ML architecture showcase for ModelViz."
+
+[[bin]]
+name = "modelviz"
+path = "src/main.rs"
+
+[dependencies]
+modelviz-core = { path = "../modelviz-core" }
+modelviz-layout = { path = "../modelviz-layout" }
+modelviz-render = { path = "../modelviz-render" }
+
+[lints]
+workspace = true

@@ -1,0 +1,42 @@
+{
+  "environment": {
+    "python": "3.13.17",
+    "torch": "2.16.0+cpu",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64"
+  },
+  "results": [
+    {
+      "benchmark": "Synthetic DAG (100 nodes)",
+      "runs": 5,
+      "median_ms": 40.07,
+      "p95_ms": 214.97,
+      "peak_py_kb": 659.6,
+      "svg_bytes": 80574
+    },
+    {
+      "benchmark": "Synthetic DAG (1,000 nodes)",
+      "runs": 3,
+      "median_ms": 116.23,
+      "p95_ms": 120.09,
+      "peak_py_kb": 6281.2,
+      "svg_bytes": 771848
+    },
+    {
+      "benchmark": "Synthetic DAG (5,000 nodes)",
+      "runs": 3,
+      "median_ms": 576.05,
+      "p95_ms": 590.36,
+      "peak_py_kb": 31465.6,
+      "svg_bytes": 3869380
+    },
+    {
+      "benchmark": "PyTorch CNN full visualize()",
+      "runs": 3,
+      "median_ms": 776.03,
+      "p95_ms": 2062.03,
+      "peak_py_kb": 41473.4,
+      "svg_bytes": 14570
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[package]
+name = "modelviz-layout"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Architecture-aware automatic layout engine for ModelViz."
+
+[dependencies]
+modelviz-core = { path = "../modelviz-core" }
+
+[lints]
+workspace = true

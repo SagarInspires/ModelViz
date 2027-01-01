@@ -1,0 +1,20 @@
+# Rust build artifacts
+/target/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+.clean_venv/
+
+# Bundled platform executables (built per-platform by scripts/bundle_rust_binary.py / CI)
+python/modelviz/_bin/
+
+# Temporary / OS files
+*.tmp
+.DS_Store
+Thumbs.db

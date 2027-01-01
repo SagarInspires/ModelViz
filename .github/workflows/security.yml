@@ -1,0 +1,35 @@
+name: Security Checks
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Strict clippy & tests (forbid unsafe)
+        run: |
+          cargo clippy --workspace --all-targets
+          cargo test --workspace
+
+  python-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build Rust binary & run security tests
+        run: |
+          cargo build --release -p modelviz-cli
+          python scripts/bundle_rust_binary.py target/release/modelviz
+          python -m pip install --upgrade pip torch --index-url https://download.pytorch.org/whl/cpu
+          python -m unittest discover -s python/tests -v

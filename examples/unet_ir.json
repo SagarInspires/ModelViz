@@ -1,0 +1,32 @@
+{
+  "name": "U-Net Segmentation",
+  "description": "Symmetric encoder-decoder with multi-scale skip concatenations",
+  "family": "unet",
+  "summary": {"nodes": 9, "edges": 11, "groups": 3, "total_params": 7009600, "trainable_params": 7009600, "total_flops": 3620000000, "verified_nodes": 9, "non_verified_nodes": 0},
+  "provenance": {"framework": "modelviz-zoo", "framework_version": "0.1.0", "extraction_mode": "verified_spec", "tool_version": "0.1.0"},
+  "groups": [{"id": "enc", "label": "Contracting Path (Encoder)", "parent": null, "role": "encoder"}, {"id": "bot", "label": "Bottleneck", "parent": null, "role": "bottleneck"}, {"id": "dec", "label": "Expansive Path (Decoder)", "parent": null, "role": "decoder"}],
+  "nodes": [
+    {"id": "input", "name": "Input Mask", "op": "Input", "category": "I/O", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [], "outputs": [{"name":"x","shape":"[1, 3, 256, 256]","dtype":"f32"}], "group": null},
+    {"id": "e1", "name": "Enc Block 1", "op": "Conv2d k=3x3 s=1 p=1", "category": "Convolution", "coverage": "verified", "params": {"total": 38720, "trainable": 38720, "shared": false}, "inputs": [], "outputs": [{"name":"e1","shape":"[1, 64, 256, 256]","dtype":"f32"}], "group": "enc"},
+    {"id": "e2", "name": "Enc Block 2", "op": "Conv2d k=3x3 s=1 p=1", "category": "Convolution", "coverage": "verified", "params": {"total": 221440, "trainable": 221440, "shared": false}, "inputs": [], "outputs": [{"name":"e2","shape":"[1, 128, 128, 128]","dtype":"f32"}], "group": "enc"},
+    {"id": "e3", "name": "Enc Block 3", "op": "Conv2d k=3x3 s=1 p=1", "category": "Convolution", "coverage": "verified", "params": {"total": 885248, "trainable": 885248, "shared": false}, "inputs": [], "outputs": [{"name":"e3","shape":"[1, 256, 64, 64]","dtype":"f32"}], "group": "enc"},
+    {"id": "b1", "name": "Bottleneck", "op": "Conv2d k=3x3 s=1 p=1", "category": "Convolution", "coverage": "verified", "params": {"total": 3539968, "trainable": 3539968, "shared": false}, "inputs": [], "outputs": [{"name":"b","shape":"[1, 512, 32, 32]","dtype":"f32"}], "group": "bot"},
+    {"id": "d3", "name": "Dec Block 3", "op": "ConvT2d k=2x2 s=2", "category": "Convolution", "coverage": "verified", "params": {"total": 1770496, "trainable": 1770496, "shared": false}, "inputs": [], "outputs": [{"name":"d3","shape":"[1, 256, 64, 64]","dtype":"f32"}], "group": "dec"},
+    {"id": "d2", "name": "Dec Block 2", "op": "ConvT2d k=2x2 s=2", "category": "Convolution", "coverage": "verified", "params": {"total": 442880, "trainable": 442880, "shared": false}, "inputs": [], "outputs": [{"name":"d2","shape":"[1, 128, 128, 128]","dtype":"f32"}], "group": "dec"},
+    {"id": "d1", "name": "Dec Block 1", "op": "ConvT2d k=2x2 s=2", "category": "Convolution", "coverage": "verified", "params": {"total": 110848, "trainable": 110848, "shared": false}, "inputs": [], "outputs": [{"name":"d1","shape":"[1, 64, 256, 256]","dtype":"f32"}], "group": "dec"},
+    {"id": "output", "name": "Seg Map", "op": "Output", "category": "I/O", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [{"name":"m","shape":"[1, 2, 256, 256]","dtype":"f32"}], "outputs": [], "group": null}
+  ],
+  "edges": [
+    {"id": "u1", "source": "input", "target": "e1", "kind": "data_flow"},
+    {"id": "u2", "source": "e1", "target": "e2", "kind": "data_flow", "label": "pool ↓"},
+    {"id": "u3", "source": "e2", "target": "e3", "kind": "data_flow", "label": "pool ↓"},
+    {"id": "u4", "source": "e3", "target": "b1", "kind": "data_flow"},
+    {"id": "u5", "source": "b1", "target": "d3", "kind": "data_flow"},
+    {"id": "u6", "source": "d3", "target": "d2", "kind": "data_flow", "label": "up ↑"},
+    {"id": "u7", "source": "d2", "target": "d1", "kind": "data_flow", "label": "up ↑"},
+    {"id": "u8", "source": "d1", "target": "output", "kind": "data_flow"},
+    {"id": "s1", "source": "e1", "target": "d1", "kind": "skip_concat", "label": "skip concat (64ch)"},
+    {"id": "s2", "source": "e2", "target": "d2", "kind": "skip_concat", "label": "skip concat (128ch)"},
+    {"id": "s3", "source": "e3", "target": "d3", "kind": "skip_concat", "label": "skip concat (256ch)"}
+  ]
+}

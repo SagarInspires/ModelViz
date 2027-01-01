@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>U-Net Segmentation — ModelViz Explorer</title>
+<style>
+  :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); display:flex; flex-direction:column; height:100vh; overflow:hidden; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; background:var(--panel); border-bottom:1px solid var(--border); gap:16px; }
+  .brand { font-weight:800; letter-spacing:-0.02em; font-size:15px; }
+  .brand span { color:var(--accent); }
+  .controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  button { background:#1e293b; color:var(--text); border:1px solid #334155; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.active { background:#0284c7; border-color:#38bdf8; }
+  main { flex:1; display:grid; grid-template-columns:1fr 340px; min-height:0; }
+  .stage { position:relative; overflow:auto; display:flex; align-items:center; justify-content:center; padding:24px; background:#090e1a; }
+  .viewport { transform-origin:center center; transition:transform 0.12s ease-out; }
+  aside { background:var(--panel); border-left:1px solid var(--border); padding:16px; overflow-y:auto; display:flex; flex-direction:column; gap:14px; }
+  .card { background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:12px; }
+  .card h3 { margin:0 0 8px; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+  .kv { display:grid; grid-template-columns:100px 1fr; gap:6px 8px; font-size:12px; }
+  .kv .k { color:var(--muted); }
+  .mono { font-family:ui-monospace,Consolas,monospace; font-size:11.5px; word-break:break-word; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; background:#064e3b; color:#34d399; }
+  .hidden { display:none !important; }
+  pre { margin:0; max-height:220px; overflow:auto; font-size:10.5px; background:#020617; padding:10px; border-radius:6px; border:1px solid var(--border); color:#cbd5e1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Model<span>Viz</span> · U-Net Segmentation</div>
+  <div class="controls">
+    <button data-style="modern" class="style-btn active">Modern</button>
+    <button data-style="scientific" class="style-btn">Scientific</button>
+    <button data-style="technical" class="style-btn">Technical</button>
+    <button id="zoomOut">−</button>
+    <button id="zoomReset">100%</button>
+    <button id="zoomIn">+</button>
+  </div>
+</header>
+<main>
+  <section class="stage">
+    <div id="viewport" class="viewport">
+      <div id="svg-modern" class="svg-layer"><svg xmlns="http://www.w3.org/2000/svg" width="898" height="856" viewBox="0 0 898.0 856.0" role="img" aria-label="U-Net Segmentation">
+  <defs>
+    <filter id="cardShadow" x="-12%" y="-12%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#020617" flood-opacity="0.52"/>
+    </filter>
+    <pattern id="bgGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#1E293B"/>
+    </pattern>
+    <marker id="arrow-data_flow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arrow-residual_skip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#F472B6"/>
+    </marker>
+    <marker id="arrow-skip_concat" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrow-attention_map" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#C084FC"/>
+    </marker>
+    <marker id="arrow-recurrent_state" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#FB7185"/>
+    </marker>
+    <marker id="arrow-message_passing" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrow-ensemble_vote" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#A3E635"/>
+    </marker>
+    <marker id="arrow-control_flow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#FBBF24"/>
+    </marker>
+  </defs>
+  <rect width="898.0" height="856.0" fill="#0B1120"/>
+  <rect y="86.0" width="898.0" height="708.0" fill="url(#bgGrid)"/>
+  <rect width="898.0" height="86.0" fill="#111827"/>
+  <line x1="0" y1="86.0" x2="898.0" y2="86.0" stroke="#334155" stroke-width="1"/>
+  <text x="28" y="34" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#F1F5F9">U-Net Segmentation</text>
+  <text x="28" y="56" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">U-Net Encoder-Decoder · Symmetric encoder-decoder with multi-scale skip concatenations</text>
+  <rect x="488.0" y="18" width="88.0" height="48" rx="7" fill="#172033" stroke="#334155" stroke-width="1"/>
+  <text x="532.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#94A3B8">NODES</text>
+  <text x="532.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#F1F5F9">9</text>
+  <rect x="586.0" y="18" width="88.0" height="48" rx="7" fill="#172033" stroke="#334155" stroke-width="1"/>
+  <text x="630.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#94A3B8">PARAMS</text>
+  <text x="630.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#F1F5F9">7.01M</text>
+  <rect x="684.0" y="18" width="88.0" height="48" rx="7" fill="#172033" stroke="#334155" stroke-width="1"/>
+  <text x="728.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#94A3B8">FLOPS</text>
+  <text x="728.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#F1F5F9">3.62B</text>
+  <rect x="782.0" y="18" width="88.0" height="48" rx="7" fill="#172033" stroke="#334155" stroke-width="1"/>
+  <text x="826.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#94A3B8">VERIFIED</text>
+  <text x="826.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#F1F5F9">100%</text>
+  <g transform="translate(0.0, 86.0)">
+    <rect x="68.0" y="166.0" width="202.0" height="368.0" rx="10" fill="rgba(30, 41, 59, 0.55)" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="80.0" y="181.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#94A3B8">Contracting Path (Encoder)</text>
+    <rect x="348.0" y="508.0" width="202.0" height="140.0" rx="10" fill="rgba(30, 41, 59, 0.55)" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="360.0" y="523.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#94A3B8">Bottleneck</text>
+    <rect x="628.0" y="166.0" width="202.0" height="368.0" rx="10" fill="rgba(30, 41, 59, 0.55)" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="640.0" y="181.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#94A3B8">Expansive Path (Decoder)</text>
+    <path d="M 169.0 144.0 C 169.0 173.0, 169.0 173.0, 169.0 202.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 169.0 286.0 C 169.0 301.0, 169.0 301.0, 169.0 316.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <text x="203.0" y="301.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">pool ↓</text>
+    <path d="M 169.0 400.0 C 169.0 415.0, 169.0 415.0, 169.0 430.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <text x="203.0" y="415.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">pool ↓</text>
+    <path d="M 250.0 472.0 C 303.1 472.0, 314.9 586.0, 368.0 586.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 530.0 586.0 C 583.1 586.0, 594.9 472.0, 648.0 472.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 729.0 430.0 C 729.0 415.0, 729.0 415.0, 729.0 400.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <text x="763.0" y="415.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">up ↑</text>
+    <path d="M 729.0 316.0 C 729.0 301.0, 729.0 301.0, 729.0 286.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <text x="763.0" y="301.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">up ↑</text>
+    <path d="M 729.0 202.0 C 729.0 173.0, 729.0 173.0, 729.0 144.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 250.0 244.0 C 389.3 244.0, 508.7 244.0, 648.0 244.0" fill="none" stroke="#22D3EE" stroke-width="2.0" stroke-dasharray="7,4" marker-end="url(#arrow-skip_concat)"/>
+    <text x="449.0" y="236.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">skip concat (64ch)</text>
+    <path d="M 250.0 358.0 C 389.3 358.0, 508.7 358.0, 648.0 358.0" fill="none" stroke="#22D3EE" stroke-width="2.0" stroke-dasharray="7,4" marker-end="url(#arrow-skip_concat)"/>
+    <text x="449.0" y="350.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">skip concat (128ch)</text>
+    <path d="M 250.0 472.0 C 389.3 472.0, 508.7 472.0, 648.0 472.0" fill="none" stroke="#22D3EE" stroke-width="2.0" stroke-dasharray="7,4" marker-end="url(#arrow-skip_concat)"/>
+    <text x="449.0" y="464.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">skip concat (256ch)</text>
+    <g class="mv-node" data-node-id="input" style="cursor:pointer">
+      <rect x="107.0" y="88.0" width="124.0" height="56.0" rx="28.0" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.8" filter="url(#cardShadow)"/>
+      <text x="169.0" y="112.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#F1F5F9">Input Mask</text>
+      <text x="169.0" y="129.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#94A3B8">[1, 3, 256, 256]</text>
+    </g>
+    <g class="mv-node" data-node-id="e1" style="cursor:pointer">
+      <rect x="97.0" y="194.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="92.5" y="198.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="88.0" y="202.0" width="162.0" height="84.0" rx="10" fill="#172033" stroke="#60A5FA" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="89.0" y="203.0" width="160.0" height="22.0" rx="9" fill="#1E3A8A"/>
+      <text x="97.0" y="217.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">Enc Block 1</text>
+      <text x="97.0" y="241.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">Conv2d k=3x3 s=1 p=1</text>
+      <text x="97.0" y="258.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">[1, 64, 256, 256] · 38.7K params</text>
+    </g>
+    <g class="mv-node" data-node-id="e2" style="cursor:pointer">
+      <rect x="97.0" y="308.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="92.5" y="312.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="88.0" y="316.0" width="162.0" height="84.0" rx="10" fill="#172033" stroke="#60A5FA" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="89.0" y="317.0" width="160.0" height="22.0" rx="9" fill="#1E3A8A"/>
+      <text x="97.0" y="331.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">Enc Block 2</text>
+      <text x="97.0" y="355.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">Conv2d k=3x3 s=1 p=1</text>
+      <text x="97.0" y="372.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">[1, 128, 128, 128] · 221.4K params</text>
+    </g>
+    <g class="mv-node" data-node-id="e3" style="cursor:pointer">
+      <rect x="97.0" y="422.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="92.5" y="426.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="88.0" y="430.0" width="162.0" height="84.0" rx="10" fill="#172033" stroke="#60A5FA" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="89.0" y="431.0" width="160.0" height="22.0" rx="9" fill="#1E3A8A"/>
+      <text x="97.0" y="445.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">Enc Block 3</text>
+      <text x="97.0" y="469.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">Conv2d k=3x3 s=1 p=1</text>
+      <text x="97.0" y="486.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">[1, 256, 64, 64] · 885.2K params</text>
+    </g>
+    <g class="mv-node" data-node-id="b1" style="cursor:pointer">
+      <rect x="381.5" y="532.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="377.0" y="536.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="372.5" y="540.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="368.0" y="544.0" width="162.0" height="84.0" rx="10" fill="#172033" stroke="#60A5FA" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="369.0" y="545.0" width="160.0" height="22.0" rx="9" fill="#1E3A8A"/>
+      <text x="377.0" y="559.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">Bottleneck</text>
+      <text x="377.0" y="583.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">Conv2d k=3x3 s=1 p=1</text>
+      <text x="377.0" y="600.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">[1, 512, 32, 32] · 3.54M params</text>
+    </g>
+    <g class="mv-node" data-node-id="d3" style="cursor:pointer">
+      <rect x="657.0" y="422.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="652.5" y="426.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="648.0" y="430.0" width="162.0" height="84.0" rx="10" fill="#172033" stroke="#60A5FA" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="649.0" y="431.0" width="160.0" height="22.0" rx="9" fill="#1E3A8A"/>
+      <text x="657.0" y="445.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">Dec Block 3</text>
+      <text x="657.0" y="469.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">ConvT2d k=2x2 s=2</text>
+      <text x="657.0" y="486.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">[1, 256, 64, 64] · 1.77M params</text>
+    </g>
+    <g class="mv-node" data-node-id="d2" style="cursor:pointer">
+      <rect x="657.0" y="308.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="652.5" y="312.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="648.0" y="316.0" width="162.0" height="84.0" rx="10" fill="#172033" stroke="#60A5FA" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="649.0" y="317.0" width="160.0" height="22.0" rx="9" fill="#1E3A8A"/>
+      <text x="657.0" y="331.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">Dec Block 2</text>
+      <text x="657.0" y="355.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">ConvT2d k=2x2 s=2</text>
+      <text x="657.0" y="372.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">[1, 128, 128, 128] · 442.9K params</text>
+    </g>
+    <g class="mv-node" data-node-id="d1" style="cursor:pointer">
+      <rect x="657.0" y="194.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="652.5" y="198.0" width="162.0" height="84.0" rx="10" fill="#1E3A8A" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="648.0" y="202.0" width="162.0" height="84.0" rx="10" fill="#172033" stroke="#60A5FA" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="649.0" y="203.0" width="160.0" height="22.0" rx="9" fill="#1E3A8A"/>
+      <text x="657.0" y="217.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">Dec Block 1</text>
+      <text x="657.0" y="241.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">ConvT2d k=2x2 s=2</text>
+      <text x="657.0" y="258.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#94A3B8">[1, 64, 256, 256] · 110.8K params</text>
+    </g>
+    <g class="mv-node" data-node-id="output" style="cursor:pointer">
+      <rect x="667.0" y="88.0" width="124.0" height="56.0" rx="28.0" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.8" filter="url(#cardShadow)"/>
+      <text x="729.0" y="112.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#F1F5F9">Seg Map</text>
+      <text x="729.0" y="129.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#94A3B8">[1, 2, 256, 256]</text>
+    </g>
+  </g>
+  <line x1="0" y1="794.0" x2="898.0" y2="794.0" stroke="#334155" stroke-width="1"/>
+  <rect y="794.0" width="898.0" height="62.0" fill="#111827"/>
+  <rect x="28.0" y="809.0" width="11" height="11" rx="2.5" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="44.0" y="818.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">I/O</text>
+  <rect x="74.6" y="809.0" width="11" height="11" rx="2.5" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="90.6" y="818.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">Convolution</text>
+  <text x="870.0" y="840.0" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#94A3B8">Generated by ModelViz v0.1.0 · modelviz-zoo (verified_spec)</text>
+</svg>
+</div>
+      <div id="svg-scientific" class="svg-layer hidden"><svg xmlns="http://www.w3.org/2000/svg" width="898" height="856" viewBox="0 0 898.0 856.0" role="img" aria-label="U-Net Segmentation">
+  <defs>
+    <marker id="arrow-data_flow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-residual_skip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#DB2777"/>
+    </marker>
+    <marker id="arrow-skip_concat" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0891B2"/>
+    </marker>
+    <marker id="arrow-attention_map" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-recurrent_state" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arrow-message_passing" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0891B2"/>
+    </marker>
+    <marker id="arrow-ensemble_vote" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#4D7C0F"/>
+    </marker>
+    <marker id="arrow-control_flow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309"/>
+    </marker>
+  </defs>
+  <rect width="898.0" height="856.0" fill="#FFFFFF"/>
+  <rect width="898.0" height="86.0" fill="#F8FAFC"/>
+  <line x1="0" y1="86.0" x2="898.0" y2="86.0" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="28" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#0F172A">U-Net Segmentation</text>
+  <text x="28" y="56" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">U-Net Encoder-Decoder · Symmetric encoder-decoder with multi-scale skip concatenations</text>
+  <rect x="488.0" y="18" width="88.0" height="48" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="532.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#475569">NODES</text>
+  <text x="532.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">9</text>
+  <rect x="586.0" y="18" width="88.0" height="48" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="630.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#475569">PARAMS</text>
+  <text x="630.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">7.01M</text>
+  <rect x="684.0" y="18" width="88.0" height="48" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="728.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#475569">FLOPS</text>
+  <text x="728.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">3.62B</text>
+  <rect x="782.0" y="18" width="88.0" height="48" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="826.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#475569">VERIFIED</text>
+  <text x="826.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">100%</text>
+  <g transform="translate(0.0, 86.0)">
+    <rect x="68.0" y="166.0" width="202.0" height="368.0" rx="10" fill="rgba(241, 245, 249, 0.72)" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="80.0" y="181.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#475569">Contracting Path (Encoder)</text>
+    <rect x="348.0" y="508.0" width="202.0" height="140.0" rx="10" fill="rgba(241, 245, 249, 0.72)" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="360.0" y="523.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#475569">Bottleneck</text>
+    <rect x="628.0" y="166.0" width="202.0" height="368.0" rx="10" fill="rgba(241, 245, 249, 0.72)" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="640.0" y="181.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#475569">Expansive Path (Decoder)</text>
+    <path d="M 169.0 144.0 C 169.0 173.0, 169.0 173.0, 169.0 202.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 169.0 286.0 C 169.0 301.0, 169.0 301.0, 169.0 316.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <text x="203.0" y="301.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#475569">pool ↓</text>
+    <path d="M 169.0 400.0 C 169.0 415.0, 169.0 415.0, 169.0 430.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <text x="203.0" y="415.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#475569">pool ↓</text>
+    <path d="M 250.0 472.0 C 303.1 472.0, 314.9 586.0, 368.0 586.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 530.0 586.0 C 583.1 586.0, 594.9 472.0, 648.0 472.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 729.0 430.0 C 729.0 415.0, 729.0 415.0, 729.0 400.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <text x="763.0" y="415.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#475569">up ↑</text>
+    <path d="M 729.0 316.0 C 729.0 301.0, 729.0 301.0, 729.0 286.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <text x="763.0" y="301.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#475569">up ↑</text>
+    <path d="M 729.0 202.0 C 729.0 173.0, 729.0 173.0, 729.0 144.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 250.0 244.0 C 389.3 244.0, 508.7 244.0, 648.0 244.0" fill="none" stroke="#0891B2" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arrow-skip_concat)"/>
+    <text x="449.0" y="236.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#475569">skip concat (64ch)</text>
+    <path d="M 250.0 358.0 C 389.3 358.0, 508.7 358.0, 648.0 358.0" fill="none" stroke="#0891B2" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arrow-skip_concat)"/>
+    <text x="449.0" y="350.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#475569">skip concat (128ch)</text>
+    <path d="M 250.0 472.0 C 389.3 472.0, 508.7 472.0, 648.0 472.0" fill="none" stroke="#0891B2" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arrow-skip_concat)"/>
+    <text x="449.0" y="464.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#475569">skip concat (256ch)</text>
+    <g class="mv-node" data-node-id="input" style="cursor:pointer">
+      <rect x="107.0" y="88.0" width="124.0" height="56.0" rx="28.0" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+      <text x="169.0" y="112.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Input Mask</text>
+      <text x="169.0" y="129.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#475569">[1, 3, 256, 256]</text>
+    </g>
+    <g class="mv-node" data-node-id="e1" style="cursor:pointer">
+      <rect x="88.0" y="202.0" width="162.0" height="84.0" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="89.0" y="203.0" width="160.0" height="22.0" rx="5" fill="#DBEAFE"/>
+      <text x="97.0" y="217.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Enc Block 1</text>
+      <text x="97.0" y="241.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#0F172A">Conv2d k=3x3 s=1 p=1</text>
+      <text x="97.0" y="258.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#475569">[1, 64, 256, 256] · 38.7K params</text>
+    </g>
+    <g class="mv-node" data-node-id="e2" style="cursor:pointer">
+      <rect x="88.0" y="316.0" width="162.0" height="84.0" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="89.0" y="317.0" width="160.0" height="22.0" rx="5" fill="#DBEAFE"/>
+      <text x="97.0" y="331.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Enc Block 2</text>
+      <text x="97.0" y="355.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#0F172A">Conv2d k=3x3 s=1 p=1</text>
+      <text x="97.0" y="372.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#475569">[1, 128, 128, 128] · 221.4K params</text>
+    </g>
+    <g class="mv-node" data-node-id="e3" style="cursor:pointer">
+      <rect x="88.0" y="430.0" width="162.0" height="84.0" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="89.0" y="431.0" width="160.0" height="22.0" rx="5" fill="#DBEAFE"/>
+      <text x="97.0" y="445.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Enc Block 3</text>
+      <text x="97.0" y="469.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#0F172A">Conv2d k=3x3 s=1 p=1</text>
+      <text x="97.0" y="486.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#475569">[1, 256, 64, 64] · 885.2K params</text>
+    </g>
+    <g class="mv-node" data-node-id="b1" style="cursor:pointer">
+      <rect x="368.0" y="544.0" width="162.0" height="84.0" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="369.0" y="545.0" width="160.0" height="22.0" rx="5" fill="#DBEAFE"/>
+      <text x="377.0" y="559.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Bottleneck</text>
+      <text x="377.0" y="583.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#0F172A">Conv2d k=3x3 s=1 p=1</text>
+      <text x="377.0" y="600.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#475569">[1, 512, 32, 32] · 3.54M params</text>
+    </g>
+    <g class="mv-node" data-node-id="d3" style="cursor:pointer">
+      <rect x="648.0" y="430.0" width="162.0" height="84.0" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="649.0" y="431.0" width="160.0" height="22.0" rx="5" fill="#DBEAFE"/>
+      <text x="657.0" y="445.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Dec Block 3</text>
+      <text x="657.0" y="469.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#0F172A">ConvT2d k=2x2 s=2</text>
+      <text x="657.0" y="486.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#475569">[1, 256, 64, 64] · 1.77M params</text>
+    </g>
+    <g class="mv-node" data-node-id="d2" style="cursor:pointer">
+      <rect x="648.0" y="316.0" width="162.0" height="84.0" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="649.0" y="317.0" width="160.0" height="22.0" rx="5" fill="#DBEAFE"/>
+      <text x="657.0" y="331.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Dec Block 2</text>
+      <text x="657.0" y="355.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#0F172A">ConvT2d k=2x2 s=2</text>
+      <text x="657.0" y="372.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#475569">[1, 128, 128, 128] · 442.9K params</text>
+    </g>
+    <g class="mv-node" data-node-id="d1" style="cursor:pointer">
+      <rect x="648.0" y="202.0" width="162.0" height="84.0" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="649.0" y="203.0" width="160.0" height="22.0" rx="5" fill="#DBEAFE"/>
+      <text x="657.0" y="217.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Dec Block 1</text>
+      <text x="657.0" y="241.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#0F172A">ConvT2d k=2x2 s=2</text>
+      <text x="657.0" y="258.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#475569">[1, 64, 256, 256] · 110.8K params</text>
+    </g>
+    <g class="mv-node" data-node-id="output" style="cursor:pointer">
+      <rect x="667.0" y="88.0" width="124.0" height="56.0" rx="28.0" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+      <text x="729.0" y="112.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Seg Map</text>
+      <text x="729.0" y="129.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#475569">[1, 2, 256, 256]</text>
+    </g>
+  </g>
+  <line x1="0" y1="794.0" x2="898.0" y2="794.0" stroke="#CBD5E1" stroke-width="1"/>
+  <rect y="794.0" width="898.0" height="62.0" fill="#F8FAFC"/>
+  <rect x="28.0" y="809.0" width="11" height="11" rx="2.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.4"/>
+  <text x="44.0" y="818.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">I/O</text>
+  <rect x="74.6" y="809.0" width="11" height="11" rx="2.5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="90.6" y="818.0" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Convolution</text>
+  <text x="870.0" y="840.0" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#475569">Generated by ModelViz v0.1.0 · modelviz-zoo (verified_spec)</text>
+</svg>
+</div>
+      <div id="svg-technical" class="svg-layer hidden"><svg xmlns="http://www.w3.org/2000/svg" width="898" height="856" viewBox="0 0 898.0 856.0" role="img" aria-label="U-Net Segmentation">
+  <defs>
+    <pattern id="bgGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#CBD5E1"/>
+    </pattern>
+    <marker id="arrow-data_flow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-residual_skip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#DB2777"/>
+    </marker>
+    <marker id="arrow-skip_concat" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0891B2"/>
+    </marker>
+    <marker id="arrow-attention_map" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-recurrent_state" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arrow-message_passing" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0891B2"/>
+    </marker>
+    <marker id="arrow-ensemble_vote" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#4D7C0F"/>
+    </marker>
+    <marker id="arrow-control_flow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309"/>
+    </marker>
+  </defs>
+  <rect width="898.0" height="856.0" fill="#F4F7FB"/>
+  <rect y="86.0" width="898.0" height="708.0" fill="url(#bgGrid)"/>
+  <rect width="898.0" height="86.0" fill="#EBF1F8"/>
+  <line x1="0" y1="86.0" x2="898.0" y2="86.0" stroke="#9FB3C8" stroke-width="1"/>
+  <text x="28" y="34" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#0B192C">U-Net Segmentation</text>
+  <text x="28" y="56" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#334E68">U-Net Encoder-Decoder · Symmetric encoder-decoder with multi-scale skip concatenations</text>
+  <rect x="488.0" y="18" width="88.0" height="48" rx="7" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="1"/>
+  <text x="532.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#334E68">NODES</text>
+  <text x="532.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#0B192C">9</text>
+  <rect x="586.0" y="18" width="88.0" height="48" rx="7" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="1"/>
+  <text x="630.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#334E68">PARAMS</text>
+  <text x="630.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#0B192C">7.01M</text>
+  <rect x="684.0" y="18" width="88.0" height="48" rx="7" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="1"/>
+  <text x="728.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#334E68">FLOPS</text>
+  <text x="728.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#0B192C">3.62B</text>
+  <rect x="782.0" y="18" width="88.0" height="48" rx="7" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="1"/>
+  <text x="826.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#334E68">VERIFIED</text>
+  <text x="826.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#0B192C">100%</text>
+  <g transform="translate(0.0, 86.0)">
+    <rect x="68.0" y="166.0" width="202.0" height="368.0" rx="10" fill="rgba(226, 236, 248, 0.65)" stroke="#627D98" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="80.0" y="181.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#334E68">Contracting Path (Encoder)</text>
+    <rect x="348.0" y="508.0" width="202.0" height="140.0" rx="10" fill="rgba(226, 236, 248, 0.65)" stroke="#627D98" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="360.0" y="523.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#334E68">Bottleneck</text>
+    <rect x="628.0" y="166.0" width="202.0" height="368.0" rx="10" fill="rgba(226, 236, 248, 0.65)" stroke="#627D98" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="640.0" y="181.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#334E68">Expansive Path (Decoder)</text>
+    <path d="M 169.0 144.0 C 169.0 173.0, 169.0 173.0, 169.0 202.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 169.0 286.0 C 169.0 301.0, 169.0 301.0, 169.0 316.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <text x="203.0" y="301.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#334E68">pool ↓</text>
+    <path d="M 169.0 400.0 C 169.0 415.0, 169.0 415.0, 169.0 430.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <text x="203.0" y="415.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#334E68">pool ↓</text>
+    <path d="M 250.0 472.0 C 303.1 472.0, 314.9 586.0, 368.0 586.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 530.0 586.0 C 583.1 586.0, 594.9 472.0, 648.0 472.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 729.0 430.0 C 729.0 415.0, 729.0 415.0, 729.0 400.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <text x="763.0" y="415.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#334E68">up ↑</text>
+    <path d="M 729.0 316.0 C 729.0 301.0, 729.0 301.0, 729.0 286.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <text x="763.0" y="301.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#334E68">up ↑</text>
+    <path d="M 729.0 202.0 C 729.0 173.0, 729.0 173.0, 729.0 144.0" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 250.0 244.0 C 389.3 244.0, 508.7 244.0, 648.0 244.0" fill="none" stroke="#0891B2" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arrow-skip_concat)"/>
+    <text x="449.0" y="236.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#334E68">skip concat (64ch)</text>
+    <path d="M 250.0 358.0 C 389.3 358.0, 508.7 358.0, 648.0 358.0" fill="none" stroke="#0891B2" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arrow-skip_concat)"/>
+    <text x="449.0" y="350.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#334E68">skip concat (128ch)</text>
+    <path d="M 250.0 472.0 C 389.3 472.0, 508.7 472.0, 648.0 472.0" fill="none" stroke="#0891B2" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arrow-skip_concat)"/>
+    <text x="449.0" y="464.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#334E68">skip concat (256ch)</text>
+    <g class="mv-node" data-node-id="input" style="cursor:pointer">
+      <rect x="107.0" y="88.0" width="124.0" height="56.0" rx="28.0" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+      <text x="169.0" y="112.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0B192C">Input Mask</text>
+      <text x="169.0" y="129.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#334E68">[1, 3, 256, 256]</text>
+    </g>
+    <g class="mv-node" data-node-id="e1" style="cursor:pointer">
+      <rect x="88.0" y="202.0" width="162.0" height="84.0" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="89.0" y="203.0" width="160.0" height="22.0" rx="3" fill="#DBEAFE"/>
+      <text x="97.0" y="217.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0B192C">Enc Block 1</text>
+      <text x="97.0" y="241.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#0B192C">Conv2d k=3x3 s=1 p=1</text>
+      <text x="97.0" y="258.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#334E68">[1, 64, 256, 256] · 38.7K params</text>
+    </g>
+    <g class="mv-node" data-node-id="e2" style="cursor:pointer">
+      <rect x="88.0" y="316.0" width="162.0" height="84.0" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="89.0" y="317.0" width="160.0" height="22.0" rx="3" fill="#DBEAFE"/>
+      <text x="97.0" y="331.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0B192C">Enc Block 2</text>
+      <text x="97.0" y="355.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#0B192C">Conv2d k=3x3 s=1 p=1</text>
+      <text x="97.0" y="372.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#334E68">[1, 128, 128, 128] · 221.4K params</text>
+    </g>
+    <g class="mv-node" data-node-id="e3" style="cursor:pointer">
+      <rect x="88.0" y="430.0" width="162.0" height="84.0" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="89.0" y="431.0" width="160.0" height="22.0" rx="3" fill="#DBEAFE"/>
+      <text x="97.0" y="445.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0B192C">Enc Block 3</text>
+      <text x="97.0" y="469.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#0B192C">Conv2d k=3x3 s=1 p=1</text>
+      <text x="97.0" y="486.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#334E68">[1, 256, 64, 64] · 885.2K params</text>
+    </g>
+    <g class="mv-node" data-node-id="b1" style="cursor:pointer">
+      <rect x="368.0" y="544.0" width="162.0" height="84.0" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="369.0" y="545.0" width="160.0" height="22.0" rx="3" fill="#DBEAFE"/>
+      <text x="377.0" y="559.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0B192C">Bottleneck</text>
+      <text x="377.0" y="583.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#0B192C">Conv2d k=3x3 s=1 p=1</text>
+      <text x="377.0" y="600.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#334E68">[1, 512, 32, 32] · 3.54M params</text>
+    </g>
+    <g class="mv-node" data-node-id="d3" style="cursor:pointer">
+      <rect x="648.0" y="430.0" width="162.0" height="84.0" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="649.0" y="431.0" width="160.0" height="22.0" rx="3" fill="#DBEAFE"/>
+      <text x="657.0" y="445.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0B192C">Dec Block 3</text>
+      <text x="657.0" y="469.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#0B192C">ConvT2d k=2x2 s=2</text>
+      <text x="657.0" y="486.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#334E68">[1, 256, 64, 64] · 1.77M params</text>
+    </g>
+    <g class="mv-node" data-node-id="d2" style="cursor:pointer">
+      <rect x="648.0" y="316.0" width="162.0" height="84.0" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="649.0" y="317.0" width="160.0" height="22.0" rx="3" fill="#DBEAFE"/>
+      <text x="657.0" y="331.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0B192C">Dec Block 2</text>
+      <text x="657.0" y="355.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#0B192C">ConvT2d k=2x2 s=2</text>
+      <text x="657.0" y="372.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#334E68">[1, 128, 128, 128] · 442.9K params</text>
+    </g>
+    <g class="mv-node" data-node-id="d1" style="cursor:pointer">
+      <rect x="648.0" y="202.0" width="162.0" height="84.0" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <rect x="649.0" y="203.0" width="160.0" height="22.0" rx="3" fill="#DBEAFE"/>
+      <text x="657.0" y="217.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#0B192C">Dec Block 1</text>
+      <text x="657.0" y="241.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#0B192C">ConvT2d k=2x2 s=2</text>
+      <text x="657.0" y="258.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#334E68">[1, 64, 256, 256] · 110.8K params</text>
+    </g>
+    <g class="mv-node" data-node-id="output" style="cursor:pointer">
+      <rect x="667.0" y="88.0" width="124.0" height="56.0" rx="28.0" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+      <text x="729.0" y="112.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#0B192C">Seg Map</text>
+      <text x="729.0" y="129.0" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#334E68">[1, 2, 256, 256]</text>
+    </g>
+  </g>
+  <line x1="0" y1="794.0" x2="898.0" y2="794.0" stroke="#9FB3C8" stroke-width="1"/>
+  <rect y="794.0" width="898.0" height="62.0" fill="#EBF1F8"/>
+  <rect x="28.0" y="809.0" width="11" height="11" rx="2.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.4"/>
+  <text x="44.0" y="818.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#334E68">I/O</text>
+  <rect x="74.6" y="809.0" width="11" height="11" rx="2.5" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="90.6" y="818.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#334E68">Convolution</text>
+  <text x="870.0" y="840.0" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#334E68">Generated by ModelViz v0.1.0 · modelviz-zoo (verified_spec)</text>
+</svg>
+</div>
+    </div>
+  </section>
+  <aside>
+    <div class="card">
+      <h3>Model Summary</h3>
+      <div class="kv">
+        <div class="k">Family</div><div>U-Net Encoder-Decoder</div>
+        <div class="k">Nodes</div><div class="mono">9</div>
+        <div class="k">Edges</div><div class="mono">11</div>
+        <div class="k">Parameters</div><div class="mono">7.01M</div>
+        <div class="k">FLOPs</div><div class="mono">3.62B</div>
+        <div class="k">Validation</div><div><span class="badge">VALID (100% verified)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Node Inspector</h3>
+      <div id="inspector" class="mono" style="color:var(--muted)">Click any node in the diagram to inspect its operation, tensor shapes, and parameters.</div>
+    </div>
+    <div class="card">
+      <h3>Reproducible IR (JSON)</h3>
+      <pre id="ir-json"></pre>
+    </div>
+  </aside>
+</main>
+<script>
+const IR = {
+  "name": "U-Net Segmentation",
+  "description": "Symmetric encoder-decoder with multi-scale skip concatenations",
+  "family": "unet",
+  "summary": {"nodes": 9, "edges": 11, "groups": 3, "total_params": 7009600, "trainable_params": 7009600, "total_flops": 3620000000, "verified_nodes": 9, "non_verified_nodes": 0},
+  "provenance": {"framework": "modelviz-zoo", "framework_version": "0.1.0", "extraction_mode": "verified_spec", "tool_version": "0.1.0"},
+  "groups": [{"id": "enc", "label": "Contracting Path (Encoder)", "parent": null, "role": "encoder"}, {"id": "bot", "label": "Bottleneck", "parent": null, "role": "bottleneck"}, {"id": "dec", "label": "Expansive Path (Decoder)", "parent": null, "role": "decoder"}],
+  "nodes": [
+    {"id": "input", "name": "Input Mask", "op": "Input", "category": "I/O", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [], "outputs": [{"name":"x","shape":"[1, 3, 256, 256]","dtype":"f32"}], "group": null},
+    {"id": "e1", "name": "Enc Block 1", "op": "Conv2d k=3x3 s=1 p=1", "category": "Convolution", "coverage": "verified", "params": {"total": 38720, "trainable": 38720, "shared": false}, "inputs": [], "outputs": [{"name":"e1","shape":"[1, 64, 256, 256]","dtype":"f32"}], "group": "enc"},
+    {"id": "e2", "name": "Enc Block 2", "op": "Conv2d k=3x3 s=1 p=1", "category": "Convolution", "coverage": "verified", "params": {"total": 221440, "trainable": 221440, "shared": false}, "inputs": [], "outputs": [{"name":"e2","shape":"[1, 128, 128, 128]","dtype":"f32"}], "group": "enc"},
+    {"id": "e3", "name": "Enc Block 3", "op": "Conv2d k=3x3 s=1 p=1", "category": "Convolution", "coverage": "verified", "params": {"total": 885248, "trainable": 885248, "shared": false}, "inputs": [], "outputs": [{"name":"e3","shape":"[1, 256, 64, 64]","dtype":"f32"}], "group": "enc"},
+    {"id": "b1", "name": "Bottleneck", "op": "Conv2d k=3x3 s=1 p=1", "category": "Convolution", "coverage": "verified", "params": {"total": 3539968, "trainable": 3539968, "shared": false}, "inputs": [], "outputs": [{"name":"b","shape":"[1, 512, 32, 32]","dtype":"f32"}], "group": "bot"},
+    {"id": "d3", "name": "Dec Block 3", "op": "ConvT2d k=2x2 s=2", "category": "Convolution", "coverage": "verified", "params": {"total": 1770496, "trainable": 1770496, "shared": false}, "inputs": [], "outputs": [{"name":"d3","shape":"[1, 256, 64, 64]","dtype":"f32"}], "group": "dec"},
+    {"id": "d2", "name": "Dec Block 2", "op": "ConvT2d k=2x2 s=2", "category": "Convolution", "coverage": "verified", "params": {"total": 442880, "trainable": 442880, "shared": false}, "inputs": [], "outputs": [{"name":"d2","shape":"[1, 128, 128, 128]","dtype":"f32"}], "group": "dec"},
+    {"id": "d1", "name": "Dec Block 1", "op": "ConvT2d k=2x2 s=2", "category": "Convolution", "coverage": "verified", "params": {"total": 110848, "trainable": 110848, "shared": false}, "inputs": [], "outputs": [{"name":"d1","shape":"[1, 64, 256, 256]","dtype":"f32"}], "group": "dec"},
+    {"id": "output", "name": "Seg Map", "op": "Output", "category": "I/O", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [{"name":"m","shape":"[1, 2, 256, 256]","dtype":"f32"}], "outputs": [], "group": null}
+  ],
+  "edges": [
+    {"id": "u1", "source": "input", "target": "e1", "kind": "data_flow"},
+    {"id": "u2", "source": "e1", "target": "e2", "kind": "data_flow", "label": "pool ↓"},
+    {"id": "u3", "source": "e2", "target": "e3", "kind": "data_flow", "label": "pool ↓"},
+    {"id": "u4", "source": "e3", "target": "b1", "kind": "data_flow"},
+    {"id": "u5", "source": "b1", "target": "d3", "kind": "data_flow"},
+    {"id": "u6", "source": "d3", "target": "d2", "kind": "data_flow", "label": "up ↑"},
+    {"id": "u7", "source": "d2", "target": "d1", "kind": "data_flow", "label": "up ↑"},
+    {"id": "u8", "source": "d1", "target": "output", "kind": "data_flow"},
+    {"id": "s1", "source": "e1", "target": "d1", "kind": "skip_concat", "label": "skip concat (64ch)"},
+    {"id": "s2", "source": "e2", "target": "d2", "kind": "skip_concat", "label": "skip concat (128ch)"},
+    {"id": "s3", "source": "e3", "target": "d3", "kind": "skip_concat", "label": "skip concat (256ch)"}
+  ]
+}
+;
+document.getElementById('ir-json').textContent = JSON.stringify(IR, null, 2);
+
+let zoom = 1.0;
+const vp = document.getElementById('viewport');
+const zReset = document.getElementById('zoomReset');
+function applyZoom() {
+  vp.style.transform = `scale(${zoom.toFixed(2)})`;
+  zReset.textContent = `${Math.round(zoom * 100)}%`;
+}
+document.getElementById('zoomIn').onclick = () => { zoom = Math.min(3.0, zoom + 0.15); applyZoom(); };
+document.getElementById('zoomOut').onclick = () => { zoom = Math.max(0.35, zoom - 0.15); applyZoom(); };
+zReset.onclick = () => { zoom = 1.0; applyZoom(); };
+
+document.querySelectorAll('.style-btn').forEach(btn => {
+  btn.onclick = () => {
+    const s = btn.dataset.style;
+    document.querySelectorAll('.style-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.svg-layer').forEach(el => el.classList.toggle('hidden', el.id !== `svg-${s}`));
+  };
+});
+
+const nodeMap = new Map(IR.nodes.map(n => [n.id, n]));
+const inspector = document.getElementById('inspector');
+document.addEventListener('click', (ev) => {
+  const g = ev.target.closest('.mv-node');
+  if (!g) return;
+  const n = nodeMap.get(g.dataset.nodeId);
+  if (!n) return;
+  const outs = (n.outputs || []).map(t => `${t.name}: ${t.shape} (${t.dtype})`).join('\n') || '—';
+  const ins = (n.inputs || []).map(t => `${t.name}: ${t.shape} (${t.dtype})`).join('\n') || '—';
+  inspector.style.color = '#f1f5f9';
+  inspector.innerHTML = `<div class="kv">
+    <div class="k">Name</div><div><b>${n.name}</b></div>
+    <div class="k">ID</div><div>${n.id}</div>
+    <div class="k">Op</div><div>${n.op}</div>
+    <div class="k">Category</div><div>${n.category}</div>
+    <div class="k">Params</div><div>${n.params.total.toLocaleString()} (${n.params.trainable.toLocaleString()} trainable)</div>
+    <div class="k">Coverage</div><div>${n.coverage}</div>
+    <div class="k">Inputs</div><div>${ins}</div>
+    <div class="k">Outputs</div><div>${outs}</div>
+  </div>`;
+});
+</script>
+</body>
+</html>
+

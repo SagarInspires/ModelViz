@@ -1,0 +1,9 @@
+[package]
+name = "modelviz-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Universal framework-independent Intermediate Representation (IR) for ML/DL models."
+
+[lints]
+workspace = true

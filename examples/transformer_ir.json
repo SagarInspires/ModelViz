@@ -1,0 +1,35 @@
+{
+  "name": "ViT-Base Encoder",
+  "description": "Multi-head self-attention block with pre-LayerNorm and residual MLP",
+  "family": "transformer",
+  "summary": {"nodes": 11, "edges": 12, "groups": 2, "total_params": 7678464, "trainable_params": 7678464, "total_flops": 2779000000, "verified_nodes": 11, "non_verified_nodes": 0},
+  "provenance": {"framework": "modelviz-zoo", "framework_version": "0.1.0", "extraction_mode": "verified_spec", "tool_version": "0.1.0"},
+  "groups": [{"id": "attn_grp", "label": "Self-Attention Sublayer", "parent": null, "role": "block"}, {"id": "mlp_grp", "label": "Feed-Forward Sublayer", "parent": null, "role": "block"}],
+  "nodes": [
+    {"id": "input", "name": "Tokens + Pos", "op": "Input", "category": "I/O", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [], "outputs": [{"name":"tok","shape":"[1, 197, 768]","dtype":"f32"}], "group": null},
+    {"id": "emb", "name": "Patch Embed", "op": "16×16 Conv → 768d", "category": "Embedding", "coverage": "verified", "params": {"total": 590592, "trainable": 590592, "shared": false}, "inputs": [], "outputs": [{"name":"emb","shape":"[1, 197, 768]","dtype":"f32"}], "group": null},
+    {"id": "ln1", "name": "LayerNorm 1", "op": "LayerNorm(768)", "category": "Normalization", "coverage": "verified", "params": {"total": 1536, "trainable": 1536, "shared": false}, "inputs": [], "outputs": [], "group": "attn_grp"},
+    {"id": "mha", "name": "Multi-Head Attn", "op": "MHA (12 heads × 64d)", "category": "Attention", "coverage": "verified", "params": {"total": 2362368, "trainable": 2362368, "shared": false}, "inputs": [], "outputs": [{"name":"attn","shape":"[1, 197, 768]","dtype":"f32"}], "group": "attn_grp"},
+    {"id": "add1", "name": "Add", "op": "Add (⊕)", "category": "Structural / Merge", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [], "outputs": [], "group": "attn_grp"},
+    {"id": "ln2", "name": "LayerNorm 2", "op": "LayerNorm(768)", "category": "Normalization", "coverage": "verified", "params": {"total": 1536, "trainable": 1536, "shared": false}, "inputs": [], "outputs": [], "group": "mlp_grp"},
+    {"id": "fc1", "name": "MLP Expand", "op": "Linear 768→3072", "category": "Linear / MLP", "coverage": "verified", "params": {"total": 2362368, "trainable": 2362368, "shared": false}, "inputs": [], "outputs": [{"name":"h","shape":"[1, 197, 3072]","dtype":"f32"}], "group": "mlp_grp"},
+    {"id": "gelu", "name": "GELU", "op": "GELU", "category": "Activation", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [], "outputs": [], "group": "mlp_grp"},
+    {"id": "fc2", "name": "MLP Project", "op": "Linear 3072→768", "category": "Linear / MLP", "coverage": "verified", "params": {"total": 2360064, "trainable": 2360064, "shared": false}, "inputs": [], "outputs": [{"name":"out_h","shape":"[1, 197, 768]","dtype":"f32"}], "group": "mlp_grp"},
+    {"id": "add2", "name": "Add", "op": "Add (⊕)", "category": "Structural / Merge", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [], "outputs": [], "group": "mlp_grp"},
+    {"id": "output", "name": "Hidden States", "op": "Output", "category": "I/O", "coverage": "verified", "params": {"total": 0, "trainable": 0, "shared": false}, "inputs": [{"name":"z","shape":"[1, 197, 768]","dtype":"f32"}], "outputs": [], "group": null}
+  ],
+  "edges": [
+    {"id": "e1", "source": "input", "target": "emb", "kind": "data_flow"},
+    {"id": "e2", "source": "emb", "target": "ln1", "kind": "data_flow"},
+    {"id": "e3", "source": "ln1", "target": "mha", "kind": "data_flow"},
+    {"id": "e4", "source": "mha", "target": "add1", "kind": "data_flow"},
+    {"id": "e5", "source": "emb", "target": "add1", "kind": "residual_skip", "label": "residual"},
+    {"id": "e6", "source": "add1", "target": "ln2", "kind": "data_flow"},
+    {"id": "e7", "source": "ln2", "target": "fc1", "kind": "data_flow"},
+    {"id": "e8", "source": "fc1", "target": "gelu", "kind": "data_flow"},
+    {"id": "e9", "source": "gelu", "target": "fc2", "kind": "data_flow"},
+    {"id": "e10", "source": "fc2", "target": "add2", "kind": "data_flow"},
+    {"id": "e11", "source": "add1", "target": "add2", "kind": "residual_skip", "label": "residual"},
+    {"id": "e12", "source": "add2", "target": "output", "kind": "data_flow"}
+  ]
+}

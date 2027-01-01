@@ -1,0 +1,13 @@
+[package]
+name = "modelviz-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Publication-grade SVG, interactive HTML, and comparative renderer for ModelViz."
+
+[dependencies]
+modelviz-core = { path = "../modelviz-core" }
+modelviz-layout = { path = "../modelviz-layout" }
+
+[lints]
+workspace = true

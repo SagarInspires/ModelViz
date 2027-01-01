@@ -1,0 +1,6 @@
+{
+  "model_name": "MiniViTEncoder",
+  "is_valid": true,
+  "verified_coverage_pct": 100.0,
+  "issues": []
+}

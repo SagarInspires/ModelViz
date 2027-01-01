@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1136" height="458" viewBox="0 0 1136.0 458.0" role="img" aria-label="StackingClassifier">
+  <defs>
+    <filter id="cardShadow" x="-12%" y="-12%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#020617" flood-opacity="0.52"/>
+    </filter>
+    <pattern id="bgGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#1E293B"/>
+    </pattern>
+    <marker id="arrow-data_flow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arrow-residual_skip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#F472B6"/>
+    </marker>
+    <marker id="arrow-skip_concat" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrow-attention_map" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#C084FC"/>
+    </marker>
+    <marker id="arrow-recurrent_state" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#FB7185"/>
+    </marker>
+    <marker id="arrow-message_passing" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrow-ensemble_vote" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#A3E635"/>
+    </marker>
+    <marker id="arrow-control_flow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#FBBF24"/>
+    </marker>
+  </defs>
+  <rect width="1136.0" height="458.0" fill="#0B1120"/>
+  <rect y="86.0" width="1136.0" height="310.0" fill="url(#bgGrid)"/>
+  <rect width="1136.0" height="86.0" fill="#111827"/>
+  <line x1="0" y1="86.0" x2="1136.0" y2="86.0" stroke="#334155" stroke-width="1"/>
+  <text x="28" y="34" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#F1F5F9">StackingClassifier</text>
+  <text x="28" y="56" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94A3B8">Classical ML Ensemble / Pipeline · Extracted from scikit-learn estimator hierarchy</text>
+  <rect x="726.0" y="18" width="88.0" height="48" rx="7" fill="#172033" stroke="#334155" stroke-width="1"/>
+  <text x="770.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#94A3B8">NODES</text>
+  <text x="770.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#F1F5F9">6</text>
+  <rect x="824.0" y="18" width="88.0" height="48" rx="7" fill="#172033" stroke="#334155" stroke-width="1"/>
+  <text x="868.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#94A3B8">PARAMS</text>
+  <text x="868.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#F1F5F9">0</text>
+  <rect x="922.0" y="18" width="88.0" height="48" rx="7" fill="#172033" stroke="#334155" stroke-width="1"/>
+  <text x="966.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#94A3B8">FLOPS</text>
+  <text x="966.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#F1F5F9">—</text>
+  <rect x="1020.0" y="18" width="88.0" height="48" rx="7" fill="#172033" stroke="#334155" stroke-width="1"/>
+  <text x="1064.0" y="35" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.6" fill="#94A3B8">VERIFIED</text>
+  <text x="1064.0" y="55" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#F1F5F9">83%</text>
+  <g transform="translate(0.0, 86.0)">
+    <rect x="239.0" y="20.0" width="194.0" height="130.0" rx="10" fill="rgba(30, 41, 59, 0.55)" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="251.0" y="35.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#94A3B8">StackingClassifier</text>
+    <rect x="238.0" y="136.0" width="196.0" height="138.0" rx="10" fill="rgba(30, 41, 59, 0.55)" stroke="#475569" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <text x="250.0" y="151.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#94A3B8">RandomForestClassifier Ensemble</text>
+    <path d="M 180.0 155.0 C 215.6 155.0, 223.4 93.0, 259.0 93.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 180.0 155.0 C 215.1 155.0, 222.9 213.0, 258.0 213.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <path d="M 414.0 213.0 C 449.1 213.0, 456.9 155.0, 492.0 155.0" fill="none" stroke="#A3E635" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-ensemble_vote)"/>
+    <path d="M 413.0 93.0 C 553.0 93.0, 584.0 155.0, 724.0 155.0" fill="none" stroke="#A3E635" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-ensemble_vote)"/>
+    <path d="M 646.0 155.0 C 681.1 155.0, 688.9 155.0, 724.0 155.0" fill="none" stroke="#A3E635" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-ensemble_vote)"/>
+    <path d="M 878.0 155.0 C 913.1 155.0, 920.9 155.0, 956.0 155.0" fill="none" stroke="#94A3B8" stroke-width="1.8" marker-end="url(#arrow-data_flow)"/>
+    <g class="mv-node" data-node-id="input" style="cursor:pointer">
+      <rect x="56.0" y="127.0" width="124.0" height="56.0" rx="28.0" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.8" filter="url(#cardShadow)"/>
+      <text x="118.0" y="151.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#F1F5F9">Input Features</text>
+    </g>
+    <g class="mv-node" data-node-id="est_lr" style="cursor:pointer">
+      <rect x="259.0" y="56.0" width="154.0" height="74.0" rx="10" fill="#172033" stroke="#A3E635" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="260.0" y="57.0" width="152.0" height="22.0" rx="9" fill="#365314"/>
+      <text x="268.0" y="71.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">LogisticRegression</text>
+      <text x="268.0" y="95.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">LogisticRegression</text>
+    </g>
+    <g class="mv-node" data-node-id="est_rf_unfitted" style="cursor:pointer">
+      <rect x="258.0" y="172.0" width="156.0" height="82.0" rx="10" fill="#172033" stroke="#A3E635" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="259.0" y="173.0" width="154.0" height="22.0" rx="9" fill="#365314"/>
+      <text x="267.0" y="187.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">RandomForestClassifier</text>
+      <path d="M 396.0 179.0 L 390.0 188.0 M 396.0 179.0 L 402.0 188.0" stroke="#A3E635" stroke-width="1.4"/>
+      <circle cx="396.0" cy="179.0" r="2" fill="#A3E635"/><circle cx="390.0" cy="188.0" r="2" fill="#A3E635"/><circle cx="402.0" cy="188.0" r="2" fill="#A3E635"/>
+      <text x="267.0" y="211.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">Tree (d=0, L=0)</text>
+    </g>
+    <g class="mv-node" data-node-id="est_rf_agg" style="cursor:pointer">
+      <rect x="492.0" y="118.0" width="154.0" height="74.0" rx="10" fill="#172033" stroke="#A3E635" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="493.0" y="119.0" width="152.0" height="22.0" rx="9" fill="#365314"/>
+      <text x="501.0" y="133.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">Ensemble Vote</text>
+      <text x="501.0" y="157.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">Aggregate (Aggregate (mean/vote))</text>
+    </g>
+    <g class="mv-node" data-node-id="est_agg" style="cursor:pointer">
+      <rect x="724.0" y="118.0" width="154.0" height="74.0" rx="10" fill="#172033" stroke="#A3E635" stroke-width="1.6" filter="url(#cardShadow)"/>
+      <rect x="725.0" y="119.0" width="152.0" height="22.0" rx="9" fill="#365314"/>
+      <text x="733.0" y="133.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F1F5F9">StackingClassifier</text>
+      <text x="733.0" y="157.0" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#F1F5F9">Aggregate (Aggregate (StackingClassifier))</text>
+    </g>
+    <g class="mv-node" data-node-id="output" style="cursor:pointer">
+      <rect x="956.0" y="127.0" width="124.0" height="56.0" rx="28.0" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.8" filter="url(#cardShadow)"/>
+      <text x="1018.0" y="151.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#F1F5F9">Prediction</text>
+    </g>
+  </g>
+  <line x1="0" y1="396.0" x2="1136.0" y2="396.0" stroke="#334155" stroke-width="1"/>
+  <rect y="396.0" width="1136.0" height="62.0" fill="#111827"/>
+  <rect x="28.0" y="411.0" width="11" height="11" rx="2.5" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="44.0" y="420.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">I/O</text>
+  <rect x="74.6" y="411.0" width="11" height="11" rx="2.5" fill="#365314" stroke="#A3E635" stroke-width="1.4"/>
+  <text x="90.6" y="420.0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" fill="#94A3B8">Classical ML</text>
+  <text x="1108.0" y="442.0" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#94A3B8">Generated by ModelViz v0.1.0 · sklearn (introspection)</text>
+</svg>
