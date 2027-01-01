@@ -53,19 +53,34 @@ jobs:
           cargo build --release --target ${{ matrix.target }} -p modelviz-cli
           python scripts/bundle_rust_binary.py target/${{ matrix.target }}/release/${{ matrix.bin_name }} --tag ${{ matrix.tag }}
 
-      - name: Inspect native binary format, architecture & ABI compatibility
+      - name: Enforce native binary format, architecture & ABI compatibility (fail-closed)
         shell: bash
         run: |
+          set -euo pipefail
           BIN="python/modelviz/_bin/${{ matrix.tag }}/${{ matrix.bin_name }}"
+          test -f "$BIN"
           ls -la "$BIN"
           if [ "${{ matrix.tag }}" = "linux-x86_64" ]; then
+            test -x "$BIN"
             file "$BIN"
-            readelf -h "$BIN" | grep -E "Class|Machine"
-            ldd "$BIN"
-            objdump -T "$BIN" | grep -oE "GLIBC_[0-9]+\.[0-9]+" | sort -uV | tail -n 5 || true
+            HDR="$(readelf -h "$BIN")"
+            echo "$HDR" | grep -E "Class|Machine"
+            echo "$HDR" | grep -q "ELF64"
+            echo "$HDR" | grep -q "X86-64"
+            LDD_OUT="$(ldd "$BIN")"
+            echo "$LDD_OUT"
+            ! echo "$LDD_OUT" | grep -q "not found"
+            OBJ_OUT="$(objdump -T "$BIN")"
+            python -c "import re, sys; vers=sorted({tuple(map(int, m.groups())) for m in re.finditer(r'GLIBC_(\d+)\.(\d+)', sys.stdin.read())}); print('GLIBC versions:', vers); max_v=max(vers, default=(0,0)); assert max_v <= (2, 17), f'GLIBC {max_v} exceeds manylinux_2_17 baseline!'; print('GLIBC OK:', max_v)" <<< "$OBJ_OUT"
           elif [ "${{ matrix.tag }}" = "macos-arm64" ]; then
+            test -x "$BIN"
             file "$BIN"
+            ARCHS="$(lipo -archs "$BIN")"
+            echo "Mach-O archs: $ARCHS"
+            test "$ARCHS" = "arm64"
             otool -L "$BIN"
+          elif [ "${{ matrix.tag }}" = "windows-x86_64" ]; then
+            python -c "import importlib.util, setuptools; setuptools.setup=lambda **k: None; s=importlib.util.spec_from_file_location('mv_s','setup.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); from pathlib import Path; got=m.detect_binary_os_and_arch(Path('$BIN')); print('PE header:', got); assert got==('windows','x86_64'), f'Unexpected PE: {got}'"
           fi
 
       - name: Build platform-tagged Python wheel
@@ -75,11 +90,12 @@ jobs:
           python -m pip install --upgrade pip setuptools wheel
           python -m pip wheel . --no-deps --no-build-isolation -w dist
 
-      - name: Verify wheel tag, metadata & exclusive platform binary
+      - name: Verify wheel tag, metadata & exclusive platform binary (fail-closed)
         shell: bash
         run: |
+          set -euo pipefail
           python -m zipfile -l dist/*.whl
-          python -c "import glob, zipfile; whl=glob.glob('dist/*.whl')[0]; assert 'py3-none-any' not in whl, f'Wrong tag: {whl}'; assert '${{ matrix.plat_name }}' in whl, f'Unexpected tag: {whl}'; z=zipfile.ZipFile(whl); bins=[n for n in z.namelist() if '_bin/' in n and (n.endswith('/modelviz') or n.endswith('/modelviz.exe'))]; assert len(bins)==1 and '_bin/${{ matrix.tag }}/${{ matrix.bin_name }}' in bins[0], f'Unexpected bundled binaries: {bins}'; print('VERIFIED exclusive binary:', bins[0])"
+          python -c "import glob, zipfile; whls=glob.glob('dist/*.whl'); assert len(whls)==1, whls; whl=whls[0]; assert 'py3-none-any' not in whl, f'Wrong tag: {whl}'; assert '${{ matrix.plat_name }}' in whl, f'Unexpected tag: {whl}'; z=zipfile.ZipFile(whl); names=z.namelist(); wt=[n for n in names if n.endswith('.dist-info/WHEEL')][0]; wtxt=z.read(wt).decode(); assert 'Root-Is-Purelib: false' in wtxt, wtxt; assert 'Tag: py3-none-${{ matrix.plat_name }}' in wtxt, wtxt; mt=[n for n in names if n.endswith('.dist-info/METADATA')][0]; mtxt=z.read(mt).decode(); assert 'Version: 0.9.20' in mtxt, mtxt; bins=[n for n in names if '_bin/' in n and (n.endswith('/modelviz') or n.endswith('/modelviz.exe'))]; assert len(bins)==1 and '_bin/${{ matrix.tag }}/${{ matrix.bin_name }}' in bins[0], f'Unexpected bundled binaries: {bins}'; print('VERIFIED wheel & exclusive binary:', whl, bins[0])"
 
       - name: Clean venv install, doctor, SVG smoke & ResNet-18 test
         shell: bash
