@@ -16,7 +16,14 @@ def collapse_to_stage_overview(ir: ModelIR, *, max_nodes: int = 16) -> ModelIR:
     if len(ir.nodes) <= max_nodes:
         return ir
 
-    def stage_key(node: NodeSpec) -> str:
+    # Inherit stage key for ungrouped functional ops (e.g. FX `add`, `relu`) from their
+    # predecessors when all predecessors share a single stage — prevents fake cycles like
+    # stage_layer1 -> add -> stage_layer1!
+    incoming_by_node: dict[str, list[EdgeSpec]] = {}
+    for e in ir.edges:
+        incoming_by_node.setdefault(e.target, []).append(e)
+
+    def raw_stage_key(node: NodeSpec) -> str:
         if node.op_type in {"input", "output"}:
             return node.id
         if node.group:
@@ -25,13 +32,34 @@ def collapse_to_stage_overview(ir: ModelIR, *, max_nodes: int = 16) -> ModelIR:
             return node.name.split(".")[0]
         return node.name
 
+    raw_keys: dict[str, str] = {n.id: raw_stage_key(n) for n in ir.nodes}
+    resolved_keys: dict[str, str] = {}
+    for n in ir.nodes:
+        if n.group or n.op_type in {"input", "output"}:
+            resolved_keys[n.id] = raw_keys[n.id]
+        else:
+            preds = [resolved_keys.get(e.source, raw_keys.get(e.source, "")) for e in incoming_by_node.get(n.id, ())]
+            pred_stages = {p for p in preds if p}
+            if len(pred_stages) == 1:
+                resolved_keys[n.id] = next(iter(pred_stages))
+            else:
+                resolved_keys[n.id] = raw_keys[n.id]
+
     stage_order: list[str] = []
     stage_nodes: dict[str, list[NodeSpec]] = {}
+    # Use contiguous run keys so collapsing a DAG NEVER introduces a cycle!
+    prev_run_key: str | None = None
+    run_counter = 0
     for node in ir.nodes:
-        key = stage_key(node)
-        if key not in stage_nodes:
+        base_key = resolved_keys[node.id]
+        if base_key == prev_run_key and stage_order:
+            key = stage_order[-1]
+        else:
+            run_counter += 1
+            key = base_key if base_key not in stage_nodes else f"{base_key}_{run_counter}"
             stage_order.append(key)
             stage_nodes[key] = []
+            prev_run_key = base_key
         stage_nodes[key].append(node)
 
     if len(stage_order) >= len(ir.nodes) - 2:
@@ -43,11 +71,6 @@ def collapse_to_stage_overview(ir: ModelIR, *, max_nodes: int = 16) -> ModelIR:
         sid = members[0].id if len(members) == 1 else f"stage_{key}"
         for m in members:
             node_to_stage[m.id] = sid
-
-    # Build incoming edge index for verified residual classification
-    incoming_by_node: dict[str, list[EdgeSpec]] = {}
-    for e in ir.edges:
-        incoming_by_node.setdefault(e.target, []).append(e)
 
     # Track internal edges & residual shortcuts per stage (never silently discarded)
     internal_count: dict[str, int] = {k: 0 for k in stage_order}
