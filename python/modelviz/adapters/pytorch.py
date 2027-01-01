@@ -35,19 +35,38 @@ def _infer_family(model: Any) -> str:
     return "generic"
 
 
-def _estimate_module_flops(mod: Any, out_shape: tuple[int, ...] | None) -> int | None:
+def _estimate_module_flops(
+    mod: Any,
+    out_shape: tuple[int, ...] | None,
+    *,
+    in_shape: tuple[int, ...] | None = None,
+) -> int | None:
     """Estimates FLOPs using the explicit convention ``FLOPs = 2 * MACs`` (1 mul + 1 add).
 
-    Returns ``None`` for unsupported layers or unknown output shapes (never fabricates).
+    Excludes bias additions, normalization, pooling, and activations.
+    Returns ``None`` for unsupported layers or unknown shapes (never fabricates).
+
+    - ``Conv2d``: ``2 * B * C_out * H_out * W_out * (C_in / groups) * kH * kW``
+    - ``ConvTranspose2d``: ``2 * B * C_in * H_in * W_in * (C_out / groups) * kH * kW``
+      (exact input-based kernel multiplication count)
+    - ``Linear``: ``2 * prod(leading_dims) * in_features * out_features``
     """
     cls_name = type(mod).__name__
-    if cls_name in {"Conv2d", "ConvTranspose2d"} and out_shape and len(out_shape) == 4:
+    if cls_name == "Conv2d" and out_shape and len(out_shape) == 4:
         b, c_out, h_out, w_out = out_shape
         kh = mod.kernel_size[0] if isinstance(mod.kernel_size, tuple) else int(mod.kernel_size)
         kw = mod.kernel_size[1] if isinstance(mod.kernel_size, tuple) else int(mod.kernel_size)
         groups = max(int(getattr(mod, "groups", 1)), 1)
         c_in = int(mod.in_channels)
         macs = b * c_out * h_out * w_out * (c_in // groups) * kh * kw
+        return int(2 * macs)
+    if cls_name == "ConvTranspose2d" and in_shape and len(in_shape) == 4:
+        b, c_in, h_in, w_in = in_shape
+        kh = mod.kernel_size[0] if isinstance(mod.kernel_size, tuple) else int(mod.kernel_size)
+        kw = mod.kernel_size[1] if isinstance(mod.kernel_size, tuple) else int(mod.kernel_size)
+        groups = max(int(getattr(mod, "groups", 1)), 1)
+        c_out = int(mod.out_channels)
+        macs = b * c_in * h_in * w_in * (c_out // groups) * kh * kw
         return int(2 * macs)
     if cls_name == "Linear" and out_shape:
         tokens = 1
@@ -198,7 +217,12 @@ def extract_pytorch_model(
                     params = _module_params(mod, seen_ptrs)
                     cov = "verified" if op_type != "custom" else "inferred"
                     out_shape = out_specs[0].shape if out_specs else None
-                    flops = _estimate_module_flops(mod, out_shape)
+                    in_shape: tuple[int, ...] | None = None
+                    if fx_node.all_input_nodes:
+                        in_meta = fx_node.all_input_nodes[0].meta.get("tensor_meta")
+                        if in_meta is not None and hasattr(in_meta, "shape"):
+                            in_shape = tuple(int(d) for d in in_meta.shape)
+                    flops = _estimate_module_flops(mod, out_shape, in_shape=in_shape)
                     if flops is not None:
                         extra["execution"] = {"flops": flops}
                 else:

@@ -1,4 +1,6 @@
-"""Hierarchical stage-level overview collapse for readable publication plates."""
+"""Hierarchical stage-level overview collapse preserving edge kinds, multiplicity,
+internal shortcut counts, and verified residual-block classification.
+"""
 
 from __future__ import annotations
 
@@ -6,15 +8,14 @@ from ..ir import EdgeSpec, ModelIR, NodeSpec, ParameterStats
 
 
 def collapse_to_stage_overview(ir: ModelIR, *, max_nodes: int = 16) -> ModelIR:
-    """Collapses large flat IR graphs (e.g. 68-node ResNet-18) into compact stage blocks
-    preserving exact total parameters, FLOPs, output shapes, and residual skip markers.
+    """Collapses large flat IR graphs into compact stage blocks without silently
+    discarding internal shortcut semantics, distinct edge kinds, or edge multiplicity.
 
     Small graphs (``len(ir.nodes) <= max_nodes``) are returned unchanged.
     """
     if len(ir.nodes) <= max_nodes:
         return ir
 
-    # Group consecutive nodes by their top-level module prefix (e.g., layer1, layer2, ...)
     def stage_key(node: NodeSpec) -> str:
         if node.op_type in {"input", "output"}:
             return node.id
@@ -33,9 +34,43 @@ def collapse_to_stage_overview(ir: ModelIR, *, max_nodes: int = 16) -> ModelIR:
             stage_nodes[key] = []
         stage_nodes[key].append(node)
 
-    # Only collapse if grouping meaningfully shrinks the diagram
     if len(stage_order) >= len(ir.nodes) - 2:
         return ir
+
+    # Map original node IDs -> stage IDs
+    node_to_stage: dict[str, str] = {}
+    for key, members in stage_nodes.items():
+        sid = members[0].id if len(members) == 1 else f"stage_{key}"
+        for m in members:
+            node_to_stage[m.id] = sid
+
+    # Build incoming edge index for verified residual classification
+    incoming_by_node: dict[str, list[EdgeSpec]] = {}
+    for e in ir.edges:
+        incoming_by_node.setdefault(e.target, []).append(e)
+
+    # Track internal edges & residual shortcuts per stage (never silently discarded)
+    internal_count: dict[str, int] = {k: 0 for k in stage_order}
+    internal_residual: dict[str, int] = {k: 0 for k in stage_order}
+    external_groups: dict[tuple[str, str, str], list[EdgeSpec]] = {}
+
+    for e in ir.edges:
+        src_s = node_to_stage.get(e.source)
+        dst_s = node_to_stage.get(e.target)
+        if not src_s or not dst_s:
+            continue
+        if src_s == dst_s:
+            # Find stage key matching src_s
+            for key in stage_order:
+                sid = stage_nodes[key][0].id if len(stage_nodes[key]) == 1 else f"stage_{key}"
+                if sid == src_s:
+                    internal_count[key] += 1
+                    if e.kind in {"residual_skip", "skip_concat"}:
+                        internal_residual[key] += 1
+                    break
+        else:
+            # Preserve distinct edge kinds between the same (src_stage, dst_stage) pair!
+            external_groups.setdefault((src_s, dst_s, e.kind), []).append(e)
 
     new_nodes: list[NodeSpec] = []
     for key in stage_order:
@@ -46,26 +81,45 @@ def collapse_to_stage_overview(ir: ModelIR, *, max_nodes: int = 16) -> ModelIR:
 
         total_p = sum(m.params.total for m in members if not m.params.shared)
         train_p = sum(m.params.trainable for m in members if not m.params.shared)
-        flops = sum(
-            int(m.extra.get("execution", {}).get("flops", 0))
+        flops_vals = [
+            int(m.extra["execution"]["flops"])
             for m in members
             if isinstance(m.extra.get("execution"), dict)
+            and m.extra["execution"].get("flops") is not None
+        ]
+        has_verified_residual = internal_residual[key] > 0 or any(
+            m.op_type == "add" and len(incoming_by_node.get(m.id, ())) >= 2
+            for m in members
         )
-        has_skip = any(m.op_type == "add" for m in members)
+        has_projection = any("downsample" in m.name.lower() for m in members)
         last_out = next((m.outputs for m in reversed(members) if m.outputs), [])
         first_in = next((m.inputs for m in members if m.inputs), [])
-        op_type = "residual_block" if has_skip else members[0].op_type
-        label = f"{len(members)} ops" + (" · residual" if has_skip else "")
+        op_type = "residual_block" if has_verified_residual else members[0].op_type
+
+        desc_parts = [f"{len(members)} ops", f"{internal_count[key]} internal"]
+        if internal_residual[key] > 0:
+            desc_parts.append(f"{internal_residual[key]} skip")
+        elif has_verified_residual:
+            desc_parts.append("residual")
+        if has_projection:
+            desc_parts.append("proj")
 
         extra: dict[str, object] = {}
-        if flops > 0:
-            extra["execution"] = {"flops": flops}
+        if flops_vals:
+            extra["execution"] = {"flops": sum(flops_vals)}
+
+        meta = {
+            "collapsed_ops": str(len(members)),
+            "internal_edges": str(internal_count[key]),
+            "internal_residual_edges": str(internal_residual[key]),
+            "has_projection_shortcut": str(has_projection).lower(),
+        }
 
         new_nodes.append(
             NodeSpec(
                 id=f"stage_{key}",
                 name=key,
-                op=label,
+                op=" · ".join(desc_parts),
                 op_type=op_type,
                 inputs=list(first_in),
                 outputs=list(last_out),
@@ -74,30 +128,20 @@ def collapse_to_stage_overview(ir: ModelIR, *, max_nodes: int = 16) -> ModelIR:
                 if all(m.coverage == "verified" for m in members)
                 else "inferred",
                 extra=extra,
+                metadata=meta,
             )
         )
 
-    # Map original node IDs -> stage IDs
-    node_to_stage: dict[str, str] = {}
-    for key, members in stage_nodes.items():
-        sid = members[0].id if len(members) == 1 else f"stage_{key}"
-        for m in members:
-            node_to_stage[m.id] = sid
-
     new_edges: list[EdgeSpec] = []
-    seen_pairs: set[tuple[str, str]] = set()
-    edge_idx = 0
-    for e in ir.edges:
-        src = node_to_stage.get(e.source)
-        dst = node_to_stage.get(e.target)
-        if not src or not dst or src == dst:
-            continue
-        if (src, dst) in seen_pairs:
-            continue
-        seen_pairs.add((src, dst))
-        edge_idx += 1
+    for idx, ((src, dst, kind), grouped) in enumerate(external_groups.items(), start=1):
+        mult = len(grouped)
+        if mult == 1:
+            lbl = grouped[0].label
+        else:
+            base = grouped[0].label
+            lbl = f"{base} (×{mult})" if base else f"×{mult}"
         new_edges.append(
-            EdgeSpec(id=f"se{edge_idx}", source=src, target=dst, kind=e.kind, label=e.label)
+            EdgeSpec(id=f"se{idx}", source=src, target=dst, kind=kind, label=lbl)
         )
 
     return ModelIR(
