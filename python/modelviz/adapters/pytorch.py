@@ -77,12 +77,26 @@ def _estimate_module_flops(
     return None
 
 
-def _module_params(mod: Any, seen_ptrs: set[tuple[int, int]]) -> ParameterStats:
+def _param_storage_key(p: Any) -> tuple[int, int, tuple[int, ...], tuple[int, ...]]:
+    """Storage-aware identity key distinguishing tensor views, offsets, and strides."""
+    try:
+        storage_ptr = int(p.untyped_storage().data_ptr())
+    except Exception:
+        storage_ptr = int(p.data_ptr())
+    return (
+        storage_ptr,
+        int(p.storage_offset()),
+        tuple(int(d) for d in p.shape),
+        tuple(int(s) for s in p.stride()),
+    )
+
+
+def _module_params(mod: Any, seen_ptrs: set[tuple[int, int, tuple[int, ...], tuple[int, ...]]]) -> ParameterStats:
     total = 0
     trainable = 0
     shared = False
     for p in mod.parameters(recurse=True):
-        key = (int(p.data_ptr()), int(p.numel()))
+        key = _param_storage_key(p)
         n = int(p.numel())
         if key in seen_ptrs:
             shared = True
@@ -158,7 +172,7 @@ def extract_pytorch_model(
     model_name = type(model).__name__
     family = _infer_family(model)
     modules = dict(model.named_modules())
-    seen_ptrs: set[tuple[int, int]] = set()
+    seen_ptrs: set[tuple[int, int, tuple[int, ...], tuple[int, ...]]] = set()
 
     ir = ModelIR(
         name=model_name,
