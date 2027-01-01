@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "modelviz"
-version = "0.8.7"
+version = "0.8.8"
 description = "Typesafe, publication-grade visual representation engine for ML/DL models (Rust core)."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -28,8 +28,9 @@ transformers = ["torch>=2.1", "transformers>=4.36"]
 gnn = ["torch>=2.1", "torch_geometric>=2.4"]
 sklearn = ["scikit-learn>=1.3"]
 onnx = ["onnx>=1.14"]
+png = ["Pillow>=10.0"]
 dev = ["pytest>=7.4", "mypy>=1.7"]
-all = ["torch>=2.1", "torchvision>=0.16", "scikit-learn>=1.3", "onnx>=1.14"]
+all = ["torch>=2.1", "torchvision>=0.16", "scikit-learn>=1.3", "onnx>=1.14", "Pillow>=10.0"]
 
 [project.scripts]
 modelviz-py = "modelviz.cli:main"

@@ -12,6 +12,7 @@ from .interpretability import (
 )
 from .overview import collapse_to_stage_overview
 from .parameters import render_parameter_analysis_svg
+from .png_export import svg_to_png_bytes
 from .tensor_flow import render_tensor_flow_svg
 
 __all__ = [
@@ -31,4 +32,5 @@ __all__ = [
     "render_attribution_svg",
     "render_parameter_analysis_svg",
     "render_tensor_flow_svg",
+    "svg_to_png_bytes",
 ]

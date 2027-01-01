@@ -1,36 +1,57 @@
-# ModelViz (Rust)
+# ModelViz
 
-A typesafe, zero-dependency Rust engine for turning ML/DL models into publication-grade architecture illustrations, interactive HTML explorers, comparative figures, and validated Universal Model IR (JSON).
+**Architecture-aware, publication-grade visualization for ML/DL models — powered by a typesafe Rust core.**
 
-## Design Principles
+- **Rust Core (`#![forbid(unsafe_code)]`, zero external dependencies):** Universal Model IR, validation, $O(N+E)$ layered & symmetric U-Net layout, SVG & offline interactive HTML rendering.
+- **Python API & Adapters:** PyTorch (`torch.fx`, activations, attention heatmaps, saliency, Integrated Gradients, FLOPs = 2×MACs), scikit-learn pipelines/ensembles, and static ONNX.
+- **Export Formats:** **SVG** (primary vector), **PNG** (`report.save("model.png")` via optional `cairosvg` or built-in Pillow renderer), **interactive HTML** (offline, strict CSP), and **JSON IR**.
 
-- **`#![forbid(unsafe_code)]`** across every crate in the workspace.
-- **Zero external crate dependencies** (`std`-only) — instant builds, deterministic output, zero supply-chain risk.
-- **Universal Model IR (`modelviz-core`)** — supports hierarchical subgraphs, cyclic/recurrent edges, tensor specs, parameter & FLOP stats, provenance metadata, coverage status (`verified`, `inferred`, `unresolved`, `unsupported`, `runtime_dependent`), and structural validation.
-- **Architecture-aware layout (`modelviz-layout`)** — specialized layered and U-Net symmetric layouts with elevated residual skip arcs and bounding group containers.
-- **Multi-style rendering (`modelviz-render`)** — `scientific` (Nature/IEEE), `technical` (blueprint grid), and `modern` (3D-inspired stacked feature-map blocks, dark slate), plus self-contained offline interactive HTML explorers and side-by-side comparison figures.
+## Quick Install
 
-## Quick Start
-
-```powershell
-cargo test --workspace
-cargo clippy --workspace --all-targets
-cargo run -p modelviz-cli -- gallery --out-dir examples
+### Google Colab / Linux `x86_64` (Zero Rust needed)
+```python
+!pip install --no-cache-dir \
+  https://github.com/SagarInspires/ModelViz/releases/download/v0.8.2/modelviz-0.8.2-py3-none-manylinux_2_17_x86_64.whl
 ```
 
-### CLI Commands
+### Quickstart
+```python
+import torch
+import torch.nn as nn
+import modelviz
 
-```powershell
-# List built-in reference models
-cargo run -p modelviz-cli -- list
+model = nn.Sequential(
+    nn.Linear(128, 64),
+    nn.ReLU(),
+    nn.Linear(64, 10),
+)
 
-# Render a specific model in any style/format (svg, html, json)
-cargo run -p modelviz-cli -- render resnet --style modern --format svg --out examples/resnet.svg
-cargo run -p modelviz-cli -- render unet --style scientific --format html --out examples/unet.html
-
-# Compare two models side by side
-cargo run -p modelviz-cli -- compare resnet transformer --style modern --out examples/compare.svg
-
-# Validate IR integrity and coverage
-cargo run -p modelviz-cli -- validate transformer
+result = modelviz.draw(model, input_data=torch.randn(1, 128), style="scientific")
+result.save("mlp.svg")
+result.save("mlp.png")
+result.save("mlp.html")
 ```
+
+### Complete Deep Visualization Report
+```python
+report = modelviz.visualize(model, input_data=x, style="scientific")
+report.save("model_report/")
+```
+
+## Diagnostics & Verification
+```bash
+python -m modelviz doctor
+```
+
+## Documentation
+- [Getting Started](GETTING_STARTED.md)
+- [Installation Guide](INSTALL.md)
+- [Security Policy](SECURITY.md) & [Threat Model](docs/THREAT_MODEL.md)
+- [Compatibility Matrix](docs/COMPATIBILITY_MATRIX.md)
+- [Real-Model Validation Evidence](docs/VALIDATION_EVIDENCE_086.md)
+- [Coverage Audit (0.8.7)](docs/COVERAGE_AUDIT_087.md)
+
+## Known Limitations
+- Attention capture currently instruments `nn.MultiheadAttention` (not fused SDPA / FlashAttention).
+- FLOPs use `2 × MACs` for `Conv2d`, `ConvTranspose2d`, and `Linear` (excluding bias, norm, pooling, and activations).
+- Pickle checkpoints (`.pt`/`.pth`/`.pkl`) are refused by path and magic bytes; load weights safely via `safetensors` or `torch.load(..., weights_only=True, map_location="cpu")`.

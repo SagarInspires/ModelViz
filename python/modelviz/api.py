@@ -12,13 +12,18 @@ from typing import Any, Literal
 
 def _atomic_write_text(dest: Path, content: str) -> None:
     """Writes ``content`` to a sibling temp file then atomically replaces ``dest``."""
+    _atomic_write_bytes(dest, content.encode("utf-8"))
+
+
+def _atomic_write_bytes(dest: Path, data: bytes) -> None:
+    """Writes binary ``data`` to a sibling temp file then atomically replaces ``dest``."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(
         prefix=".modelviz_", suffix=".tmp", dir=str(dest.parent)
     )
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as fh:
-            fh.write(content)
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
         os.replace(tmp_name, dest)
     except Exception:
         try:
@@ -61,20 +66,28 @@ class ModelReport:
         """Returns the deterministic JSON IR."""
         return json.dumps(self.ir.to_dict(), indent=2, ensure_ascii=False)
 
-    def save(self, path: str | Path) -> Path:
-        """Saves this report based on file extension (``.svg``, ``.html``, ``.json``)."""
+    def to_png(self, *, scale: float = 2.0) -> bytes:
+        """Rasterizes the rendered SVG to PNG bytes (uses ``cairosvg`` or Pillow)."""
+        from .analysis.png_export import svg_to_png_bytes
+
+        return svg_to_png_bytes(self.to_svg(), scale=scale)
+
+    def save(self, path: str | Path, *, scale: float = 2.0) -> Path:
+        """Saves this report based on extension (``.svg``, ``.png``, ``.html``, ``.json``)."""
         dest = Path(path)
         dest.parent.mkdir(parents=True, exist_ok=True)
         suffix = dest.suffix.lower()
         if suffix == ".svg":
             _atomic_write_text(dest, self.to_svg())
+        elif suffix == ".png":
+            _atomic_write_bytes(dest, self.to_png(scale=scale))
         elif suffix in {".html", ".htm"}:
             _atomic_write_text(dest, self.to_html())
         elif suffix == ".json":
             _atomic_write_text(dest, self.to_json())
         else:
             raise ExtractionError(
-                f"Unsupported output extension '{suffix}'. Use .svg, .html, or .json."
+                f"Unsupported output extension '{suffix}'. Use .svg, .png, .html, or .json."
             )
         return dest
 
@@ -105,6 +118,7 @@ def draw(
     model: Any,
     *,
     input_shape: tuple[int, ...] | None = None,
+    input_data: Any | None = None,
     style: StyleName = "modern",
     show_shapes: bool = True,
     show_params: bool = True,
@@ -113,6 +127,8 @@ def draw(
     include_html: bool = False,
 ) -> ModelReport:
     """Extracts ``model`` into the Universal Model IR and renders it with Rust."""
+    if input_shape is None and input_data is not None and hasattr(input_data, "shape"):
+        input_shape = tuple(int(d) for d in input_data.shape)
     ir = _as_ir(model, input_shape=input_shape)
     ir_dict = ir.to_dict()
     svg = render_ir_via_rust(
@@ -331,7 +347,14 @@ def visualize(
             composer.add_panel(panel_labels[p_idx], title, files[key])
             p_idx += 1
     if composer.panels:
-        files["00_publication_plate.svg"] = composer.render()
+        plate_svg = composer.render()
+        files["00_publication_plate.svg"] = plate_svg
+        try:
+            from .analysis.png_export import svg_to_png_bytes
+
+            _ = svg_to_png_bytes
+        except Exception:
+            pass
 
     validation = validate_ir_via_rust(ir_dict)
     for req_name, fname in (
