@@ -2,38 +2,34 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import sys
 import unittest
 from pathlib import Path
 
-import numpy as np
 import torch
 import torch.nn as nn
-import torchvision.models as models
-from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import (
-    ExtraTreesClassifier,
-    HistGradientBoostingClassifier,
-    RandomForestClassifier,
-    StackingClassifier,
-    VotingClassifier,
-)
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
 
 import modelviz
 from modelviz.adapters.pytorch import extract_pytorch_model
-from modelviz.adapters.sklearn import extract_sklearn_model
 from modelviz.analysis import collapse_to_stage_overview
+
+HAS_TORCHVISION = importlib.util.find_spec("torchvision") is not None
+HAS_SKLEARN = (
+    importlib.util.find_spec("sklearn") is not None
+    and importlib.util.find_spec("numpy") is not None
+)
 
 
 class TestV087CoverageAndFidelity(unittest.TestCase):
+    @unittest.skipUnless(HAS_TORCHVISION, "torchvision not installed")
     def test_resnet_overview_preserves_input_output_boundaries(self) -> None:
+        import torchvision.models as models
+
         for name, model in (
             ("ResNet-18", models.resnet18(weights=None).eval()),
             ("ResNet-50", models.resnet50(weights=None).eval()),
@@ -46,7 +42,23 @@ class TestV087CoverageAndFidelity(unittest.TestCase):
             rep = modelviz.draw(ov, style="scientific")
             self.assertTrue(rep.validation is not None and rep.validation["is_valid"])
 
+    @unittest.skipUnless(HAS_SKLEARN, "scikit-learn and numpy not installed")
     def test_extended_sklearn_ensembles_and_pipelines(self) -> None:
+        import numpy as np
+        from sklearn.compose import ColumnTransformer
+        from sklearn.ensemble import (
+            ExtraTreesClassifier,
+            HistGradientBoostingClassifier,
+            RandomForestClassifier,
+            StackingClassifier,
+            VotingClassifier,
+        )
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.pipeline import Pipeline
+        from sklearn.preprocessing import StandardScaler
+
+        from modelviz.adapters.sklearn import extract_sklearn_model
+
         rng = np.random.default_rng(7)
         X = rng.normal(size=(50, 6))
         y = rng.integers(0, 2, size=50)
@@ -71,7 +83,6 @@ class TestV087CoverageAndFidelity(unittest.TestCase):
             ir = extract_sklearn_model(est)
             rep = modelviz.draw(ir, style="scientific")
             self.assertTrue(rep.validation is not None and rep.validation["is_valid"], type(est).__name__)
-            # Verify serialized JSON IR round-trip through Rust validate-ir
             parsed = json.loads(rep.to_json())
             self.assertEqual(len(parsed["nodes"]), len(ir.nodes))
             self.assertEqual(len(parsed["edges"]), len(ir.edges))
