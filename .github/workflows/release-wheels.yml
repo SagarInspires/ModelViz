@@ -31,11 +31,6 @@ jobs:
             tag: macos-arm64
             bin_name: modelviz
             plat_name: macosx_11_0_arm64
-          - os: macos-13
-            target: x86_64-apple-darwin
-            tag: macos-x86_64
-            bin_name: modelviz
-            plat_name: macosx_10_12_x86_64
 
     steps:
       - uses: actions/checkout@v4
