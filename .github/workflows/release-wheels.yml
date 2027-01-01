@@ -5,9 +5,12 @@ on:
     tags: ["v*"]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   wheels:
-    name: Wheel (${{ matrix.os }} / ${{ matrix.target }})
+    name: Wheel (${{ matrix.tag }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -15,15 +18,19 @@ jobs:
         include:
           - os: windows-latest
             target: x86_64-pc-windows-msvc
+            tag: windows-x86_64
             bin_name: modelviz.exe
           - os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
+            tag: linux-x86_64
             bin_name: modelviz
           - os: macos-latest
             target: aarch64-apple-darwin
+            tag: macos-arm64
             bin_name: modelviz
           - os: macos-13
             target: x86_64-apple-darwin
+            tag: macos-x86_64
             bin_name: modelviz
 
     steps:
@@ -31,7 +38,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.13"
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -42,27 +49,31 @@ jobs:
           cargo clippy --workspace --all-targets
           cargo test --workspace
 
-      - name: Build & bundle Rust executable
+      - name: Build & bundle platform Rust executable
         run: |
           cargo build --release --target ${{ matrix.target }} -p modelviz-cli
-          python scripts/bundle_rust_binary.py target/${{ matrix.target }}/release/${{ matrix.bin_name }}
+          python scripts/bundle_rust_binary.py target/${{ matrix.target }}/release/${{ matrix.bin_name }} --tag ${{ matrix.tag }}
 
       - name: Build Python wheel
         run: |
           python -m pip install --upgrade pip build
           python -m build --wheel --outdir dist
 
-      - name: Clean venv install & doctor smoke test
+      - name: Inspect wheel contents & clean venv smoke test
         shell: bash
         run: |
+          python -m zipfile -l dist/*.whl
           python -m venv .clean_venv
           source .clean_venv/bin/activate 2>/dev/null || source .clean_venv/Scripts/activate
           pip install dist/*.whl
           python -m modelviz --version
           python -m modelviz doctor --json
-          python -c "import modelviz; print('Imported ModelViz', modelviz.__version__)"
+          if [ "${{ matrix.tag }}" = "linux-x86_64" ]; then
+            pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+            python -m unittest tests/integration/test_colab_linux_install.py -v
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
-          name: modelviz-wheel-${{ matrix.target }}
+          name: modelviz-wheel-${{ matrix.tag }}
           path: dist/*.whl
