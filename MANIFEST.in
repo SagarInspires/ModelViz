@@ -1,0 +1,2 @@
+recursive-include python/modelviz/_bin *
+include README.md LICENSE* INSTALL.md GETTING_STARTED.md SECURITY.md
