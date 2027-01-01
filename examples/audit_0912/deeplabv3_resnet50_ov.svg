@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1316" height="372" viewBox="0 0 1316.4 372.0" role="img" aria-label="DeepLabV3 (Overview)">
+  <defs>
+    <marker id="atlas-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#1E293B"/>
+    </marker>
+    <marker id="atlas-skip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+  <rect width="1316.4" height="372.0" fill="#FFFFFF"/>
+  <text x="32" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700" fill="#0F172A">DeepLabV3 (Overview)</text>
+  <text x="32" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-style="italic" fill="#475569">3D tensor volume height ~ log2(H), slab width ~ log2(channels)</text>
+  <line x1="110.5" y1="190.0" x2="157.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 69.1 101.9 C 69.1 77.9, 290.6 77.9, 290.6 128.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="345.2" y1="190.0" x2="392.2" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 290.6 128.4 C 290.6 88.4, 540.4 88.4, 540.4 142.6" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <path d="M 290.6 128.4 C 290.6 72.4, 652.3 72.4, 652.3 159.2" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="695.5" y1="190.0" x2="742.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 540.4 142.6 C 540.4 56.4, 774.3 56.4, 774.3 128.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <path d="M 424.0 128.4 C 424.0 104.4, 891.7 104.4, 891.7 175.0" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <text x="657.9" y="101.4" text-anchor="middle" font-family="Georgia,serif" font-size="8.5" font-style="italic" fill="#1E293B">×4</text>
+  <line x1="825.7" y1="190.0" x2="872.7" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="909.7" y1="190.0" x2="956.7" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="1021.1" y1="190.0" x2="1068.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 175.5 142.6 C 175.5 61.9, 1090.6 61.9, 1090.6 101.9" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="1139.3" y1="190.0" x2="1186.3" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <rect x="58.0" y="121.2" width="22.2" height="137.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="58.0,121.2 85.3,101.9 107.5,101.9 80.2,121.2" fill="#F1F5F9" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="80.2,121.2 107.5,101.9 107.5,239.4 80.2,258.8" fill="#CBD5E1" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="80.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">x</text>
+  <text x="80.1" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">128×128×3</text>
+  <rect x="161.5" y="154.0" width="28.0" height="72.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="161.5,154.0 177.6,142.6 205.6,142.6 189.5,154.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="189.5,154.0 205.6,142.6 205.6,214.6 189.5,226.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="182.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">getattr</text>
+  <rect x="259.6" y="143.0" width="62.0" height="94.0" fill="#93C5FD" stroke="#1E3A8A" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="259.6,143.0 280.2,128.4 342.2,128.4 321.6,143.0" fill="#BFDBFE" stroke="#1E3A8A" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="321.6,143.0 342.2,128.4 342.2,222.4 321.6,237.0" fill="#60A5FA" stroke="#1E3A8A" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="298.9" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">backbone</text>
+  <text x="298.9" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">16×16×2048</text>
+  <text x="298.9" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">23.51M params</text>
+  <rect x="396.2" y="143.0" width="55.6" height="94.0" fill="#93C5FD" stroke="#1E3A8A" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="396.2,143.0 416.8,128.4 472.4,128.4 451.8,143.0" fill="#BFDBFE" stroke="#1E3A8A" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="451.8,143.0 472.4,128.4 472.4,222.4 451.8,237.0" fill="#60A5FA" stroke="#1E3A8A" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="432.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">classifier</text>
+  <text x="432.3" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">16×16×256</text>
+  <text x="432.3" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">14.68M params</text>
+  <rect x="526.4" y="154.0" width="28.0" height="72.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="526.4,154.0 542.5,142.6 570.5,142.6 554.4,154.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="554.4,154.0 570.5,142.6 570.5,214.6 554.4,226.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="546.9" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">backbone_5</text>
+  <rect x="624.5" y="168.0" width="55.6" height="44.0" fill="#C4B5FD" stroke="#4C1D95" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="624.5,168.0 636.9,159.2 692.5,159.2 680.1,168.0" fill="#DDD6FE" stroke="#4C1D95" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="680.1,168.0 692.5,159.2 692.5,203.2 680.1,212.0" fill="#A78BFA" stroke="#4C1D95" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="657.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">classifier_6</text>
+  <text x="657.3" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1×1×256</text>
+  <text x="657.3" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">524.8K params</text>
+  <rect x="746.5" y="143.0" width="55.6" height="94.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="746.5,143.0 767.1,128.4 822.7,128.4 802.1,143.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="802.1,143.0 822.7,128.4 822.7,222.4 802.1,237.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="782.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">interpolate</text>
+  <text x="782.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">16×16×256</text>
+  <circle cx="891.7" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="888.7" y1="183.5" x2="888.7" y2="196.5" stroke="#78350F" stroke-width="1.8"/>
+  <line x1="894.7" y1="183.5" x2="894.7" y2="196.5" stroke="#78350F" stroke-width="1.8"/>
+  <text x="891.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">cat</text>
+  <rect x="960.7" y="143.0" width="36.8" height="94.0" fill="#93C5FD" stroke="#1E3A8A" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="960.7,143.0 981.3,128.4 1018.1,128.4 997.6,143.0" fill="#BFDBFE" stroke="#1E3A8A" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="997.6,143.0 1018.1,128.4 1018.1,222.4 997.6,237.0" fill="#60A5FA" stroke="#1E3A8A" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="987.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">classifier_9</text>
+  <text x="987.4" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">16×16×21</text>
+  <text x="987.4" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">923.9K params</text>
+  <rect x="1072.1" y="121.2" width="36.8" height="137.5" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1072.1,121.2 1099.4,101.9 1136.3,101.9 1109.0,121.2" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1109.0,121.2 1136.3,101.9 1136.3,239.4 1109.0,258.8" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1101.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">interpolate</text>
+  <text x="1101.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">128×128×21</text>
+  <rect x="1190.3" y="154.0" width="28.0" height="72.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1190.3,154.0 1206.4,142.6 1234.4,142.6 1218.3,154.0" fill="#F1F5F9" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1218.3,154.0 1234.4,142.6 1234.4,214.6 1218.3,226.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1210.8" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Output</text>
+  <text x="658.2" y="356" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" fill="#0F172A">Figure 1: DeepLabV3 (Overview) (11 nodes, 39.64M params, 20.45B FLOPs).</text>
+</svg>

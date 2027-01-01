@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.13 (Local Release Candidate Audit — not pushed/tagged)
+- Verified repeated `get_attr` parameter references are deduplicated via storage key (`test_repeated_get_attr_not_double_counted`).
+- Completed final Rust (`cargo test` + `clippy -D warnings`) and Python full-suite regression audit.
+
+## 0.9.12 (Local Architecture Fidelity Audit — not pushed/tagged)
+- Caught and fixed missing bare `nn.Parameter` `get_attr` accounting in `python/modelviz/adapters/pytorch.py` (`ViT-B/16`: `class_token` + `encoder.pos_embedding`, `-152,064` params).
+- Achieved **7/7 exact parameter reconciliation** across real `torchvision` models (`resnet18`, `resnet50`, `vgg16`, `mobilenet_v2`, `efficientnet_b0`, `vit_b_16`, `deeplabv3_resnet50`), all deterministic with zero Rust IR errors/cycles.
+- Visually inspected rendered Atlas overview PNGs for `efficientnet_b0`, `vit_b_16`, and `deeplabv3_resnet50`.
+
 ## 0.9.9 (Local RC Preparation — not pushed/tagged)
 - Added structured GitHub beta feedback issue template (`.github/ISSUE_TEMPLATE/beta_feedback.md`).
 - Updated `docs/RELEASE_READINESS.md` with exact `0.9.8` Windows wheel evidence and honest platform matrix.

@@ -297,6 +297,44 @@ def extract_pytorch_model(
                         coverage="verified",
                     )
                 )
+            elif fx_node.op == "get_attr":
+                # Account for bare nn.Parameter attributes (e.g. ViT class_token, pos_embedding)
+                target = str(fx_node.target)
+                attr_obj: Any = model
+                for part in target.split("."):
+                    attr_obj = getattr(attr_obj, part, None)
+                    if attr_obj is None:
+                        break
+                params = ParameterStats()
+                op_sig = f"get_attr:{target}"
+                op_type = "custom"
+                cov = "unresolved"
+                if isinstance(attr_obj, torch.nn.Parameter):
+                    key = _param_storage_key(attr_obj)
+                    n = int(attr_obj.numel())
+                    if key in seen_ptrs:
+                        params = ParameterStats(total=0, trainable=0, shared=True)
+                    else:
+                        seen_ptrs.add(key)
+                        params = ParameterStats(
+                            total=n,
+                            trainable=n if attr_obj.requires_grad else 0,
+                            shared=False,
+                        )
+                    op_sig = f"Parameter {tuple(int(d) for d in attr_obj.shape)}"
+                    op_type = "embedding"
+                    cov = "verified"
+                ir.nodes.append(
+                    NodeSpec(
+                        id=nid,
+                        name=target,
+                        op=op_sig,
+                        op_type=op_type,
+                        outputs=out_specs,
+                        params=params,
+                        coverage=cov,
+                    )
+                )
             else:
                 ir.nodes.append(
                     NodeSpec(
