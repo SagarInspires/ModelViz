@@ -26,7 +26,12 @@ from .ir import (
     TensorSpec,
 )
 
-__version__ = "0.8.8"
+try:
+    from importlib.metadata import PackageNotFoundError, version as _pkg_version
+
+    __version__ = _pkg_version("modelviz")
+except Exception:
+    __version__ = "0.9.8"
 
 __all__ = [
     "BackendError",

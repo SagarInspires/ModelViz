@@ -18,7 +18,9 @@ from .interpretability import (
 from .overview import collapse_to_stage_overview
 from .parameters import render_parameter_analysis_svg
 from .png_export import svg_to_png_bytes
+from .quality import FigureQualityReport, evaluate_svg_quality
 from .tensor_flow import render_tensor_flow_svg
+from .themes import SCIENTIFIC_THEMES, ScientificTheme
 
 __all__ = [
     "ActivationRecord",
@@ -26,12 +28,16 @@ __all__ = [
     "AttributionResult",
     "FigureComposer",
     "FigurePanel",
+    "FigureQualityReport",
+    "SCIENTIFIC_THEMES",
+    "ScientificTheme",
     "capture_activations",
     "capture_attention",
     "collapse_to_stage_overview",
     "compute_gradcam_or_saliency",
     "compute_input_saliency_tensor",
     "compute_integrated_gradients",
+    "evaluate_svg_quality",
     "render_activations_svg",
     "render_attention_arcs_svg",
     "render_attention_svg",

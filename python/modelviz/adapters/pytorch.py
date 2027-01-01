@@ -200,8 +200,29 @@ def extract_pytorch_model(
 
         edge_idx = 0
         groups_added: set[str] = set()
+        # Topological order index for accurate main-path vs residual-skip classification
+        topo_index: dict[str, int] = {n.name: i for i, n in enumerate(traced.graph.nodes)}
+        # Map FX tuple-unpack getitem nodes emitted by MultiheadAttention -> MHA node id
+        alias_map: dict[str, str] = {}
+        mha_nids: set[str] = set()
+        for fx_node in traced.graph.nodes:
+            if fx_node.op == "call_module":
+                mod = modules.get(str(fx_node.target))
+                if mod is not None and type(mod).__name__ == "MultiheadAttention":
+                    mha_nids.add(fx_node.name)
+
         for fx_node in traced.graph.nodes:
             nid = fx_node.name
+            # Filter pure Python tuple-unpack artifacts from MultiheadAttention returns
+            if (
+                fx_node.op == "call_function"
+                and getattr(fx_node.target, "__name__", "") == "getitem"
+                and len(fx_node.all_input_nodes) == 1
+                and fx_node.all_input_nodes[0].name in mha_nids
+            ):
+                alias_map[nid] = fx_node.all_input_nodes[0].name
+                continue
+
             out_specs: list[TensorSpec] = []
             tmeta = fx_node.meta.get("tensor_meta")
             if tmeta is not None and hasattr(tmeta, "shape"):
@@ -288,21 +309,42 @@ def extract_pytorch_model(
                     )
                 )
 
+            # Resolve aliases (e.g. MHA tuple getitem -> MHA node) and deduplicate
+            resolved_args: list[str] = []
+            seen_args: set[str] = set()
             for arg in fx_node.all_input_nodes:
+                src = alias_map.get(arg.name, arg.name)
+                if src not in seen_args:
+                    seen_args.add(src)
+                    resolved_args.append(src)
+
+            # For a 2-input add/iadd, ONLY the earlier (longer-span) branch is residual_skip;
+            # the immediately preceding main-path branch remains data_flow.
+            is_binary_add = (
+                fx_node.op == "call_function"
+                and getattr(fx_node.target, "__name__", "") in {"add", "iadd"}
+                and len(resolved_args) == 2
+            )
+            skip_src: str | None = None
+            if is_binary_add:
+                i0 = topo_index.get(resolved_args[0], 0)
+                i1 = topo_index.get(resolved_args[1], 0)
+                if i0 != i1:
+                    skip_src = resolved_args[0] if i0 < i1 else resolved_args[1]
+
+            for src in resolved_args:
                 edge_idx += 1
-                is_skip = (
-                    fx_node.op == "call_function"
-                    and getattr(fx_node.target, "__name__", "") in {"add", "iadd"}
-                    and arg.op != fx_node.op
-                )
-                kind = "residual_skip" if is_skip else "data_flow"
+                kind = "residual_skip" if (skip_src is not None and src == skip_src) else "data_flow"
                 ir.edges.append(
-                    EdgeSpec(id=f"e{edge_idx}", source=arg.name, target=nid, kind=kind)
+                    EdgeSpec(id=f"e{edge_idx}", source=src, target=nid, kind=kind)
                 )
 
         return ir
     except Exception:
-        # Honest fallback: dynamic control flow or unsupported Python feature
+        # Honest fallback: dynamic control flow or unsupported Python feature.
+        # NEVER fabricate sequential edges between sibling submodules whose runtime
+        # dependency order was not observed. Emit parallel unresolved fan-out/fan-in
+        # from Input -> child -> Output and mark topology runtime_dependent.
         ir.provenance = Provenance(
             framework="pytorch",
             framework_version=getattr(torch, "__version__", "unknown"),
@@ -310,16 +352,17 @@ def extract_pytorch_model(
         )
         ir.nodes.append(NodeSpec(id="input", name="Input", op="Input", op_type="input"))
         ir.inputs.append("input")
-        prev_id = "input"
         edge_idx = 0
         children = list(model.named_children())
         if not children:
             # Bare leaf module (e.g. standalone nn.LSTM / nn.GRU / nn.RNN)
             children = [(type(model).__name__, model)]
+        child_ids: list[str] = []
         for name, mod in children:
             op_sig, op_type, extra = _map_module_op(mod)
             params = _module_params(mod, seen_ptrs)
             nid = name.replace(".", "_")
+            child_ids.append(nid)
             ir.nodes.append(
                 NodeSpec(
                     id=nid,
@@ -332,10 +375,14 @@ def extract_pytorch_model(
                 )
             )
             edge_idx += 1
-            ir.edges.append(EdgeSpec(id=f"e{edge_idx}", source=prev_id, target=nid))
-            prev_id = nid
+            ir.edges.append(
+                EdgeSpec(id=f"e{edge_idx}", source="input", target=nid, kind="data_flow", label="unresolved")
+            )
         ir.nodes.append(NodeSpec(id="output", name="Output", op="Output", op_type="output"))
-        edge_idx += 1
-        ir.edges.append(EdgeSpec(id=f"e{edge_idx}", source=prev_id, target="output"))
+        for cid in child_ids:
+            edge_idx += 1
+            ir.edges.append(
+                EdgeSpec(id=f"e{edge_idx}", source=cid, target="output", kind="data_flow", label="unresolved")
+            )
         ir.outputs.append("output")
         return ir

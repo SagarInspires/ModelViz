@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="372" viewBox="0 0 863.7 372.0" role="img" aria-label="GAT-MPNN">
+  <defs>
+    <marker id="atlas-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#1E293B"/>
+    </marker>
+    <marker id="atlas-skip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+  <rect width="863.7" height="372.0" fill="#FFFFFF"/>
+  <text x="32" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700" fill="#0F172A">GAT-MPNN</text>
+  <text x="32" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-style="italic" fill="#475569">Node-edge message-passing motif; feature bars ~ log2(channels)</text>
+  <line x1="111.1" y1="190.0" x2="158.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="209.2" y1="190.0" x2="256.2" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="345.2" y1="190.0" x2="392.2" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="481.2" y1="190.0" x2="528.2" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="588.5" y1="190.0" x2="635.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="686.6" y1="190.0" x2="733.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <rect x="58.0" y="148.0" width="35.2" height="84.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="58.0,148.0 72.9,137.4 108.1,137.4 93.2,148.0" fill="#F1F5F9" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="93.2,148.0 108.1,137.4 108.1,221.4 93.2,232.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="81.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Graph (X, E)</text>
+  <text x="81.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">64</text>
+  <rect x="162.1" y="154.0" width="28.0" height="72.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="162.1,154.0 178.2,142.6 206.2,142.6 190.1,154.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="190.1,154.0 206.2,142.6 206.2,214.6 190.1,226.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="182.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Node Embed</text>
+  <text x="182.6" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">8.3K params</text>
+  <rect x="260.2" y="153.0" width="82.0" height="74.0" rx="8" fill="#67E8F9" fill-opacity="0.35" stroke="#164E63" stroke-width="1.2"/>
+  <line x1="278.2" y1="173.7" x2="301.2" y2="190.0" stroke="#164E63" stroke-width="1.25"/>
+  <line x1="320.9" y1="172.2" x2="301.2" y2="190.0" stroke="#164E63" stroke-width="1.25"/>
+  <line x1="281.5" y1="207.8" x2="301.2" y2="190.0" stroke="#164E63" stroke-width="1.25"/>
+  <line x1="324.2" y1="204.8" x2="301.2" y2="190.0" stroke="#164E63" stroke-width="1.25"/>
+  <line x1="278.2" y1="173.7" x2="320.9" y2="172.2" stroke="#164E63" stroke-width="1.25"/>
+  <line x1="281.5" y1="207.8" x2="324.2" y2="204.8" stroke="#164E63" stroke-width="1.25"/>
+  <circle cx="278.2" cy="173.7" r="4.5" fill="#FFFFFF" stroke="#164E63" stroke-width="1.3"/>
+  <circle cx="320.9" cy="172.2" r="4.5" fill="#FFFFFF" stroke="#164E63" stroke-width="1.3"/>
+  <circle cx="301.2" cy="190.0" r="6.5" fill="#164E63" stroke="#164E63" stroke-width="1.3"/>
+  <circle cx="281.5" cy="207.8" r="4.5" fill="#FFFFFF" stroke="#164E63" stroke-width="1.3"/>
+  <circle cx="324.2" cy="204.8" r="4.5" fill="#FFFFFF" stroke="#164E63" stroke-width="1.3"/>
+  <text x="301.2" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">MPNN Layer 1</text>
+  <text x="301.2" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">33.3K params</text>
+  <rect x="396.2" y="153.0" width="82.0" height="74.0" rx="8" fill="#67E8F9" fill-opacity="0.35" stroke="#164E63" stroke-width="1.2"/>
+  <line x1="414.2" y1="173.7" x2="437.2" y2="190.0" stroke="#164E63" stroke-width="1.25"/>
+  <line x1="456.9" y1="172.2" x2="437.2" y2="190.0" stroke="#164E63" stroke-width="1.25"/>
+  <line x1="417.5" y1="207.8" x2="437.2" y2="190.0" stroke="#164E63" stroke-width="1.25"/>
+  <line x1="460.2" y1="204.8" x2="437.2" y2="190.0" stroke="#164E63" stroke-width="1.25"/>
+  <line x1="414.2" y1="173.7" x2="456.9" y2="172.2" stroke="#164E63" stroke-width="1.25"/>
+  <line x1="417.5" y1="207.8" x2="460.2" y2="204.8" stroke="#164E63" stroke-width="1.25"/>
+  <circle cx="414.2" cy="173.7" r="4.5" fill="#FFFFFF" stroke="#164E63" stroke-width="1.3"/>
+  <circle cx="456.9" cy="172.2" r="4.5" fill="#FFFFFF" stroke="#164E63" stroke-width="1.3"/>
+  <circle cx="437.2" cy="190.0" r="6.5" fill="#164E63" stroke="#164E63" stroke-width="1.3"/>
+  <circle cx="417.5" cy="207.8" r="4.5" fill="#FFFFFF" stroke="#164E63" stroke-width="1.3"/>
+  <circle cx="460.2" cy="204.8" r="4.5" fill="#FFFFFF" stroke="#164E63" stroke-width="1.3"/>
+  <text x="437.2" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">MPNN Layer 2</text>
+  <text x="437.2" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">33.3K params</text>
+  <rect x="532.2" y="148.0" width="38.4" height="84.0" fill="#C4B5FD" stroke="#4C1D95" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="532.2,148.0 547.1,137.4 585.5,137.4 570.6,148.0" fill="#DDD6FE" stroke="#4C1D95" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="570.6,148.0 585.5,137.4 585.5,221.4 570.6,232.0" fill="#A78BFA" stroke="#4C1D95" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="557.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Global Pool</text>
+  <text x="557.4" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">128</text>
+  <rect x="639.5" y="154.0" width="28.0" height="72.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="639.5,154.0 655.6,142.6 683.6,142.6 667.5,154.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="667.5,154.0 683.6,142.6 683.6,214.6 667.5,226.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="660.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Readout</text>
+  <text x="660.0" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">1.3K params</text>
+  <rect x="737.6" y="154.0" width="28.0" height="72.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="737.6,154.0 753.7,142.6 781.7,142.6 765.6,154.0" fill="#F1F5F9" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="765.6,154.0 781.7,142.6 781.7,214.6 765.6,226.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="758.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Graph Label</text>
+  <text x="431.9" y="356" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" fill="#0F172A">Figure 1: GAT-MPNN (7 nodes, 76.2K params).</text>
+</svg>

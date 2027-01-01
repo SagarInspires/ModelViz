@@ -5,6 +5,8 @@ use modelviz_core::{EdgeKind, NodeCategory};
 /// Publication style presets.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum VisualStyle {
+    /// True 3D isometric tensor-volume & QKV stacked-plate paper atlas (CVPR / NeurIPS).
+    Atlas,
     /// Clean, restrained Nature/IEEE scientific figure style.
     Scientific,
     /// NeurIPS / ICML vertical orthogonal diagram (*Attention Is All You Need* style).
@@ -20,6 +22,7 @@ impl VisualStyle {
     #[must_use]
     pub fn parse(s: &str) -> Option<Self> {
         match s.to_ascii_lowercase().as_str() {
+            "atlas" | "figure" | "cvpr" | "3d-paper" => Some(Self::Atlas),
             "paper" | "neurips" | "icml" | "vaswani" => Some(Self::Paper),
             "scientific" | "sci" => Some(Self::Scientific),
             "technical" | "tech" | "blueprint" => Some(Self::Technical),
@@ -32,6 +35,7 @@ impl VisualStyle {
     #[must_use]
     pub const fn label(self) -> &'static str {
         match self {
+            Self::Atlas => "atlas",
             Self::Scientific => "scientific",
             Self::Paper => "paper",
             Self::Technical => "technical",
@@ -80,7 +84,7 @@ impl Theme {
     #[must_use]
     pub const fn for_style(style: VisualStyle) -> Self {
         match style {
-            VisualStyle::Scientific | VisualStyle::Paper => Self {
+            VisualStyle::Scientific | VisualStyle::Paper | VisualStyle::Atlas => Self {
                 style,
                 bg: "#FFFFFF",
                 surface: "#F8FAFC",

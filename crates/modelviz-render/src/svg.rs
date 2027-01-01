@@ -54,6 +54,9 @@ pub fn xml_escape(input: &str) -> String {
 /// Renders a [`ModelGraph`] into a standalone publication-quality SVG document.
 #[must_use]
 pub fn render_svg(graph: &ModelGraph, opts: RenderOptions) -> String {
+    if opts.style == VisualStyle::Atlas {
+        return crate::atlas::render_atlas_svg(graph);
+    }
     if opts.style == VisualStyle::Paper {
         return crate::paper::render_paper_svg(graph);
     }

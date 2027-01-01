@@ -1,0 +1,35 @@
+{
+  "source": "Europe PMC Open Access JATS XML (captions/metadata only; zero copyrighted images copied)",
+  "classification_mode": "multi-label (a single caption can match multiple categories; category counts sum to more than total figures)",
+  "full_texts_attempted": 122,
+  "full_texts_parsed": 65,
+  "full_texts_failed": 50,
+  "figures_extracted_metadata": 489,
+  "figures_downloaded": 0,
+  "figures_manually_inspected": 0,
+  "by_query_domain": {
+    "u_net": 14,
+    "cnn": 14,
+    "transformer": 11,
+    "gnn": 12,
+    "multimodal": 6,
+    "signal_processing": 8
+  },
+  "by_license": {
+    "unspecified": 65
+  },
+  "by_category": {
+    "other": 152,
+    "chart_or_plot": 142,
+    "architecture_overview": 103,
+    "qualitative_image": 101,
+    "cnn": 59,
+    "data_pipeline": 26,
+    "u_net": 23,
+    "attention_fusion": 22,
+    "transformer": 17,
+    "gnn": 7,
+    "multimodal": 7
+  },
+  "total_category_assignments": 659
+}

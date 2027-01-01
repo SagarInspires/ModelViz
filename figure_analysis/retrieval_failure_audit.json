@@ -1,0 +1,533 @@
+{
+  "audited_at_utc": "2027-01-01T12:40:19.313644+00:00",
+  "already_parsed_pmcids": 65,
+  "probed_non_parsed_pmcids": 49,
+  "missing_pmcid_in_search": 0,
+  "failure_breakdown": {
+    "timeout": 45,
+    "parsed_ok": 4
+  },
+  "by_domain": {
+    "cnn": {
+      "timeout": 7,
+      "parsed_ok": 1
+    },
+    "transformer": {
+      "parsed_ok": 2,
+      "timeout": 9
+    },
+    "gnn": {
+      "parsed_ok": 1,
+      "timeout": 7
+    },
+    "multimodal": {
+      "timeout": 12
+    },
+    "signal_processing": {
+      "timeout": 10
+    }
+  },
+  "search_api_licenses": {
+    "unspecified": 100
+  },
+  "records": [
+    {
+      "pmcid": "PMC13913741",
+      "doi": "10.7759/cureus.120259",
+      "title": "Role of Artificial Intelligence in Improving Treatment Planning Success in Pediatric Dentistry: A Systematic Review.",
+      "year": "2026",
+      "domain": "cnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13475137",
+      "doi": "10.1136/bmjhci-2025-101693",
+      "title": "Artificial intelligence in lumbar radiography: bridging deep learning and clinical practice in low-resource environments.",
+      "year": "2026",
+      "domain": "cnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13413963",
+      "doi": "10.3390/ma19143089",
+      "title": "Identification of Roll Defect or Damage Based on Rayleigh Waves and Deep Convolutional Neural Network Models.",
+      "year": "2026",
+      "domain": "cnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13771464",
+      "doi": "10.1016/j.mex.2026.104243",
+      "title": "A method for mapping Keras convolutional neural network models for classification to a neuron-level weighted graph.",
+      "year": "2026",
+      "domain": "cnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13805102",
+      "doi": "10.3390/jof12110865",
+      "title": "Explainable CNN Ensemble with AI-Generated Reporting for Fungal Infection Diagnosis.",
+      "year": "2026",
+      "domain": "cnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13805036",
+      "doi": "10.3390/diagnostics16223709",
+      "title": "Convolutional Neural Network-Based Deep Learning Models for Diagnosis of Oral Squamous Cell Carcinoma and Oral Potentially Malignant Disorders: A Scoping Review.",
+      "year": "2026",
+      "domain": "cnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13885458",
+      "doi": "10.7759/cureus.119859",
+      "title": "Comparison of Diagnostic Accuracy of Artificial Intelligence With That of Conventional Diagnostic Methods for Root Fracture Detection: A Systematic Review and Meta-Analysis.",
+      "year": "2026",
+      "domain": "cnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "parsed_ok",
+      "fig_elements": 2,
+      "xml_license_p": "This is an open access article distributed under the terms of the Creative Commons Attribution License CC-BY 4.0., which permits unrestricted use, distribution, and reproduction in any medium, provide"
+    },
+    {
+      "pmcid": "PMC13748382",
+      "doi": "10.3389/frai.2026.1947364",
+      "title": "A lightweight multi-branch transformer architecture for Kazakh Sign Language recognition under signer-independent conditions.",
+      "year": "2026",
+      "domain": "transformer",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "parsed_ok",
+      "fig_elements": 6,
+      "xml_license_p": "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use, distribution or reproduction in other forums is permitted, provided the origina"
+    },
+    {
+      "pmcid": "PMC13803334",
+      "doi": "10.3390/foods15224021",
+      "title": "A Cross-Attention Spectral-Spatial Fusion Network for Geographical Origin Identification of Goji Berries (&lt;i&gt;Lycium barbarum&lt;/i&gt;) Using Hyperspectral Imaging.",
+      "year": "2026",
+      "domain": "cnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13465813",
+      "doi": "10.1371/journal.pone.0355729",
+      "title": "A hybrid mamba-transformer architecture fusing clinical and genetic features for gestational diabetes mellitus prediction.",
+      "year": "2026",
+      "domain": "transformer",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13542214",
+      "doi": "10.1038/s41598-026-56405-9",
+      "title": "A novel transformer architecture for EEG decoding and neuroscientific analysis.",
+      "year": "2026",
+      "domain": "transformer",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13368479",
+      "doi": "10.3389/fphys.2026.1663906",
+      "title": "Transformer architecture for diagnosing schizophrenia disabilities through EEG analysis.",
+      "year": "2026",
+      "domain": "transformer",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC12349062",
+      "doi": "10.3390/s25154581",
+      "title": "An Explainable Hybrid CNN-Transformer Architecture for Visual Malware Classification.",
+      "year": "2025",
+      "domain": "transformer",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13204905",
+      "doi": "10.3390/bios16050275",
+      "title": "RT-AFNet: A Hybrid ResNet-Transformer Architecture with Multi-Scale Fusion for Atrial Fibrillation Detection.",
+      "year": "2026",
+      "domain": "transformer",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "parsed_ok",
+      "fig_elements": 9,
+      "xml_license_p": "Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license."
+    },
+    {
+      "pmcid": "PMC12910085",
+      "doi": "10.1038/s41598-026-36293-9",
+      "title": "ADAT novel time-series-aware adaptive transformer architecture for sign language translation.",
+      "year": "2026",
+      "domain": "transformer",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC12852775",
+      "doi": "10.1038/s41598-025-33985-6",
+      "title": "Curvelet-enhanced transformer architecture for blurred action fine-grained detection.",
+      "year": "2025",
+      "domain": "transformer",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC12740934",
+      "doi": "10.3389/fnins.2025.1716204",
+      "title": "A hybrid Spiking Neural Network-Transformer architecture for motor imagery and sleep apnea detection.",
+      "year": "2025",
+      "domain": "transformer",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC12986829",
+      "doi": "10.3390/s26051705",
+      "title": "WeatherMono: A CNN-Transformer Architecture for Self-Supervised Monocular Depth Estimation in Rainy and Foggy Conditions.",
+      "year": "2026",
+      "domain": "transformer",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13850987",
+      "doi": "10.1371/journal.pone.0363209",
+      "title": "BAGCNN: A lightweight end-to-end graph neural network for EEG emotion recognition with insights into trial-to-trial variability.",
+      "year": "2026",
+      "domain": "gnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "parsed_ok",
+      "fig_elements": 5,
+      "xml_license_p": "This is an open access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the origi"
+    },
+    {
+      "pmcid": "PMC12822977",
+      "doi": "10.1371/journal.pone.0340997",
+      "title": "Network intrusion detection using a hybrid graph-based convolutional network and transformer architecture.",
+      "year": "2026",
+      "domain": "transformer",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13891659",
+      "doi": null,
+      "title": "Interpretable Graph Neural Network Integration Of Multimodal Biomarkers For Alzheimer's Disease Classification",
+      "year": "2026",
+      "domain": "gnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13771670",
+      "doi": "10.1088/3049-477x/aebb31",
+      "title": "An interpretable physics-informed graph neural network for forecasting longitudinal tau progression in Alzheimer's disease.",
+      "year": "2026",
+      "domain": "gnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13513789",
+      "doi": "10.3390/ijms27167300",
+      "title": "IAGRN: An Interleaved-Attention Graph Neural Network for Gene Regulatory Network Inference.",
+      "year": "2026",
+      "domain": "gnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13677051",
+      "doi": "10.1002/advs.78348",
+      "title": "Symptom-Driven Prediction of Chronic Multimorbidity with a Macro-Micro Heterogeneous Graph Neural Network.",
+      "year": "2026",
+      "domain": "gnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13171610",
+      "doi": "10.1093/bioinformatics/btag171",
+      "title": "HybridGNN: a graph neural network approach for human miRNA-disease association prediction.",
+      "year": "2026",
+      "domain": "gnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13739706",
+      "doi": "10.3389/frai.2026.1973276",
+      "title": "An energy-aware diffusion graph neural network based on intuitionistic fuzzy credibility graphs for research-paper classification.",
+      "year": "2026",
+      "domain": "gnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13448388",
+      "doi": null,
+      "title": "DSAI-14 MULTI-OMICS GRAPH NEURAL NETWORK INTEGRATION REVEALS PREDICTIVE SIGNATURES OF BRAIN METASTATIC PENETRANCE",
+      "year": "2026",
+      "domain": "gnn",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13829067",
+      "doi": "10.2196/112865",
+      "title": "Correction: Predicting Pediatric Urological Surgery Duration Through Multimodal Patient-Physician Feature Fusion: Deep Learning Framework Incorporating Clinical Text Embedding.",
+      "year": "2026",
+      "domain": "multimodal",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13876712",
+      "doi": null,
+      "title": "Development of an automated, reliable, and clinically meaningful artificial intelligence (AI) tool for diagnosing cardiac disease from conventional cardiovascular magnetic resonance (CMR) images",
+      "year": "2026",
+      "domain": "multimodal",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13248296",
+      "doi": "10.1186/s13062-026-00789-1",
+      "title": "A hybrid ST-ViT-driven multimodal architecture combining spatiotemporal MRI patterns and radiomic features for enhanced prediction of pCR in neoadjuvant breast cancer therapy.",
+      "year": "2026",
+      "domain": "multimodal",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13762511",
+      "doi": "10.3390/foods15213981",
+      "title": "Artificial Intelligence-Driven Tea Quality Evaluation: A State-of-the-Art Review.",
+      "year": "2026",
+      "domain": "multimodal",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13403215",
+      "doi": "10.1002/tpg2.70278",
+      "title": "Multimodality, interaction modeling, and multimodule architectures in genomic prediction: A unified conceptual framework.",
+      "year": "2026",
+      "domain": "multimodal",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13922323",
+      "doi": null,
+      "title": "Multimodal AI for Early Detection of Late-Life Depression: Integrating Facial Expressions and Speech Analysis",
+      "year": "2026",
+      "domain": "multimodal",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13795703",
+      "doi": "10.1371/journal.pdig.0001864",
+      "title": "Multimodal neuroimaging fusion with interpretable deep learning for speech motor dysfunction in Parkinson's disease.",
+      "year": "2026",
+      "domain": "multimodal",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13718953",
+      "doi": "10.1371/journal.pone.0360314",
+      "title": "An interpretable multimodal deep learning model for physiological stress detection.",
+      "year": "2026",
+      "domain": "multimodal",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13749702",
+      "doi": "10.3389/fnagi.2026.1975870",
+      "title": "Speech and sMRI as multimodal biomarkers for early detection of Alzheimer's disease using machine learning, deep learning, and transformer-based models.",
+      "year": "2026",
+      "domain": "multimodal",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13819341",
+      "doi": "10.1371/journal.pone.0362352",
+      "title": "MAF-Surv: An enhanced multimodal representation alignment and fusion framework for cancer survival prediction.",
+      "year": "2026",
+      "domain": "multimodal",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13816654",
+      "doi": "10.1148/rycan.250617",
+      "title": "Multimodal Transformer Integrating CT and Pathology for Postoperative Risk Stratification in Stage I Non-Small Cell Lung Cancer.",
+      "year": "2026",
+      "domain": "multimodal",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13919336",
+      "doi": null,
+      "title": "CardioWeave: Multimodal Longitudinal Learning from Electrocardiograms and Echocardiograms for Cardiovascular Phenotyping",
+      "year": "2026",
+      "domain": "multimodal",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13876830",
+      "doi": null,
+      "title": "Estimation of physiological metrics from resting electrocardiograms using deep learning in the UK Biobank",
+      "year": "2026",
+      "domain": "signal_processing",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13876806",
+      "doi": null,
+      "title": "Deep learning-based cardiac cycle detection from smartphone-derived mechanocardiography in patients with cardiovascular diseases",
+      "year": "2026",
+      "domain": "signal_processing",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13800228",
+      "doi": "10.3390/bioengineering13111237",
+      "title": "An Incremental Denoising Convolutional Autoencoder for Adaptive One-Dimensional Biosignal Reconstruction in Wearable Devices.",
+      "year": "2026",
+      "domain": "signal_processing",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13567992",
+      "doi": "10.3390/s26175444",
+      "title": "The Deep-Match Framework for Event-Related Potential Detection in EEG.",
+      "year": "2026",
+      "domain": "signal_processing",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13876688",
+      "doi": null,
+      "title": "Combination deep-learning-derived age and sex from 12-lead electrocardiogram improved risk stratification of low left ventricular ejection fraction",
+      "year": "2026",
+      "domain": "signal_processing",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13604899",
+      "doi": "10.3390/biomimetics11090681",
+      "title": "Self-Concentration Detection Based on Doubled Amplitude/Phase Processing in Node PDE Modular Models.",
+      "year": "2026",
+      "domain": "signal_processing",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13631472",
+      "doi": "10.3389/frsle.2026.1927453",
+      "title": "Artificial intelligence for sleep-disordered breathing: a taxonomy of methods, data modalities, and clinical applications.",
+      "year": "2026",
+      "domain": "signal_processing",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13110354",
+      "doi": "10.1038/s41598-026-46088-7",
+      "title": "Enhancing biomedical signals through genetic algorithm optimized Exponentiated transmuted weibull denoising techniques.",
+      "year": "2026",
+      "domain": "signal_processing",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13876710",
+      "doi": null,
+      "title": "Artificial intelligence detection of cardiac amyloidosis using electrocardiograms: interim multicentre, external validation results",
+      "year": "2026",
+      "domain": "signal_processing",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    },
+    {
+      "pmcid": "PMC13876785",
+      "doi": null,
+      "title": "Impact of AI-assisted ECG interpretation on emergency coronary angiography activation in a tertiary cardiac centre: a retrospective cohort study",
+      "year": "2026",
+      "domain": "signal_processing",
+      "api_license": null,
+      "is_oa": "Y",
+      "status": "timeout"
+    }
+  ]
+}

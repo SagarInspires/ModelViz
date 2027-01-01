@@ -112,6 +112,15 @@ def _render_with_pillow(svg: str, *, scale: float = 2.0) -> bytes:
                 draw.rounded_rectangle([x, y, x + rw, y + rh], radius=rx, fill=fill, outline=stroke, width=sw)
             else:
                 draw.rectangle([x, y, x + rw, y + rh], fill=fill, outline=stroke, width=sw)
+        elif tag == "polygon":
+            pts_raw = elem.attrib.get("points", "")
+            nums = [float(v) for v in _NUM_RE.findall(pts_raw)]
+            if len(nums) >= 6:
+                pts = [(ox + nums[i] * sx, oy + nums[i + 1] * sy) for i in range(0, len(nums) - 1, 2)]
+                fill = _parse_color(elem.attrib.get("fill"))
+                stroke = _parse_color(elem.attrib.get("stroke"))
+                sw = max(1, int(round(float(elem.attrib.get("stroke-width", 1)) * sx))) if stroke else 0
+                draw.polygon(pts, fill=fill, outline=stroke, width=sw)
         elif tag == "circle":
             cx = ox + float(elem.attrib.get("cx", 0)) * sx
             cy = oy + float(elem.attrib.get("cy", 0)) * sy

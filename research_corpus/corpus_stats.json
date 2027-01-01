@@ -1,0 +1,35 @@
+{
+  "source": "OpenAlex API (open-access metadata only; zero copyrighted figures stored)",
+  "unique_papers_metadata_retrieved": 1000,
+  "added_in_091": 2,
+  "by_discipline": {
+    "AI & Machine Learning": 90,
+    "Deep Learning": 109,
+    "Computer Vision": 83,
+    "Natural Language Processing": 46,
+    "Robotics & Autonomy": 87,
+    "Signal Processing": 78,
+    "Electrical Engineering": 80,
+    "Biomedical Engineering": 79,
+    "Computational Biology": 74,
+    "Physics & Applied Math": 84,
+    "Software & Systems": 97,
+    "Data Science & Statistics": 93
+  },
+  "by_license": {
+    "unspecified": 725,
+    "cc-by": 217,
+    "other-oa": 19,
+    "cc-by-nc-sa": 6,
+    "cc-by-nc-nd": 21,
+    "public-domain": 3,
+    "cc-by-nc": 9
+  },
+  "by_oa_status": {
+    "green": 512,
+    "diamond": 163,
+    "bronze": 101,
+    "hybrid": 120,
+    "gold": 104
+  }
+}

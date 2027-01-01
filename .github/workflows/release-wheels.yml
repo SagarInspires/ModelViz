@@ -53,18 +53,35 @@ jobs:
           cargo build --release --target ${{ matrix.target }} -p modelviz-cli
           python scripts/bundle_rust_binary.py target/${{ matrix.target }}/release/${{ matrix.bin_name }} --tag ${{ matrix.tag }}
 
+      - name: Inspect native binary format, architecture & ABI compatibility
+        shell: bash
+        run: |
+          BIN="python/modelviz/_bin/${{ matrix.tag }}/${{ matrix.bin_name }}"
+          ls -la "$BIN"
+          if [ "${{ matrix.tag }}" = "linux-x86_64" ]; then
+            file "$BIN"
+            readelf -h "$BIN" | grep -E "Class|Machine"
+            ldd "$BIN"
+            objdump -T "$BIN" | grep -oE "GLIBC_[0-9]+\.[0-9]+" | sort -uV | tail -n 5 || true
+          elif [ "${{ matrix.tag }}" = "macos-arm64" ]; then
+            file "$BIN"
+            otool -L "$BIN"
+          fi
+
       - name: Build platform-tagged Python wheel
+        env:
+          MODELVIZ_PLAT_TAG: ${{ matrix.plat_name }}
         run: |
           python -m pip install --upgrade pip setuptools wheel
-          python -c "import subprocess, sys; subprocess.check_call([sys.executable, '-m', 'pip', 'wheel', '.', '--no-deps', '--no-build-isolation', '-w', 'dist', '--config-settings=--build-option=--plat-name=${{ matrix.plat_name }}'])"
+          python -m pip wheel . --no-deps --no-build-isolation -w dist
 
-      - name: Verify wheel contains the Rust executable
+      - name: Verify wheel tag, metadata & exclusive platform binary
         shell: bash
         run: |
           python -m zipfile -l dist/*.whl
-          python -c "import glob, zipfile; z=zipfile.ZipFile(glob.glob('dist/*.whl')[0]); names=z.namelist(); assert any('_bin/${{ matrix.tag }}/${{ matrix.bin_name }}' in n for n in names), f'Binary missing in wheel: {names}'; print('VERIFIED binary inside wheel!')"
+          python -c "import glob, zipfile; whl=glob.glob('dist/*.whl')[0]; assert 'py3-none-any' not in whl, f'Wrong tag: {whl}'; assert '${{ matrix.plat_name }}' in whl, f'Unexpected tag: {whl}'; z=zipfile.ZipFile(whl); bins=[n for n in z.namelist() if '_bin/' in n and (n.endswith('/modelviz') or n.endswith('/modelviz.exe'))]; assert len(bins)==1 and '_bin/${{ matrix.tag }}/${{ matrix.bin_name }}' in bins[0], f'Unexpected bundled binaries: {bins}'; print('VERIFIED exclusive binary:', bins[0])"
 
-      - name: Clean venv install, doctor & ResNet-18 test
+      - name: Clean venv install, doctor, SVG smoke & ResNet-18 test
         shell: bash
         run: |
           python -m venv .clean_venv
@@ -72,6 +89,7 @@ jobs:
           pip install dist/*.whl
           python -m modelviz --version
           python -m modelviz doctor --json
+          python -c "import xml.etree.ElementTree as ET; from modelviz.backend import render_ir_via_rust; ir={'schema_version':'1.0','name':'SmokeNet','framework':'test','family':'cnn','provenance':{'framework':'manual','framework_version':'0','extraction_mode':'manual'},'nodes':[{'id':'a','name':'Input','op':'Input','op_type':'input'},{'id':'b','name':'Output','op':'Output','op_type':'output'}],'edges':[{'id':'e1','source':'a','target':'b','kind':'data_flow'}],'groups':[]}; svg=render_ir_via_rust(ir, style='atlas'); ET.fromstring(svg); print('SVG smoke OK:', len(svg), 'B')"
           if [ "${{ matrix.tag }}" = "linux-x86_64" ]; then
             pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
             python -m unittest tests/integration/test_linux_distribution.py -v

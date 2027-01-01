@@ -2,12 +2,14 @@
 
 #![forbid(unsafe_code)]
 
+pub mod atlas;
 pub mod compare;
 pub mod html;
 pub mod paper;
 pub mod svg;
 pub mod theme;
 
+pub use atlas::render_atlas_svg;
 pub use compare::render_comparison_svg;
 pub use html::render_html;
 pub use paper::render_paper_svg;

@@ -1,0 +1,194 @@
+[
+  {
+    "model": "resnet18",
+    "source": "torchvision",
+    "extraction_status": "ok",
+    "true_params": 11689512,
+    "svg_bytes": 67373,
+    "render_ms": 155.6,
+    "quality_score": 65,
+    "width": 8761.8,
+    "height": 372.0,
+    "min_font_size": 9.0,
+    "verified_checks": [
+      "well_formed_xml",
+      "explicit_viewbox",
+      "readable_min_font_size",
+      "contains_text_labels",
+      "has_figure_caption",
+      "rects_within_canvas",
+      "arrowheads_defined",
+      "no_coincident_text_anchors"
+    ],
+    "warnings": [
+      "Extreme aspect ratio (23.55); consider stage overview collapse.",
+      "Wide canvas (8762px) may be compressed when embedded in a column."
+    ]
+  },
+  {
+    "model": "resnet50",
+    "source": "torchvision",
+    "extraction_status": "ok",
+    "true_params": 25557032,
+    "svg_bytes": 168787,
+    "render_ms": 206.3,
+    "quality_score": 65,
+    "width": 22448.6,
+    "height": 372.0,
+    "min_font_size": 9.0,
+    "verified_checks": [
+      "well_formed_xml",
+      "explicit_viewbox",
+      "readable_min_font_size",
+      "contains_text_labels",
+      "has_figure_caption",
+      "rects_within_canvas",
+      "arrowheads_defined",
+      "no_coincident_text_anchors"
+    ],
+    "warnings": [
+      "Extreme aspect ratio (60.35); consider stage overview collapse.",
+      "Wide canvas (22449px) may be compressed when embedded in a column."
+    ]
+  },
+  {
+    "model": "vgg16",
+    "source": "torchvision",
+    "extraction_status": "ok",
+    "true_params": 138357544,
+    "svg_bytes": 38832,
+    "render_ms": 218.9,
+    "quality_score": 65,
+    "width": 5447.5,
+    "height": 372.0,
+    "min_font_size": 9.0,
+    "verified_checks": [
+      "well_formed_xml",
+      "explicit_viewbox",
+      "readable_min_font_size",
+      "contains_text_labels",
+      "has_figure_caption",
+      "rects_within_canvas",
+      "arrowheads_defined",
+      "no_coincident_text_anchors"
+    ],
+    "warnings": [
+      "Extreme aspect ratio (14.64); consider stage overview collapse.",
+      "Wide canvas (5448px) may be compressed when embedded in a column."
+    ]
+  },
+  {
+    "model": "mobilenet_v2",
+    "source": "torchvision",
+    "extraction_status": "ok",
+    "true_params": 3504872,
+    "svg_bytes": 149947,
+    "render_ms": 169.9,
+    "quality_score": 65,
+    "width": 19505.3,
+    "height": 372.0,
+    "min_font_size": 9.0,
+    "verified_checks": [
+      "well_formed_xml",
+      "explicit_viewbox",
+      "readable_min_font_size",
+      "contains_text_labels",
+      "has_figure_caption",
+      "rects_within_canvas",
+      "arrowheads_defined",
+      "no_coincident_text_anchors"
+    ],
+    "warnings": [
+      "Extreme aspect ratio (52.43); consider stage overview collapse.",
+      "Wide canvas (19505px) may be compressed when embedded in a column."
+    ]
+  },
+  {
+    "model": "unet_rep",
+    "source": "representative_pytorch",
+    "extraction_status": "ok",
+    "true_params": 57938,
+    "svg_bytes": 9253,
+    "render_ms": 60.0,
+    "quality_score": 100,
+    "width": 820.0,
+    "height": 1032.0,
+    "min_font_size": 9.5,
+    "verified_checks": [
+      "well_formed_xml",
+      "explicit_viewbox",
+      "readable_min_font_size",
+      "contains_text_labels",
+      "has_figure_caption",
+      "rects_within_canvas",
+      "arrowheads_defined",
+      "no_coincident_text_anchors"
+    ],
+    "warnings": []
+  },
+  {
+    "model": "transformer_rep",
+    "source": "representative_pytorch",
+    "extraction_status": "ok",
+    "true_params": 35584,
+    "svg_bytes": 11926,
+    "render_ms": 63.1,
+    "quality_score": 100,
+    "width": 1290.3,
+    "height": 372.0,
+    "min_font_size": 9.0,
+    "verified_checks": [
+      "well_formed_xml",
+      "explicit_viewbox",
+      "readable_min_font_size",
+      "contains_text_labels",
+      "has_figure_caption",
+      "rects_within_canvas",
+      "arrowheads_defined",
+      "no_coincident_text_anchors"
+    ],
+    "warnings": []
+  },
+  {
+    "model": "multimodal_rep",
+    "source": "representative_pytorch",
+    "extraction_status": "ok",
+    "true_params": 1572,
+    "svg_bytes": 6171,
+    "render_ms": 49.3,
+    "quality_score": 100,
+    "width": 760.0,
+    "height": 372.0,
+    "min_font_size": 8.5,
+    "verified_checks": [
+      "well_formed_xml",
+      "explicit_viewbox",
+      "readable_min_font_size",
+      "contains_text_labels",
+      "has_figure_caption",
+      "rects_within_canvas",
+      "arrowheads_defined",
+      "no_coincident_text_anchors"
+    ],
+    "warnings": []
+  },
+  {
+    "model": "gnn_ir_showcase",
+    "source": "ir_representative (torch_geometric not installed)",
+    "extraction_status": "ok",
+    "true_params": 16576,
+    "svg_bytes": 5445,
+    "quality_score": 100,
+    "verified_checks": [
+      "well_formed_xml",
+      "explicit_viewbox",
+      "readable_min_font_size",
+      "contains_text_labels",
+      "has_figure_caption",
+      "rects_within_canvas",
+      "arrowheads_defined",
+      "no_coincident_text_anchors"
+    ],
+    "warnings": []
+  }
+]
