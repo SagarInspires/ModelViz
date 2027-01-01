@@ -1,0 +1,8 @@
+{
+  "model": "bert",
+  "class": "BertModel",
+  "input_shape": [
+    1,
+    12
+  ]
+}

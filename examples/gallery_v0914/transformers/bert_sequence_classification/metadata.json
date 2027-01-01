@@ -1,0 +1,8 @@
+{
+  "model": "bert_sequence_classification",
+  "class": "BertForSequenceClassification",
+  "input_shape": [
+    1,
+    12
+  ]
+}

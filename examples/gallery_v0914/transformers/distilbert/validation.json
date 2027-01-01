@@ -1,0 +1,21 @@
+{
+  "family": "transformers",
+  "model": "distilbert",
+  "class": "DistilBertModel",
+  "extraction_mode": "torch_export",
+  "true_params": 103936,
+  "ir_params": 103936,
+  "overview_params": 103936,
+  "params_exact": true,
+  "nodes": 72,
+  "edges": 77,
+  "overview_nodes": 5,
+  "overview_edges": 5,
+  "unresolved_edges": 0,
+  "rust_errors": 0,
+  "deterministic": true,
+  "extract_ms": 286.8,
+  "overview_svg_bytes": 5756,
+  "detailed_svg_bytes": 66274,
+  "xml_valid": true
+}

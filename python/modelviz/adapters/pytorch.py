@@ -145,21 +145,301 @@ def _map_module_op(mod: Any) -> tuple[str, str, dict[str, Any]]:
         return f"Embedding ({mod.num_embeddings}×{mod.embedding_dim})", "embedding", extra
     if cls_name == "Flatten":
         return "Flatten", "flatten", extra
+    # Optional PyTorch Geometric operators (zero top-level import; verified by module origin)
+    mod_origin = getattr(type(mod), "__module__", "")
+    if mod_origin.startswith("torch_geometric."):
+        if cls_name == "GCNConv":
+            in_c = getattr(mod, "in_channels", None)
+            out_c = getattr(mod, "out_channels", None)
+            extra = {
+                "aggregation": "norm_sum",
+                "in_channels": int(in_c) if isinstance(in_c, int) else in_c,
+                "out_channels": int(out_c) if isinstance(out_c, int) else out_c,
+                "normalize": bool(getattr(mod, "normalize", True)),
+                "add_self_loops": getattr(mod, "add_self_loops", None),
+                "cached": bool(getattr(mod, "cached", False)),
+                "bias": getattr(mod, "bias", None) is not None,
+            }
+            lbl = f"GCNConv {in_c}->{out_c}" if in_c is not None and out_c is not None else "GCNConv"
+            return lbl, "message_passing", extra
+        if cls_name == "GATConv":
+            in_c = getattr(mod, "in_channels", None)
+            out_c = getattr(mod, "out_channels", None)
+            heads = int(getattr(mod, "heads", 1))
+            concat = bool(getattr(mod, "concat", True))
+            mode = "concat" if concat else "avg"
+            extra = {
+                "aggregation": "attn",
+                "in_channels": int(in_c) if isinstance(in_c, int) else in_c,
+                "out_channels": int(out_c) if isinstance(out_c, int) else out_c,
+                "heads": heads,
+                "concat": concat,
+                "dropout": float(getattr(mod, "dropout", 0.0)),
+                "add_self_loops": bool(getattr(mod, "add_self_loops", True)),
+                "edge_dim": getattr(mod, "edge_dim", None),
+            }
+            lbl = (
+                f"GATConv {in_c}->{out_c} (h={heads}, {mode})"
+                if in_c is not None and out_c is not None
+                else f"GATConv (h={heads}, {mode})"
+            )
+            return lbl, "message_passing", extra
+        if cls_name == "SAGEConv":
+            in_c = getattr(mod, "in_channels", None)
+            out_c = getattr(mod, "out_channels", None)
+            aggr = str(getattr(mod, "aggr", "mean"))
+            extra = {
+                "aggregation": aggr,
+                "in_channels": int(in_c) if isinstance(in_c, int) else in_c,
+                "out_channels": int(out_c) if isinstance(out_c, int) else out_c,
+                "normalize": bool(getattr(mod, "normalize", False)),
+                "root_weight": bool(getattr(mod, "root_weight", True)),
+                "project": bool(getattr(mod, "project", False)),
+            }
+            lbl = (
+                f"SAGEConv {in_c}->{out_c} (aggr={aggr})"
+                if in_c is not None and out_c is not None
+                else f"SAGEConv (aggr={aggr})"
+            )
+            return lbl, "message_passing", extra
     return cls_name, "custom", extra
+
+
+def _map_aten_op(target_str: str) -> tuple[str, str, str, dict[str, Any]]:
+    """Maps an ATen exported op target string -> (label, op_type, coverage, extra)."""
+    t = target_str.lower()
+    if "scaled_dot_product_attention" in t:
+        return "SDPA (fused)", "mha", "verified", {"heads": 1, "head_dim": 0, "fused": True}
+    if ".linear" in t:
+        return "Linear", "linear", "verified", {}
+    if ".conv2d" in t:
+        return "Conv2d", "conv2d", "verified", {}
+    if ".embedding" in t:
+        return "Embedding", "embedding", "verified", {}
+    if "layer_norm" in t or "batch_norm" in t or "group_norm" in t or "rms_norm" in t:
+        return t.split(".")[-2] if "." in t else "Norm", "norm", "verified", {}
+    if ".add." in t or t.endswith(".add"):
+        return "Add (+)", "add", "verified", {}
+    if ".cat." in t or t.endswith(".cat"):
+        return "Concat", "concat", "verified", {}
+    if ".gelu" in t:
+        return "GELU", "activation", "verified", {}
+    if ".relu" in t:
+        return "ReLU", "activation", "verified", {}
+    if ".silu" in t:
+        return "SiLU", "activation", "verified", {}
+    if ".sigmoid" in t:
+        return "Sigmoid", "activation", "verified", {}
+    if ".tanh" in t:
+        return "Tanh", "activation", "verified", {}
+    if "softmax" in t:
+        return "Softmax", "activation", "verified", {}
+    if "dropout" in t:
+        return "Dropout", "dropout", "verified", {}
+    if "max_pool" in t or "avg_pool" in t or "adaptive_avg_pool" in t:
+        return "Pool", "pool", "verified", {}
+    short = target_str.split(".")[-2] if target_str.count(".") >= 2 else target_str
+    return short, "custom", "inferred", {}
+
+
+def _extract_via_torch_export(
+    model: Any,
+    sample_input: Any,
+    ir: ModelIR,
+    torch_mod: Any,
+    seen_ptrs: set[tuple[int, int, tuple[int, ...], tuple[int, ...]]],
+) -> bool:
+    """Attempts Stage-2 extraction via ``torch.export.export``. Returns True on success."""
+    if not hasattr(torch_mod, "export") or sample_input is None:
+        return False
+    args = sample_input if isinstance(sample_input, tuple) else (sample_input,)
+    try:
+        ep = torch_mod.export.export(model, args)
+    except Exception:
+        return False
+
+    ir.provenance = Provenance(
+        framework="pytorch",
+        framework_version=getattr(torch_mod, "__version__", "unknown"),
+        extraction_mode="torch_export",
+    )
+    ir.nodes.clear()
+    ir.edges.clear()
+    ir.groups.clear()
+    ir.inputs.clear()
+    ir.outputs.clear()
+
+    sig = ep.graph_signature
+    params_map: dict[str, str] = dict(getattr(sig, "inputs_to_parameters", {}))
+    buffers_set: set[str] = set(getattr(sig, "inputs_to_buffers", {}).keys())
+    lifted = set(params_map.keys()) | buffers_set
+    named_params = dict(model.named_parameters())
+
+    # Precompute ancestor sets (non-lifted) so residual_skip requires genuine diamond bypass evidence:
+    # A binary add (a, b) is verified_residual ONLY when `bypass` is an ancestor of `main`
+    # (bypass -> ... -> main AND bypass -> add), and neither input is a positional/embedding add.
+    ancestors: dict[str, set[str]] = {}
+    node_by_name: dict[str, Any] = {}
+    for n in ep.graph.nodes:
+        node_by_name[n.name] = n
+        if n.op == "placeholder" and n.name in lifted:
+            continue
+        anc: set[str] = set()
+        for a in n.all_input_nodes:
+            if a.name in lifted:
+                continue
+            anc.add(a.name)
+            anc.update(ancestors.get(a.name, ()))
+        ancestors[n.name] = anc
+
+    def _node_mod_path(n_obj: Any) -> str:
+        ms = getattr(n_obj, "meta", {}).get("nn_module_stack")
+        if isinstance(ms, dict) and ms:
+            lv = list(ms.values())[-1]
+            if isinstance(lv, tuple) and lv:
+                return str(lv[0]).lower()
+        return str(getattr(n_obj, "target", "")).lower()
+
+    topo_index: dict[str, int] = {n.name: i for i, n in enumerate(ep.graph.nodes)}
+    groups_added: set[str] = set()
+    edge_idx = 0
+
+    for fx_node in ep.graph.nodes:
+        nid = fx_node.name
+        if fx_node.op == "placeholder" and nid in lifted:
+            continue
+
+        out_specs: list[TensorSpec] = []
+        val = fx_node.meta.get("val")
+        if val is not None and hasattr(val, "shape"):
+            try:
+                sh = tuple(int(d) for d in val.shape)
+                dt = str(getattr(val, "dtype", "float32")).replace("torch.", "")
+                out_specs.append(TensorSpec(name=nid, shape=sh, dtype=dt))
+            except Exception:
+                pass
+
+        if fx_node.op == "placeholder":
+            ir.nodes.append(NodeSpec(id=nid, name=nid, op="Input", op_type="input", outputs=out_specs))
+            ir.inputs.append(nid)
+            continue
+
+        if fx_node.op == "output":
+            ir.nodes.append(NodeSpec(id=nid, name="Output", op="Output", op_type="output", inputs=out_specs))
+            ir.outputs.append(nid)
+            for arg in fx_node.all_input_nodes:
+                if arg.name in lifted:
+                    continue
+                edge_idx += 1
+                ir.edges.append(EdgeSpec(id=f"e{edge_idx}", source=arg.name, target=nid, kind="data_flow"))
+            continue
+
+        # Deepest module stack path gives readable group & name
+        mod_path = ""
+        mstack = fx_node.meta.get("nn_module_stack")
+        if isinstance(mstack, dict) and mstack:
+            last_val = list(mstack.values())[-1]
+            if isinstance(last_val, tuple) and last_val:
+                mod_path = str(last_val[0])
+        group = mod_path.rsplit(".", 1)[0] if "." in mod_path else (mod_path or None)
+        if group and group not in groups_added:
+            groups_added.add(group)
+            ir.groups.append(GroupSpec(id=group, label=group, role="block"))
+
+        op_sig, op_type, cov, extra = _map_aten_op(str(fx_node.target))
+        node_name = mod_path or op_sig
+
+        # Attribute lifted parameters consumed directly by this node (deduplicated via seen_ptrs)
+        p_total = 0
+        p_train = 0
+        p_shared = False
+        for arg in fx_node.all_input_nodes:
+            pname = params_map.get(arg.name)
+            if pname is None:
+                continue
+            pobj = named_params.get(pname)
+            if pobj is None:
+                continue
+            key = _param_storage_key(pobj)
+            if key in seen_ptrs:
+                p_shared = True
+            else:
+                seen_ptrs.add(key)
+                n_el = int(pobj.numel())
+                p_total += n_el
+                if pobj.requires_grad:
+                    p_train += n_el
+
+        ir.nodes.append(
+            NodeSpec(
+                id=nid,
+                name=node_name,
+                op=op_sig,
+                op_type=op_type,
+                group=group,
+                outputs=out_specs,
+                params=ParameterStats(total=p_total, trainable=p_train, shared=p_shared),
+                coverage=cov,
+                extra=extra,
+            )
+        )
+
+        real_args = [a.name for a in fx_node.all_input_nodes if a.name not in lifted]
+        seen_args: set[str] = set()
+        dedup_args: list[str] = []
+        for a in real_args:
+            if a not in seen_args:
+                seen_args.add(a)
+                dedup_args.append(a)
+
+        skip_src: str | None = None
+        edge_label: str | None = None
+        if op_type == "add" and len(dedup_args) == 2:
+            a0, a1 = dedup_args[0], dedup_args[1]
+            mp0 = _node_mod_path(node_by_name.get(a0))
+            mp1 = _node_mod_path(node_by_name.get(a1))
+            is_pos_emb = any(
+                k in mp0 or k in mp1
+                for k in ("position_embedding", "pos_embedding", "pos_emb", "token_type_embedding")
+            )
+            if is_pos_emb:
+                extra["add_role"] = "positional_embedding_add"
+            elif a0 in ancestors.get(a1, ()):
+                skip_src = a0
+                edge_label = "residual"
+                extra["add_role"] = "verified_residual"
+            elif a1 in ancestors.get(a0, ()):
+                skip_src = a1
+                edge_label = "residual"
+                extra["add_role"] = "verified_residual"
+            else:
+                extra["add_role"] = "unknown_add_role"
+            # Record add_role on already-appended node extra
+            ir.nodes[-1].extra = extra
+
+        for src in dedup_args:
+            edge_idx += 1
+            is_res = skip_src is not None and src == skip_src
+            kind = "residual_skip" if is_res else "data_flow"
+            lbl = edge_label if is_res else None
+            ir.edges.append(EdgeSpec(id=f"e{edge_idx}", source=src, target=nid, kind=kind, label=lbl))
+
+    return True
 
 
 def extract_pytorch_model(
     model: Any,
     *,
     input_shape: tuple[int, ...] | None = None,
+    sample_input: Any = None,
 ) -> ModelIR:
     """Extracts a PyTorch ``nn.Module`` into the universal :class:`ModelIR`.
 
     Strategy order:
     1. ``torch.fx.symbolic_trace`` (static graph, preserves residual/branch edges).
-    2. If tracing fails (e.g. dynamic control flow), falls back honestly to
-       module-hierarchy extraction with ``coverage="inferred"`` or ``"runtime_dependent"``
-       rather than silently dropping layers.
+    2. ``torch.export.export`` (when ``sample_input`` or ``input_shape`` is provided
+       and FX fails, e.g. Hugging Face Transformers).
+    3. Honest module-hierarchy fallback with ``unresolved`` fan-out/fan-in arcs.
     """
     try:
         import torch
@@ -379,7 +659,17 @@ def extract_pytorch_model(
 
         return ir
     except Exception:
-        # Honest fallback: dynamic control flow or unsupported Python feature.
+        # Stage 2: attempt torch.export.export when sample_input or float input_shape is available
+        exp_sample = sample_input
+        if exp_sample is None and input_shape is not None:
+            try:
+                exp_sample = torch.zeros(*input_shape, device="cpu")
+            except Exception:
+                exp_sample = None
+        if exp_sample is not None and _extract_via_torch_export(model, exp_sample, ir, torch, seen_ptrs):
+            return ir
+
+        # Stage 3: Honest fallback: dynamic control flow or unsupported Python feature.
         # NEVER fabricate sequential edges between sibling submodules whose runtime
         # dependency order was not observed. Emit parallel unresolved fan-out/fan-in
         # from Input -> child -> Output and mark topology runtime_dependent.

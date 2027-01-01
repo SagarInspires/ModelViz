@@ -1,0 +1,21 @@
+{
+  "family": "transformers",
+  "model": "bert_sequence_classification",
+  "class": "BertForSequenceClassification",
+  "extraction_mode": "torch_export",
+  "true_params": 108354,
+  "ir_params": 108354,
+  "overview_params": 108354,
+  "params_exact": true,
+  "nodes": 84,
+  "edges": 90,
+  "overview_nodes": 5,
+  "overview_edges": 4,
+  "unresolved_edges": 0,
+  "rust_errors": 0,
+  "deterministic": true,
+  "extract_ms": 321.7,
+  "overview_svg_bytes": 5308,
+  "detailed_svg_bytes": 77374,
+  "xml_valid": true
+}

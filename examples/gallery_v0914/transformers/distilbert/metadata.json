@@ -1,0 +1,8 @@
+{
+  "model": "distilbert",
+  "class": "DistilBertModel",
+  "input_shape": [
+    1,
+    12
+  ]
+}

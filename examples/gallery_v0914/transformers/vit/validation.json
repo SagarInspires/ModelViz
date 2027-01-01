@@ -1,0 +1,21 @@
+{
+  "family": "transformers",
+  "model": "vit",
+  "class": "ViTModel",
+  "extraction_mode": "torch_export",
+  "true_params": 121600,
+  "ir_params": 121600,
+  "overview_params": 121600,
+  "params_exact": true,
+  "nodes": 79,
+  "edges": 85,
+  "overview_nodes": 7,
+  "overview_edges": 8,
+  "unresolved_edges": 0,
+  "rust_errors": 0,
+  "deterministic": true,
+  "extract_ms": 475.3,
+  "overview_svg_bytes": 7682,
+  "detailed_svg_bytes": 71690,
+  "xml_valid": true
+}

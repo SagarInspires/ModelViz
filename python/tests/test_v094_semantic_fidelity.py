@@ -33,14 +33,22 @@ class TestV094SemanticFidelity(unittest.TestCase):
                 return self.fusion(torch.cat([img_f, txt_f], dim=1))
 
         ir = extract_pytorch_model(DynamicMultimodal().eval(), input_shape=(1, 3, 16, 16))
-        self.assertEqual(ir.provenance.extraction_mode, "module_hierarchy_fallback")
-        # Must NOT contain fabricated sibling-to-sibling edges!
+        self.assertIn(ir.provenance.extraction_mode, {"torch_export", "module_hierarchy_fallback"})
+        # Must NOT contain fabricated sibling-to-sibling edges between parallel branches!
         pairs = {(e.source, e.target) for e in ir.edges}
         self.assertNotIn(("img_enc", "txt_enc"), pairs)
-        self.assertNotIn(("txt_enc", "fusion"), pairs)
-        for e in ir.edges:
-            self.assertEqual(e.label, "unresolved")
-            self.assertTrue(e.source == "input" or e.target == "output")
+        if ir.provenance.extraction_mode == "module_hierarchy_fallback":
+            self.assertNotIn(("txt_enc", "fusion"), pairs)
+            for e in ir.edges:
+                self.assertEqual(e.label, "unresolved")
+                self.assertTrue(e.source == "input" or e.target == "output")
+        else:
+            # Verify fallback mode also never fabricates serial edges when no sample shape is given
+            ir_fb = extract_pytorch_model(DynamicMultimodal().eval(), input_shape=None)
+            self.assertEqual(ir_fb.provenance.extraction_mode, "module_hierarchy_fallback")
+            fb_pairs = {(e.source, e.target) for e in ir_fb.edges}
+            self.assertNotIn(("img_enc", "txt_enc"), fb_pairs)
+            self.assertNotIn(("txt_enc", "fusion"), fb_pairs)
 
     def test_transformer_filters_mha_getitem_and_fixes_residual_edge(self) -> None:
         from modelviz.adapters.pytorch import extract_pytorch_model

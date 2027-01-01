@@ -1,0 +1,553 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="8419" height="372" viewBox="0 0 8418.9 372.0" role="img" aria-label="BertForSequenceClassification">
+  <defs>
+    <marker id="atlas-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#1E293B"/>
+    </marker>
+    <marker id="atlas-skip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+  <rect width="8418.9" height="372.0" fill="#FFFFFF"/>
+  <text x="32" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700" fill="#0F172A">BertForSequenceClassification</text>
+  <text x="32" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-style="italic" fill="#475569">Stacked multi-head attention plates (Q/K/V) and residual blocks</text>
+  <path d="M 561.2 137.4 C 561.2 103.4, 755.2 103.4, 755.2 175.0" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#atlas-skip)"/>
+  <text x="658.2" y="99.4" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#991B1B">identity</text>
+  <path d="M 755.2 175.0 C 755.2 85.4, 935.5 85.4, 935.5 175.0" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#atlas-skip)"/>
+  <text x="845.4" y="81.4" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#991B1B">identity</text>
+  <path d="M 1114.6 137.4 C 1114.6 61.4, 4653.4 61.4, 4653.4 175.0" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#atlas-skip)"/>
+  <text x="2884.0" y="57.4" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#991B1B">identity</text>
+  <path d="M 4736.1 137.4 C 4736.1 103.4, 5219.1 103.4, 5219.1 175.0" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#atlas-skip)"/>
+  <text x="4977.6" y="99.4" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#991B1B">identity</text>
+  <path d="M 5301.8 137.4 C 5301.8 79.4, 7057.3 79.4, 7057.3 175.0" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#atlas-skip)"/>
+  <text x="6179.6" y="75.4" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#991B1B">identity</text>
+  <path d="M 7140.0 137.4 C 7140.0 67.4, 7623.1 67.4, 7623.1 175.0" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#atlas-skip)"/>
+  <text x="7381.5" y="63.4" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#991B1B">identity</text>
+  <line x1="303.8" y1="190.0" x2="350.8" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 168.1 137.4 C 168.1 113.4, 368.5 113.4, 368.5 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="400.1" y1="190.0" x2="447.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 71.7 137.4 C 71.7 97.4, 561.2 97.4, 561.2 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <path d="M 464.9 137.4 C 464.9 81.4, 657.6 81.4, 657.6 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="689.2" y1="190.0" x2="736.2" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 168.1 137.4 C 168.1 65.4, 837.9 65.4, 837.9 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="869.5" y1="190.0" x2="916.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="953.5" y1="190.0" x2="1000.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="1049.9" y1="190.0" x2="1096.9" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="1440.6" y1="190.0" x2="1487.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="1622.7" y1="190.0" x2="1669.7" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 1211.2 142.6 C 1211.2 113.4, 1766.7 113.4, 1766.7 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="1793.6" y1="190.0" x2="1840.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="1880.5" y1="190.0" x2="1927.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 1309.4 142.6 C 1309.4 97.4, 2022.9 97.4, 2022.9 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="2049.8" y1="190.0" x2="2096.8" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="2136.6" y1="190.0" x2="2183.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 1506.6 175.0 C 1506.6 81.4, 2283.8 81.4, 2283.8 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="2315.4" y1="190.0" x2="2362.4" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="2402.3" y1="190.0" x2="2449.3" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 1688.7 175.0 C 1688.7 65.2, 2549.4 65.2, 2549.4 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="2581.0" y1="190.0" x2="2628.0" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="2667.9" y1="190.0" x2="2714.9" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 2461.3 137.2 C 2461.3 113.2, 2816.5 113.2, 2816.5 137.2" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="2839.9" y1="190.0" x2="2886.9" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 1114.6 137.4 C 1114.6 92.1, 2994.3 92.1, 2994.3 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="3025.9" y1="190.0" x2="3072.9" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="3133.1" y1="190.0" x2="3180.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 1114.6 137.4 C 1114.6 75.4, 3296.8 75.4, 3296.8 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="3328.4" y1="190.0" x2="3375.4" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="3435.7" y1="190.0" x2="3482.7" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 1114.6 137.4 C 1114.6 59.4, 3599.4 59.4, 3599.4 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="3631.0" y1="190.0" x2="3678.0" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="3738.2" y1="190.0" x2="3785.2" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 3196.3 131.4 C 3196.3 107.4, 3981.2 107.4, 3981.2 146.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <path d="M 3498.9 131.4 C 3498.9 91.4, 3981.2 91.4, 3981.2 146.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="3837.2" y1="190.0" x2="3884.2" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 2898.9 132.1 C 2898.9 75.4, 3981.2 75.4, 3981.2 146.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="4092.1" y1="190.0" x2="4139.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4191.1" y1="190.0" x2="4238.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4298.3" y1="190.0" x2="4345.3" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4394.6" y1="190.0" x2="4441.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4491.0" y1="190.0" x2="4538.0" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4587.4" y1="190.0" x2="4634.4" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4671.4" y1="190.0" x2="4718.4" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4767.7" y1="190.0" x2="4814.7" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4864.1" y1="190.0" x2="4911.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4960.4" y1="190.0" x2="5007.4" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="5056.8" y1="190.0" x2="5103.8" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="5153.1" y1="190.0" x2="5200.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="5237.1" y1="190.0" x2="5284.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="5333.5" y1="190.0" x2="5380.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="5429.8" y1="190.0" x2="5476.8" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="5537.0" y1="190.0" x2="5584.0" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 5301.8 137.4 C 5301.8 59.4, 5700.8 59.4, 5700.8 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="5732.4" y1="190.0" x2="5779.4" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="5839.6" y1="190.0" x2="5886.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 5301.8 137.4 C 5301.8 107.4, 6003.3 107.4, 6003.3 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="6034.9" y1="190.0" x2="6081.9" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6142.2" y1="190.0" x2="6189.2" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 5600.2 131.4 C 5600.2 91.4, 6385.1 91.4, 6385.1 146.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <path d="M 5902.8 131.4 C 5902.8 75.4, 6385.1 75.4, 6385.1 146.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="6241.1" y1="190.0" x2="6288.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 2898.9 132.1 C 2898.9 59.4, 6385.1 59.4, 6385.1 146.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="6496.0" y1="190.0" x2="6543.0" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6595.0" y1="190.0" x2="6642.0" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6702.2" y1="190.0" x2="6749.2" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6798.6" y1="190.0" x2="6845.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6894.9" y1="190.0" x2="6941.9" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6991.3" y1="190.0" x2="7038.3" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="7075.3" y1="190.0" x2="7122.3" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="7171.6" y1="190.0" x2="7218.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="7268.0" y1="190.0" x2="7315.0" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="7364.4" y1="190.0" x2="7411.4" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="7460.7" y1="190.0" x2="7507.7" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="7557.1" y1="190.0" x2="7604.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="7641.1" y1="190.0" x2="7688.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="7737.4" y1="190.0" x2="7784.4" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="7841.5" y1="190.0" x2="7888.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="7945.6" y1="190.0" x2="7992.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="8049.6" y1="190.0" x2="8096.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="8153.7" y1="190.0" x2="8200.7" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="8241.8" y1="190.0" x2="8288.8" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <rect x="58.0" y="148.0" width="27.5" height="84.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="58.0,148.0 72.9,137.4 100.4,137.4 85.5,148.0" fill="#F1F5F9" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="85.5,148.0 100.4,137.4 100.4,221.4 85.5,232.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="77.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">input_ids</text>
+  <text x="77.7" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="154.4" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="154.4,148.0 169.2,137.4 196.7,137.4 181.8,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="181.8,148.0 196.7,137.4 196.7,221.4 181.8,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="174.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.embeddings</text>
+  <text x="174.1" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="250.7" y="148.0" width="35.2" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="250.7,148.0 265.6,137.4 300.8,137.4 285.9,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="285.9,148.0 300.8,137.4 300.8,221.4 285.9,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="274.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.embeddings</text>
+  <text x="274.3" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">64</text>
+  <rect x="354.8" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="354.8,148.0 369.7,137.4 397.1,137.4 382.3,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="382.3,148.0 397.1,137.4 397.1,221.4 382.3,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="374.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.embeddings</text>
+  <text x="374.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="451.1" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="451.1,148.0 466.0,137.4 493.5,137.4 478.6,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="478.6,148.0 493.5,137.4 493.5,221.4 478.6,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="470.9" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.embeddings</text>
+  <text x="470.9" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="547.5" y="148.0" width="27.5" height="84.0" fill="#FCA5A5" stroke="#7F1D1D" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="547.5,148.0 562.4,137.4 589.8,137.4 575.0,148.0" fill="#FECACA" stroke="#7F1D1D" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="575.0,148.0 589.8,137.4 589.8,221.4 575.0,232.0" fill="#F87171" stroke="#7F1D1D" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="567.2" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.embeddings.word_embeddings</text>
+  <text x="567.2" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="567.2" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">32.8K params</text>
+  <rect x="643.8" y="148.0" width="27.5" height="84.0" fill="#FCA5A5" stroke="#7F1D1D" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="643.8,148.0 658.7,137.4 686.2,137.4 671.3,148.0" fill="#FECACA" stroke="#7F1D1D" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="671.3,148.0 686.2,137.4 686.2,221.4 671.3,232.0" fill="#F87171" stroke="#7F1D1D" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="663.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.embeddings.token_type_embeddings</text>
+  <text x="663.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="663.6" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">128 params</text>
+  <circle cx="755.2" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="748.2" y1="190.0" x2="762.2" y2="190.0" stroke="#78350F" stroke-width="2.0"/>
+  <line x1="755.2" y1="183.0" x2="755.2" y2="197.0" stroke="#78350F" stroke-width="2.0"/>
+  <text x="755.2" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.embeddings</text>
+  <rect x="824.2" y="148.0" width="27.5" height="84.0" fill="#FCA5A5" stroke="#7F1D1D" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="824.2,148.0 839.1,137.4 866.5,137.4 851.7,148.0" fill="#FECACA" stroke="#7F1D1D" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="851.7,148.0 866.5,137.4 866.5,221.4 851.7,232.0" fill="#F87171" stroke="#7F1D1D" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="843.9" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.embeddings.position_embeddings</text>
+  <text x="843.9" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="843.9" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.1K params</text>
+  <circle cx="935.5" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="928.5" y1="190.0" x2="942.5" y2="190.0" stroke="#78350F" stroke-width="2.0"/>
+  <line x1="935.5" y1="183.0" x2="935.5" y2="197.0" stroke="#78350F" stroke-width="2.0"/>
+  <text x="935.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.embeddings</text>
+  <rect x="1004.5" y="148.0" width="27.5" height="84.0" fill="#FDE68A" stroke="#78350F" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1004.5,148.0 1019.4,137.4 1046.9,137.4 1032.0,148.0" fill="#FEF3C7" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1032.0,148.0 1046.9,137.4 1046.9,221.4 1032.0,232.0" fill="#FCD34D" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1024.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.embeddings.LayerNorm</text>
+  <text x="1024.3" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="1024.3" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">128 params</text>
+  <rect x="1100.9" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1100.9,148.0 1115.8,137.4 1143.2,137.4 1128.4,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1128.4,148.0 1143.2,137.4 1143.2,221.4 1128.4,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1120.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.embeddings.dropout</text>
+  <text x="1120.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="1197.2" y="154.0" width="28.0" height="72.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1197.2,154.0 1213.4,142.6 1241.4,142.6 1225.2,154.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1225.2,154.0 1241.4,142.6 1241.4,214.6 1225.2,226.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1217.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <rect x="1295.4" y="154.0" width="28.0" height="72.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1295.4,154.0 1311.5,142.6 1339.5,142.6 1323.4,154.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1323.4,154.0 1339.5,142.6 1339.5,214.6 1323.4,226.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1315.9" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <rect x="1393.5" y="154.0" width="28.0" height="72.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1393.5,154.0 1409.6,142.6 1437.6,142.6 1421.5,154.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1421.5,154.0 1437.6,142.6 1437.6,214.6 1421.5,226.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1414.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <circle cx="1506.6" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="1499.6" y1="190.0" x2="1513.6" y2="190.0" stroke="#78350F" stroke-width="2.0"/>
+  <line x1="1506.6" y1="183.0" x2="1506.6" y2="197.0" stroke="#78350F" stroke-width="2.0"/>
+  <text x="1506.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <rect x="1575.6" y="154.0" width="28.0" height="72.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1575.6,154.0 1591.7,142.6 1619.7,142.6 1603.6,154.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1603.6,154.0 1619.7,142.6 1619.7,214.6 1603.6,226.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1596.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <circle cx="1688.7" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="1681.7" y1="190.0" x2="1695.7" y2="190.0" stroke="#78350F" stroke-width="2.0"/>
+  <line x1="1688.7" y1="183.0" x2="1688.7" y2="197.0" stroke="#78350F" stroke-width="2.0"/>
+  <text x="1688.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <rect x="1757.7" y="148.0" width="18.0" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1757.7,148.0 1772.6,137.4 1790.6,137.4 1775.7,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1775.7,148.0 1790.6,137.4 1790.6,221.4 1775.7,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1772.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <text x="1772.7" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1</text>
+  <rect x="1844.6" y="148.0" width="18.0" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1844.6,148.0 1859.5,137.4 1877.5,137.4 1862.6,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1862.6,148.0 1877.5,137.4 1877.5,221.4 1862.6,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1859.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <text x="1859.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1</text>
+  <rect x="1931.5" y="168.0" width="16.0" height="44.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1931.5,168.0 1943.9,159.2 1959.9,159.2 1947.5,168.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1947.5,168.0 1959.9,159.2 1959.9,203.2 1947.5,212.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1944.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <text x="1944.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1×1×1</text>
+  <rect x="2013.9" y="148.0" width="18.0" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2013.9,148.0 2028.8,137.4 2046.8,137.4 2031.9,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2031.9,148.0 2046.8,137.4 2046.8,221.4 2031.9,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2028.9" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <text x="2028.9" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1</text>
+  <rect x="2100.8" y="148.0" width="18.0" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2100.8,148.0 2115.6,137.4 2133.6,137.4 2118.8,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2118.8,148.0 2133.6,137.4 2133.6,221.4 2118.8,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2115.8" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <text x="2115.8" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1</text>
+  <rect x="2187.6" y="168.0" width="16.0" height="44.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2187.6,168.0 2200.0,159.2 2216.0,159.2 2203.6,168.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2203.6,168.0 2216.0,159.2 2216.0,203.2 2203.6,212.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2200.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <text x="2200.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1×1×1</text>
+  <rect x="2270.0" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2270.0,148.0 2284.9,137.4 2312.4,137.4 2297.5,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2297.5,148.0 2312.4,137.4 2312.4,221.4 2297.5,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2289.8" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <text x="2289.8" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="2366.4" y="148.0" width="18.0" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2366.4,148.0 2381.3,137.4 2399.3,137.4 2384.4,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2384.4,148.0 2399.3,137.4 2399.3,221.4 2384.4,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2381.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <text x="2381.4" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1</text>
+  <rect x="2453.3" y="146.0" width="16.0" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2453.3,146.0 2465.7,137.2 2481.7,137.2 2469.3,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2469.3,146.0 2481.7,137.2 2481.7,225.2 2469.3,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2466.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <text x="2466.3" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×1×1</text>
+  <rect x="2535.7" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2535.7,148.0 2550.6,137.4 2578.0,137.4 2563.2,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2563.2,148.0 2578.0,137.4 2578.0,221.4 2563.2,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2555.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <text x="2555.4" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="2632.0" y="148.0" width="18.0" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2632.0,148.0 2646.9,137.4 2664.9,137.4 2650.0,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2650.0,148.0 2664.9,137.4 2664.9,221.4 2650.0,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2647.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <text x="2647.0" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1</text>
+  <rect x="2718.9" y="168.0" width="16.0" height="44.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2718.9,168.0 2738.5,154.1 2754.5,154.1 2734.9,168.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2734.9,168.0 2754.5,154.1 2754.5,198.1 2734.9,212.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2734.8" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <text x="2734.8" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1×12×1</text>
+  <rect x="2808.5" y="146.0" width="16.0" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2808.5,146.0 2820.9,137.2 2836.9,137.2 2824.5,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2824.5,146.0 2836.9,137.2 2836.9,225.2 2824.5,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2821.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <text x="2821.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×1×1</text>
+  <rect x="2890.9" y="146.0" width="16.0" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2890.9,146.0 2910.5,132.1 2926.5,132.1 2906.9,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2906.9,146.0 2926.5,132.1 2926.5,220.1 2906.9,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2906.8" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert</text>
+  <text x="2906.8" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×12×1</text>
+  <rect x="2980.5" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2980.5,148.0 2995.4,137.4 3022.9,137.4 3008.0,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3008.0,148.0 3022.9,137.4 3022.9,221.4 3008.0,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3000.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.self.query</text>
+  <text x="3000.3" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="3000.3" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <rect x="3076.9" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3076.9,157.5 3097.5,142.9 3130.1,142.9 3109.5,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3109.5,157.5 3130.1,142.9 3130.1,207.9 3109.5,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3101.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.self</text>
+  <text x="3101.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="3184.1" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3184.1,146.0 3204.7,131.4 3229.1,131.4 3208.5,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3208.5,146.0 3229.1,131.4 3229.1,219.4 3208.5,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3204.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.self</text>
+  <text x="3204.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="3283.1" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3283.1,148.0 3298.0,137.4 3325.4,137.4 3310.6,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3310.6,148.0 3325.4,137.4 3325.4,221.4 3310.6,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3302.8" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.self.key</text>
+  <text x="3302.8" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="3302.8" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <rect x="3379.4" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3379.4,157.5 3400.0,142.9 3432.7,142.9 3412.1,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3412.1,157.5 3432.7,142.9 3432.7,207.9 3412.1,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3404.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.self</text>
+  <text x="3404.1" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="3486.7" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3486.7,146.0 3507.2,131.4 3531.6,131.4 3511.1,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3511.1,146.0 3531.6,131.4 3531.6,219.4 3511.1,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3507.2" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.self</text>
+  <text x="3507.2" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="3585.6" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3585.6,148.0 3600.5,137.4 3628.0,137.4 3613.1,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3613.1,148.0 3628.0,137.4 3628.0,221.4 3613.1,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3605.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.self.value</text>
+  <text x="3605.4" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="3605.4" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <rect x="3682.0" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3682.0,157.5 3702.6,142.9 3735.2,142.9 3714.6,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3714.6,157.5 3735.2,142.9 3735.2,207.9 3714.6,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3706.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.self</text>
+  <text x="3706.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="3789.2" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3789.2,146.0 3809.8,131.4 3834.2,131.4 3813.6,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3813.6,146.0 3834.2,131.4 3834.2,219.4 3813.6,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3809.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.self</text>
+  <text x="3809.7" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="3890.2" y="156.0" width="186.0" height="66.0" rx="6" fill="#FED7AA" stroke="#7C2D12" stroke-width="1.15"/>
+  <rect x="3885.2" y="160.5" width="186.0" height="66.0" rx="6" fill="#FED7AA" stroke="#7C2D12" stroke-width="1.15"/>
+  <rect x="3880.2" y="165.0" width="186.0" height="66.0" rx="6" fill="#FDBA74" stroke="#7C2D12" stroke-width="1.15"/>
+  <line x1="3921.1" y1="231.0" x2="3921.1" y2="244.0" stroke="#7C2D12" stroke-width="1.2"/>
+  <text x="3921.1" y="255.0" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" font-weight="700" fill="#7C2D12">Q</text>
+  <line x1="3973.2" y1="231.0" x2="3973.2" y2="244.0" stroke="#7C2D12" stroke-width="1.2"/>
+  <text x="3973.2" y="255.0" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" font-weight="700" fill="#7C2D12">K</text>
+  <line x1="4025.3" y1="231.0" x2="4025.3" y2="244.0" stroke="#7C2D12" stroke-width="1.2"/>
+  <text x="4025.3" y="255.0" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" font-weight="700" fill="#7C2D12">V</text>
+  <text x="3973.2" y="192.7" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#431407">Multi-Head Attention</text>
+  <text x="3973.2" y="212.5" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#7C2D12">softmax(QK^T / sqrt(d_k)) V  (h=1)</text>
+  <text x="3987.2" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.self</text>
+  <rect x="4143.1" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4143.1,146.0 4163.7,131.4 4188.1,131.4 4167.5,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4167.5,146.0 4188.1,131.4 4188.1,219.4 4167.5,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4163.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.self</text>
+  <text x="4163.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="4242.1" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4242.1,157.5 4262.7,142.9 4295.3,142.9 4274.7,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4274.7,157.5 4295.3,142.9 4295.3,207.9 4274.7,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4266.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.self</text>
+  <text x="4266.7" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="4349.3" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4349.3,148.0 4364.2,137.4 4391.6,137.4 4376.8,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4376.8,148.0 4391.6,137.4 4391.6,221.4 4376.8,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4369.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.self</text>
+  <text x="4369.0" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="4445.6" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4445.6,148.0 4460.5,137.4 4488.0,137.4 4473.1,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4473.1,148.0 4488.0,137.4 4488.0,221.4 4473.1,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4465.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.output.dense</text>
+  <text x="4465.4" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="4465.4" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <rect x="4542.0" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4542.0,148.0 4556.9,137.4 4584.4,137.4 4569.5,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4569.5,148.0 4584.4,137.4 4584.4,221.4 4569.5,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4561.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.output.dropout</text>
+  <text x="4561.7" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <circle cx="4653.4" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="4646.4" y1="190.0" x2="4660.4" y2="190.0" stroke="#78350F" stroke-width="2.0"/>
+  <line x1="4653.4" y1="183.0" x2="4653.4" y2="197.0" stroke="#78350F" stroke-width="2.0"/>
+  <text x="4653.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.output</text>
+  <rect x="4722.4" y="148.0" width="27.5" height="84.0" fill="#FDE68A" stroke="#78350F" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4722.4,148.0 4737.2,137.4 4764.7,137.4 4749.8,148.0" fill="#FEF3C7" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4749.8,148.0 4764.7,137.4 4764.7,221.4 4749.8,232.0" fill="#FCD34D" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4742.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.attention.output.LayerNorm</text>
+  <text x="4742.1" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="4742.1" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">128 params</text>
+  <rect x="4818.7" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4818.7,148.0 4833.6,137.4 4861.1,137.4 4846.2,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4846.2,148.0 4861.1,137.4 4861.1,221.4 4846.2,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4838.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.intermediate.dense</text>
+  <text x="4838.4" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="4838.4" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">8.3K params</text>
+  <rect x="4915.1" y="148.0" width="27.5" height="84.0" fill="#99F6E4" stroke="#115E59" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4915.1,148.0 4929.9,137.4 4957.4,137.4 4942.5,148.0" fill="#CCFBF1" stroke="#115E59" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4942.5,148.0 4957.4,137.4 4957.4,221.4 4942.5,232.0" fill="#5EEAD4" stroke="#115E59" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4934.8" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.intermediate.intermediate_act_fn</text>
+  <text x="4934.8" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="5011.4" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5011.4,148.0 5026.3,137.4 5053.8,137.4 5038.9,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5038.9,148.0 5053.8,137.4 5053.8,221.4 5038.9,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5031.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.output.dense</text>
+  <text x="5031.1" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="5031.1" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">8.3K params</text>
+  <rect x="5107.8" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5107.8,148.0 5122.6,137.4 5150.1,137.4 5135.2,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5135.2,148.0 5150.1,137.4 5150.1,221.4 5135.2,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5127.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.output.dropout</text>
+  <text x="5127.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <circle cx="5219.1" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="5212.1" y1="190.0" x2="5226.1" y2="190.0" stroke="#78350F" stroke-width="2.0"/>
+  <line x1="5219.1" y1="183.0" x2="5219.1" y2="197.0" stroke="#78350F" stroke-width="2.0"/>
+  <text x="5219.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.output</text>
+  <rect x="5288.1" y="148.0" width="27.5" height="84.0" fill="#FDE68A" stroke="#78350F" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5288.1,148.0 5303.0,137.4 5330.5,137.4 5315.6,148.0" fill="#FEF3C7" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5315.6,148.0 5330.5,137.4 5330.5,221.4 5315.6,232.0" fill="#FCD34D" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5307.8" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.0.output.LayerNorm</text>
+  <text x="5307.8" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="5307.8" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">128 params</text>
+  <rect x="5384.5" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5384.5,148.0 5399.3,137.4 5426.8,137.4 5411.9,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5411.9,148.0 5426.8,137.4 5426.8,221.4 5411.9,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5404.2" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.self.query</text>
+  <text x="5404.2" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="5404.2" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <rect x="5480.8" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5480.8,157.5 5501.4,142.9 5534.0,142.9 5513.5,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5513.5,157.5 5534.0,142.9 5534.0,207.9 5513.5,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5505.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.self</text>
+  <text x="5505.4" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="5588.0" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5588.0,146.0 5608.6,131.4 5633.0,131.4 5612.4,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5612.4,146.0 5633.0,131.4 5633.0,219.4 5612.4,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5608.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.self</text>
+  <text x="5608.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="5687.0" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5687.0,148.0 5701.9,137.4 5729.4,137.4 5714.5,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5714.5,148.0 5729.4,137.4 5729.4,221.4 5714.5,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5706.8" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.self.key</text>
+  <text x="5706.8" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="5706.8" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <rect x="5783.4" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5783.4,157.5 5804.0,142.9 5836.6,142.9 5816.0,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5816.0,157.5 5836.6,142.9 5836.6,207.9 5816.0,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5808.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.self</text>
+  <text x="5808.0" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="5890.6" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5890.6,146.0 5911.2,131.4 5935.6,131.4 5915.0,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5915.0,146.0 5935.6,131.4 5935.6,219.4 5915.0,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5911.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.self</text>
+  <text x="5911.1" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="5989.6" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5989.6,148.0 6004.5,137.4 6031.9,137.4 6017.1,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6017.1,148.0 6031.9,137.4 6031.9,221.4 6017.1,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6009.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.self.value</text>
+  <text x="6009.3" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="6009.3" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <rect x="6085.9" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="6085.9,157.5 6106.5,142.9 6139.2,142.9 6118.6,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6118.6,157.5 6139.2,142.9 6139.2,207.9 6118.6,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6110.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.self</text>
+  <text x="6110.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="6193.2" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="6193.2,146.0 6213.7,131.4 6238.1,131.4 6217.6,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6217.6,146.0 6238.1,131.4 6238.1,219.4 6217.6,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6213.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.self</text>
+  <text x="6213.7" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="6294.1" y="156.0" width="186.0" height="66.0" rx="6" fill="#FED7AA" stroke="#7C2D12" stroke-width="1.15"/>
+  <rect x="6289.1" y="160.5" width="186.0" height="66.0" rx="6" fill="#FED7AA" stroke="#7C2D12" stroke-width="1.15"/>
+  <rect x="6284.1" y="165.0" width="186.0" height="66.0" rx="6" fill="#FDBA74" stroke="#7C2D12" stroke-width="1.15"/>
+  <line x1="6325.1" y1="231.0" x2="6325.1" y2="244.0" stroke="#7C2D12" stroke-width="1.2"/>
+  <text x="6325.1" y="255.0" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" font-weight="700" fill="#7C2D12">Q</text>
+  <line x1="6377.1" y1="231.0" x2="6377.1" y2="244.0" stroke="#7C2D12" stroke-width="1.2"/>
+  <text x="6377.1" y="255.0" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" font-weight="700" fill="#7C2D12">K</text>
+  <line x1="6429.2" y1="231.0" x2="6429.2" y2="244.0" stroke="#7C2D12" stroke-width="1.2"/>
+  <text x="6429.2" y="255.0" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" font-weight="700" fill="#7C2D12">V</text>
+  <text x="6377.1" y="192.7" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#431407">Multi-Head Attention</text>
+  <text x="6377.1" y="212.5" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#7C2D12">softmax(QK^T / sqrt(d_k)) V  (h=1)</text>
+  <text x="6391.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.self</text>
+  <rect x="6547.0" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="6547.0,146.0 6567.6,131.4 6592.0,131.4 6571.4,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6571.4,146.0 6592.0,131.4 6592.0,219.4 6571.4,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6567.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.self</text>
+  <text x="6567.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="6646.0" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="6646.0,157.5 6666.6,142.9 6699.2,142.9 6678.7,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6678.7,157.5 6699.2,142.9 6699.2,207.9 6678.7,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6670.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.self</text>
+  <text x="6670.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="6753.2" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="6753.2,148.0 6768.1,137.4 6795.6,137.4 6780.7,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6780.7,148.0 6795.6,137.4 6795.6,221.4 6780.7,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6773.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.self</text>
+  <text x="6773.0" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="6849.6" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="6849.6,148.0 6864.5,137.4 6891.9,137.4 6877.1,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6877.1,148.0 6891.9,137.4 6891.9,221.4 6877.1,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6869.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.output.dense</text>
+  <text x="6869.3" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="6869.3" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <rect x="6945.9" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="6945.9,148.0 6960.8,137.4 6988.3,137.4 6973.4,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6973.4,148.0 6988.3,137.4 6988.3,221.4 6973.4,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6965.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.output.dropout</text>
+  <text x="6965.7" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <circle cx="7057.3" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="7050.3" y1="190.0" x2="7064.3" y2="190.0" stroke="#78350F" stroke-width="2.0"/>
+  <line x1="7057.3" y1="183.0" x2="7057.3" y2="197.0" stroke="#78350F" stroke-width="2.0"/>
+  <text x="7057.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.output</text>
+  <rect x="7126.3" y="148.0" width="27.5" height="84.0" fill="#FDE68A" stroke="#78350F" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="7126.3,148.0 7141.2,137.4 7168.6,137.4 7153.8,148.0" fill="#FEF3C7" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="7153.8,148.0 7168.6,137.4 7168.6,221.4 7153.8,232.0" fill="#FCD34D" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="7146.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.attention.output.LayerNorm</text>
+  <text x="7146.0" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="7146.0" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">128 params</text>
+  <rect x="7222.6" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="7222.6,148.0 7237.5,137.4 7265.0,137.4 7250.1,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="7250.1,148.0 7265.0,137.4 7265.0,221.4 7250.1,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="7242.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.intermediate.dense</text>
+  <text x="7242.4" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="7242.4" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">8.3K params</text>
+  <rect x="7319.0" y="148.0" width="27.5" height="84.0" fill="#99F6E4" stroke="#115E59" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="7319.0,148.0 7333.9,137.4 7361.4,137.4 7346.5,148.0" fill="#CCFBF1" stroke="#115E59" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="7346.5,148.0 7361.4,137.4 7361.4,221.4 7346.5,232.0" fill="#5EEAD4" stroke="#115E59" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="7338.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.intermediate.intermediate_act_fn</text>
+  <text x="7338.7" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="7415.4" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="7415.4,148.0 7430.2,137.4 7457.7,137.4 7442.8,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="7442.8,148.0 7457.7,137.4 7457.7,221.4 7442.8,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="7435.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.output.dense</text>
+  <text x="7435.1" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="7435.1" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">8.3K params</text>
+  <rect x="7511.7" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="7511.7,148.0 7526.6,137.4 7554.1,137.4 7539.2,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="7539.2,148.0 7554.1,137.4 7554.1,221.4 7539.2,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="7531.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.output.dropout</text>
+  <text x="7531.4" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <circle cx="7623.1" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="7616.1" y1="190.0" x2="7630.1" y2="190.0" stroke="#78350F" stroke-width="2.0"/>
+  <line x1="7623.1" y1="183.0" x2="7623.1" y2="197.0" stroke="#78350F" stroke-width="2.0"/>
+  <text x="7623.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.output</text>
+  <rect x="7692.1" y="148.0" width="27.5" height="84.0" fill="#FDE68A" stroke="#78350F" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="7692.1,148.0 7706.9,137.4 7734.4,137.4 7719.5,148.0" fill="#FEF3C7" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="7719.5,148.0 7734.4,137.4 7734.4,221.4 7719.5,232.0" fill="#FCD34D" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="7711.8" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.encoder.layer.1.output.LayerNorm</text>
+  <text x="7711.8" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="7711.8" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">128 params</text>
+  <rect x="7788.4" y="148.0" width="35.2" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="7788.4,148.0 7803.3,137.4 7838.5,137.4 7823.6,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="7823.6,148.0 7838.5,137.4 7838.5,221.4 7823.6,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="7812.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.pooler</text>
+  <text x="7812.0" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">64</text>
+  <rect x="7892.5" y="148.0" width="35.2" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="7892.5,148.0 7907.4,137.4 7942.6,137.4 7927.7,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="7927.7,148.0 7942.6,137.4 7942.6,221.4 7927.7,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="7916.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.pooler.dense</text>
+  <text x="7916.1" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">64</text>
+  <text x="7916.1" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <rect x="7996.6" y="148.0" width="35.2" height="84.0" fill="#99F6E4" stroke="#115E59" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="7996.6,148.0 8011.4,137.4 8046.6,137.4 8031.8,148.0" fill="#CCFBF1" stroke="#115E59" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="8031.8,148.0 8046.6,137.4 8046.6,221.4 8031.8,232.0" fill="#5EEAD4" stroke="#115E59" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="8020.2" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">bert.pooler.activation</text>
+  <text x="8020.2" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">64</text>
+  <rect x="8100.6" y="148.0" width="35.2" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="8100.6,148.0 8115.5,137.4 8150.7,137.4 8135.8,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="8135.8,148.0 8150.7,137.4 8150.7,221.4 8135.8,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="8124.2" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">dropout</text>
+  <text x="8124.2" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">64</text>
+  <rect x="8204.7" y="148.0" width="19.2" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="8204.7,148.0 8219.6,137.4 8238.8,137.4 8223.9,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="8223.9,148.0 8238.8,137.4 8238.8,221.4 8223.9,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="8220.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">classifier</text>
+  <text x="8220.3" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">2</text>
+  <text x="8220.3" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">130 params</text>
+  <rect x="8292.8" y="154.0" width="28.0" height="72.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="8292.8,154.0 8308.9,142.6 8336.9,142.6 8320.8,154.0" fill="#F1F5F9" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="8320.8,154.0 8336.9,142.6 8336.9,214.6 8320.8,226.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="8313.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Output</text>
+  <text x="4209.5" y="356" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" fill="#0F172A">Figure 1: BertForSequenceClassification (84 nodes, 108.4K params).</text>
+</svg>

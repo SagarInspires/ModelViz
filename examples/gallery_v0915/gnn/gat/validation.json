@@ -1,0 +1,29 @@
+{
+  "model": "gat",
+  "class": "RealGAT",
+  "output_shape": [
+    4,
+    4
+  ],
+  "extraction_mode": "module_hierarchy_fallback",
+  "true_params": 884,
+  "ir_params": 884,
+  "overview_params": 884,
+  "params_exact": true,
+  "nodes": 5,
+  "edges": 6,
+  "node_names": [
+    "Input",
+    "gat1",
+    "elu",
+    "gat2",
+    "Output"
+  ],
+  "unresolved_edges": 6,
+  "rust_errors": 0,
+  "deterministic": true,
+  "extract_ms": 28.3,
+  "detailed_svg_bytes": 7445,
+  "overview_svg_bytes": 7445,
+  "xml_valid": true
+}

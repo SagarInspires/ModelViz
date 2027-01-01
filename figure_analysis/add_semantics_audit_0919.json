@@ -1,0 +1,641 @@
+{
+  "total_add_nodes": 37,
+  "by_role_total": {
+    "positional_embedding_add": 5,
+    "unclassified": 12,
+    "verified_residual": 20
+  },
+  "by_model": {
+    "bert": {
+      "positional_embedding_add": 2,
+      "unclassified": 2,
+      "verified_residual": 4
+    },
+    "bert_sequence_classification": {
+      "positional_embedding_add": 2,
+      "unclassified": 2,
+      "verified_residual": 4
+    },
+    "vit": {
+      "unclassified": 3,
+      "verified_residual": 4
+    },
+    "vit_image_classification": {
+      "unclassified": 3,
+      "verified_residual": 4
+    },
+    "distilbert": {
+      "positional_embedding_add": 1,
+      "unclassified": 2,
+      "verified_residual": 4
+    }
+  },
+  "records": [
+    {
+      "model": "bert",
+      "node_id": "add",
+      "node_name": "embeddings",
+      "add_role": "positional_embedding_add",
+      "incoming_edges": [
+        {
+          "source": "embedding",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "embedding_1",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "bert",
+      "node_id": "add_1",
+      "node_name": "embeddings",
+      "add_role": "positional_embedding_add",
+      "incoming_edges": [
+        {
+          "source": "add",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "embedding_2",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "bert",
+      "node_id": "add_2",
+      "node_name": "Add (+)",
+      "add_role": "unclassified",
+      "incoming_edges": [
+        {
+          "source": "arange_2",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "bert",
+      "node_id": "add_3",
+      "node_name": "Add (+)",
+      "add_role": "unclassified",
+      "incoming_edges": [
+        {
+          "source": "arange_3",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "bert",
+      "node_id": "add_4",
+      "node_name": "encoder.layer.0.attention.output",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_1",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "dropout",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "bert",
+      "node_id": "add_5",
+      "node_name": "encoder.layer.0.output",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_2",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "layer_norm_1",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "bert",
+      "node_id": "add_6",
+      "node_name": "encoder.layer.1.attention.output",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_3",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "layer_norm_2",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "bert",
+      "node_id": "add_7",
+      "node_name": "encoder.layer.1.output",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_4",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "layer_norm_3",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "bert_sequence_classification",
+      "node_id": "add",
+      "node_name": "bert.embeddings",
+      "add_role": "positional_embedding_add",
+      "incoming_edges": [
+        {
+          "source": "embedding",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "embedding_1",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "bert_sequence_classification",
+      "node_id": "add_1",
+      "node_name": "bert.embeddings",
+      "add_role": "positional_embedding_add",
+      "incoming_edges": [
+        {
+          "source": "add",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "embedding_2",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "bert_sequence_classification",
+      "node_id": "add_2",
+      "node_name": "bert",
+      "add_role": "unclassified",
+      "incoming_edges": [
+        {
+          "source": "arange_2",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "bert_sequence_classification",
+      "node_id": "add_3",
+      "node_name": "bert",
+      "add_role": "unclassified",
+      "incoming_edges": [
+        {
+          "source": "arange_3",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "bert_sequence_classification",
+      "node_id": "add_4",
+      "node_name": "bert.encoder.layer.0.attention.output",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_1",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "dropout",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "bert_sequence_classification",
+      "node_id": "add_5",
+      "node_name": "bert.encoder.layer.0.output",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_2",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "layer_norm_1",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "bert_sequence_classification",
+      "node_id": "add_6",
+      "node_name": "bert.encoder.layer.1.attention.output",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_3",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "layer_norm_2",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "bert_sequence_classification",
+      "node_id": "add_7",
+      "node_name": "bert.encoder.layer.1.output",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_4",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "layer_norm_3",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "vit",
+      "node_id": "add",
+      "node_name": "embeddings",
+      "add_role": "unclassified",
+      "incoming_edges": [
+        {
+          "source": "cat",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "vit",
+      "node_id": "add_1",
+      "node_name": "Add (+)",
+      "add_role": "unclassified",
+      "incoming_edges": [
+        {
+          "source": "arange_2",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "vit",
+      "node_id": "add_2",
+      "node_name": "Add (+)",
+      "add_role": "unclassified",
+      "incoming_edges": [
+        {
+          "source": "arange_3",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "vit",
+      "node_id": "add_3",
+      "node_name": "layers.0",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_1",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "dropout",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "vit",
+      "node_id": "add_4",
+      "node_name": "layers.0",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_2",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "add_3",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "vit",
+      "node_id": "add_5",
+      "node_name": "layers.1",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_3",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "add_4",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "vit",
+      "node_id": "add_6",
+      "node_name": "layers.1",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_4",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "add_5",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "vit_image_classification",
+      "node_id": "add",
+      "node_name": "vit.embeddings",
+      "add_role": "unclassified",
+      "incoming_edges": [
+        {
+          "source": "cat",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "vit_image_classification",
+      "node_id": "add_1",
+      "node_name": "vit",
+      "add_role": "unclassified",
+      "incoming_edges": [
+        {
+          "source": "arange_2",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "vit_image_classification",
+      "node_id": "add_2",
+      "node_name": "vit",
+      "add_role": "unclassified",
+      "incoming_edges": [
+        {
+          "source": "arange_3",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "vit_image_classification",
+      "node_id": "add_3",
+      "node_name": "vit.layers.0",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_1",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "dropout",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "vit_image_classification",
+      "node_id": "add_4",
+      "node_name": "vit.layers.0",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_2",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "add_3",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "vit_image_classification",
+      "node_id": "add_5",
+      "node_name": "vit.layers.1",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_3",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "add_4",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "vit_image_classification",
+      "node_id": "add_6",
+      "node_name": "vit.layers.1",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_4",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "add_5",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "distilbert",
+      "node_id": "add",
+      "node_name": "embeddings",
+      "add_role": "positional_embedding_add",
+      "incoming_edges": [
+        {
+          "source": "embedding",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "embedding_1",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "distilbert",
+      "node_id": "add_1",
+      "node_name": "Add (+)",
+      "add_role": "unclassified",
+      "incoming_edges": [
+        {
+          "source": "arange_2",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "distilbert",
+      "node_id": "add_2",
+      "node_name": "Add (+)",
+      "add_role": "unclassified",
+      "incoming_edges": [
+        {
+          "source": "arange_3",
+          "kind": "data_flow",
+          "label": null
+        }
+      ]
+    },
+    {
+      "model": "distilbert",
+      "node_id": "add_3",
+      "node_name": "transformer.layer.0",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "linear_3",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "dropout",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "distilbert",
+      "node_id": "add_4",
+      "node_name": "transformer.layer.0",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_1",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "layer_norm_1",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "distilbert",
+      "node_id": "add_5",
+      "node_name": "transformer.layer.1",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "linear_9",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "layer_norm_2",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    },
+    {
+      "model": "distilbert",
+      "node_id": "add_6",
+      "node_name": "transformer.layer.1",
+      "add_role": "verified_residual",
+      "incoming_edges": [
+        {
+          "source": "dropout_2",
+          "kind": "data_flow",
+          "label": null
+        },
+        {
+          "source": "layer_norm_3",
+          "kind": "residual_skip",
+          "label": "residual"
+        }
+      ]
+    }
+  ]
+}

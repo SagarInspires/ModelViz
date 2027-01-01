@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.9.20 (Local Beta Candidate — committed locally, not pushed)
+- Bumped authoritative version to `0.9.20` (`pyproject.toml`, `modelviz.__version__`, `test_cli_doctor.py`).
+- Added adversarial semantic-edge tests (`x + x`, independent multi-branch accumulation `a(x)+b(x)+c(x)`).
+- Built and clean-installed `modelviz-0.9.20-py3-none-win_amd64.whl` in an isolated zero-dependency venv.
+
+## 0.9.19 (Local Semantic Edge Integrity — not pushed/tagged)
+- Replaced longer-span `residual_skip` heuristic in `torch_export` with genuine diamond-bypass ancestor proof (`a0 in ancestors[a1]`) + explicit positional/token-type embedding separation (`positional_embedding_add` stays `data_flow`).
+- Changed default `residual_skip` label in `crates/modelviz-render/src/atlas.rs` from `"identity"` to `"skip"`.
+- Audited all **37/37** `aten.add.Tensor` occurrences across 5 real Hugging Face Transformers: **20 `verified_residual`** (exactly 4/model = 2 layers × [Attn + FFN]), **5 `positional_embedding_add`**, **12 `unclassified`**.
+- **80/80 Python tests + 7/7 Rust tests + Clippy 0 warnings.**
+
+## 0.9.17 (Local `torch.export` Extraction Engine — not pushed/tagged)
+- Added Stage-2 `torch.export.export` extraction path in `python/modelviz/adapters/pytorch.py` (`static_fx` → `torch_export` → `module_hierarchy_fallback`).
+- Preserves real ATen dependencies, `nn_module_stack` grouping, lifted parameter deduplication, binary residual-add classification, and fused `scaled_dot_product_attention` (zero fabricated Q/K/V nodes).
+- Upgraded all **5/5** real Hugging Face `transformers 5.27.1` models (`BertModel`, `BertForSequenceClassification`, `ViTModel`, `ViTForImageClassification`, `DistilBertModel`) from `module_hierarchy_fallback` to **`torch_export`** with **exact parameters, 72–84 nodes, 0 unresolved edges, and deterministic valid XML SVGs**.
+
+## 0.9.16 (Local GNN Semantic Extraction — not pushed/tagged)
+- Added zero-import PyTorch Geometric operator recognition (`GCNConv`, `GATConv`, `SAGEConv`) in `python/modelviz/adapters/pytorch.py` mapped to existing Rust `op_type="message_passing"` / `NodeCategory::Graph`.
+- Verified real `GCN`, `GAT` (concat & avg heads), and `GraphSAGE` render with the cyan node-edge message-passing motif and exact parameters (`808`, `884`, `1,576`).
+- Completed `torch.export.export` feasibility study on all 5 real Hugging Face `transformers 5.27.1` models (**5/5 EXPORT OK**, 109–127 ATen nodes); documented in `docs/TRANSFORMERS_EXTRACTION_DESIGN.md`.
+
+## 0.9.15 (Local Real Ecosystem Validation — not pushed/tagged)
+- Validated 3 real PyTorch Geometric models (`GCNConv`, `GATConv` concat & avg heads, `SAGEConv`) in an isolated `torch 2.6.0+cpu` + `torch_geometric 2.8.1` venv: **3/3 exact parameter counts** (`808`, `884`, `1,576`), deterministic valid XML SVGs, honest `module_hierarchy_fallback` (**PARTIALLY VERIFIED**).
+- Documented exact `torch.fx.symbolic_trace` failure causes on all 5 real Hugging Face `transformers 5.27.1` models (`BertModel`, `ViTModel`, `DistilBertModel` → `'Proxy' object does not support item assignment`; `BertForSequenceClassification` → `co_varnames is too small`; `ViTForImageClassification` → `Proxy object cannot be iterated`).
+
 ## 0.9.13 (Local Release Candidate Audit — not pushed/tagged)
 - Verified repeated `get_attr` parameter references are deduplicated via storage key (`test_repeated_get_attr_not_double_counted`).
 - Completed final Rust (`cargo test` + `clippy -D warnings`) and Python full-suite regression audit.

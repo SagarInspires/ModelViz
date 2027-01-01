@@ -1,0 +1,21 @@
+{
+  "family": "transformers",
+  "model": "vit_image_classification",
+  "class": "ViTForImageClassification",
+  "extraction_mode": "torch_export",
+  "true_params": 117700,
+  "ir_params": 117700,
+  "overview_params": 117700,
+  "params_exact": true,
+  "nodes": 78,
+  "edges": 83,
+  "overview_nodes": 4,
+  "overview_edges": 3,
+  "unresolved_edges": 0,
+  "rust_errors": 0,
+  "deterministic": true,
+  "extract_ms": 225.8,
+  "overview_svg_bytes": 4481,
+  "detailed_svg_bytes": 70863,
+  "xml_valid": true
+}

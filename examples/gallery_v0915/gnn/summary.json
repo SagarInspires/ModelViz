@@ -1,0 +1,94 @@
+{
+  "torch": "2.6.0+cpu",
+  "torch_geometric": "2.8.1",
+  "python": "3.13.17",
+  "models": [
+    {
+      "model": "gcn",
+      "class": "RealGCN",
+      "output_shape": [
+        4,
+        8
+      ],
+      "extraction_mode": "module_hierarchy_fallback",
+      "true_params": 808,
+      "ir_params": 808,
+      "overview_params": 808,
+      "params_exact": true,
+      "nodes": 5,
+      "edges": 6,
+      "node_names": [
+        "Input",
+        "conv1",
+        "relu",
+        "conv2",
+        "Output"
+      ],
+      "unresolved_edges": 6,
+      "rust_errors": 0,
+      "deterministic": true,
+      "extract_ms": 11.8,
+      "detailed_svg_bytes": 7448,
+      "overview_svg_bytes": 7448,
+      "xml_valid": true
+    },
+    {
+      "model": "gat",
+      "class": "RealGAT",
+      "output_shape": [
+        4,
+        4
+      ],
+      "extraction_mode": "module_hierarchy_fallback",
+      "true_params": 884,
+      "ir_params": 884,
+      "overview_params": 884,
+      "params_exact": true,
+      "nodes": 5,
+      "edges": 6,
+      "node_names": [
+        "Input",
+        "gat1",
+        "elu",
+        "gat2",
+        "Output"
+      ],
+      "unresolved_edges": 6,
+      "rust_errors": 0,
+      "deterministic": true,
+      "extract_ms": 28.3,
+      "detailed_svg_bytes": 7445,
+      "overview_svg_bytes": 7445,
+      "xml_valid": true
+    },
+    {
+      "model": "graphsage",
+      "class": "RealGraphSAGE",
+      "output_shape": [
+        4,
+        8
+      ],
+      "extraction_mode": "module_hierarchy_fallback",
+      "true_params": 1576,
+      "ir_params": 1576,
+      "overview_params": 1576,
+      "params_exact": true,
+      "nodes": 5,
+      "edges": 6,
+      "node_names": [
+        "Input",
+        "sage1",
+        "relu",
+        "sage2",
+        "Output"
+      ],
+      "unresolved_edges": 6,
+      "rust_errors": 0,
+      "deterministic": true,
+      "extract_ms": 5.1,
+      "detailed_svg_bytes": 7468,
+      "overview_svg_bytes": 7468,
+      "xml_valid": true
+    }
+  ]
+}

@@ -285,7 +285,7 @@ pub fn render_atlas_svg(graph: &ModelGraph) -> String {
             svg,
             "  <path d=\"M {scx:.1} {st:.1} C {scx:.1} {arc_y:.1}, {dcx:.1} {arc_y:.1}, {dcx:.1} {dt:.1}\" fill=\"none\" stroke=\"#B91C1C\" stroke-width=\"1.5\" stroke-dasharray=\"5,3\" marker-end=\"url(#atlas-skip)\"/>"
         );
-        let lbl = edge.label.as_deref().unwrap_or("identity");
+        let lbl = edge.label.as_deref().unwrap_or("skip");
         let _ = writeln!(
             svg,
             "  <text x=\"{:.1}\" y=\"{:.1}\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"9.5\" font-style=\"italic\" fill=\"#991B1B\">{}</text>",

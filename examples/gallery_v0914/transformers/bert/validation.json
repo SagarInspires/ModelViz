@@ -1,0 +1,21 @@
+{
+  "family": "transformers",
+  "model": "bert",
+  "class": "BertModel",
+  "extraction_mode": "torch_export",
+  "true_params": 108224,
+  "ir_params": 108224,
+  "overview_params": 108224,
+  "params_exact": true,
+  "nodes": 82,
+  "edges": 89,
+  "overview_nodes": 6,
+  "overview_edges": 7,
+  "unresolved_edges": 0,
+  "rust_errors": 0,
+  "deterministic": true,
+  "extract_ms": 1559.1,
+  "overview_svg_bytes": 6845,
+  "detailed_svg_bytes": 75417,
+  "xml_valid": true
+}

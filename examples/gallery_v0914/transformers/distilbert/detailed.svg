@@ -1,0 +1,477 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="7245" height="372" viewBox="0 0 7244.7 372.0" role="img" aria-label="DistilBertModel">
+  <defs>
+    <marker id="atlas-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#1E293B"/>
+    </marker>
+    <marker id="atlas-skip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+  <rect width="7244.7" height="372.0" fill="#FFFFFF"/>
+  <text x="32" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700" fill="#0F172A">DistilBertModel</text>
+  <text x="32" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-style="italic" fill="#475569">Stacked multi-head attention plates (Q/K/V) and residual blocks</text>
+  <path d="M 168.1 137.4 C 168.1 103.4, 458.4 103.4, 458.4 175.0" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#atlas-skip)"/>
+  <text x="313.2" y="99.4" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#991B1B">identity</text>
+  <path d="M 637.5 137.4 C 637.5 79.4, 4079.9 79.4, 4079.9 175.0" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#atlas-skip)"/>
+  <text x="2358.7" y="75.4" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#991B1B">identity</text>
+  <path d="M 4162.6 137.4 C 4162.6 67.4, 4645.6 67.4, 4645.6 175.0" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#atlas-skip)"/>
+  <text x="4404.1" y="63.4" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#991B1B">identity</text>
+  <path d="M 4728.4 137.4 C 4728.4 97.4, 6387.5 97.4, 6387.5 175.0" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#atlas-skip)"/>
+  <text x="5557.9" y="93.4" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#991B1B">identity</text>
+  <path d="M 6470.2 137.4 C 6470.2 85.4, 6953.2 85.4, 6953.2 175.0" fill="none" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#atlas-skip)"/>
+  <text x="6711.7" y="81.4" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#991B1B">identity</text>
+  <line x1="103.4" y1="190.0" x2="150.4" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="296.1" y1="190.0" x2="343.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="392.4" y1="190.0" x2="439.4" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="476.4" y1="190.0" x2="523.4" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="572.8" y1="190.0" x2="619.8" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="963.5" y1="190.0" x2="1010.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="1145.6" y1="190.0" x2="1192.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 734.1 142.6 C 734.1 113.4, 1289.6 113.4, 1289.6 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="1316.5" y1="190.0" x2="1363.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="1403.4" y1="190.0" x2="1450.4" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 832.2 142.6 C 832.2 97.4, 1545.8 97.4, 1545.8 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="1572.6" y1="190.0" x2="1619.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="1659.5" y1="190.0" x2="1706.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 1029.5 175.0 C 1029.5 81.4, 1806.6 81.4, 1806.6 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="1838.3" y1="190.0" x2="1885.3" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="1925.1" y1="190.0" x2="1972.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 1211.6 175.0 C 1211.6 65.2, 2072.3 65.2, 2072.3 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="2103.9" y1="190.0" x2="2150.9" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="2190.8" y1="190.0" x2="2237.8" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 1984.1 137.2 C 1984.1 113.2, 2339.4 113.2, 2339.4 137.2" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="2362.8" y1="190.0" x2="2409.8" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 637.5 137.4 C 637.5 92.1, 2517.1 92.1, 2517.1 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="2548.7" y1="190.0" x2="2595.7" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="2656.0" y1="190.0" x2="2703.0" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 637.5 137.4 C 637.5 75.4, 2819.7 75.4, 2819.7 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="2851.3" y1="190.0" x2="2898.3" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="2958.5" y1="190.0" x2="3005.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 637.5 137.4 C 637.5 59.4, 3122.2 59.4, 3122.2 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="3153.9" y1="190.0" x2="3200.9" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="3261.1" y1="190.0" x2="3308.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 2719.2 131.4 C 2719.2 107.4, 3504.1 107.4, 3504.1 146.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <path d="M 3021.7 131.4 C 3021.7 91.4, 3504.1 91.4, 3504.1 146.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="3360.1" y1="190.0" x2="3407.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 2421.8 132.1 C 2421.8 75.4, 3504.1 75.4, 3504.1 146.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="3615.0" y1="190.0" x2="3662.0" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="3713.9" y1="190.0" x2="3760.9" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="3821.2" y1="190.0" x2="3868.2" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="3917.5" y1="190.0" x2="3964.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4013.9" y1="190.0" x2="4060.9" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4097.9" y1="190.0" x2="4144.9" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4194.2" y1="190.0" x2="4241.2" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4290.6" y1="190.0" x2="4337.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4386.9" y1="190.0" x2="4433.9" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4483.3" y1="190.0" x2="4530.3" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4579.6" y1="190.0" x2="4626.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4663.6" y1="190.0" x2="4710.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4760.0" y1="190.0" x2="4807.0" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4856.3" y1="190.0" x2="4903.3" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="4963.6" y1="190.0" x2="5010.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 4728.4 137.4 C 4728.4 59.4, 5127.3 59.4, 5127.3 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="5158.9" y1="190.0" x2="5205.9" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="5266.1" y1="190.0" x2="5313.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 4728.4 137.4 C 4728.4 107.4, 5429.8 107.4, 5429.8 137.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="5461.5" y1="190.0" x2="5508.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="5568.7" y1="190.0" x2="5615.7" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 5026.8 131.4 C 5026.8 91.4, 5811.7 91.4, 5811.7 146.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <path d="M 5329.3 131.4 C 5329.3 75.4, 5811.7 75.4, 5811.7 146.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="5667.7" y1="190.0" x2="5714.7" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <path d="M 2421.8 132.1 C 2421.8 59.4, 5811.7 59.4, 5811.7 146.4" fill="none" stroke="#1E293B" stroke-width="1.25" marker-end="url(#atlas-arr)"/>
+  <line x1="5922.5" y1="190.0" x2="5969.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6021.5" y1="190.0" x2="6068.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6128.8" y1="190.0" x2="6175.8" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6225.1" y1="190.0" x2="6272.1" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6321.5" y1="190.0" x2="6368.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6405.5" y1="190.0" x2="6452.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6501.8" y1="190.0" x2="6548.8" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6598.2" y1="190.0" x2="6645.2" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6694.5" y1="190.0" x2="6741.5" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6790.9" y1="190.0" x2="6837.9" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6887.2" y1="190.0" x2="6934.2" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="6971.2" y1="190.0" x2="7018.2" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <line x1="7067.6" y1="190.0" x2="7114.6" y2="190.0" stroke="#1E293B" stroke-width="1.35" marker-end="url(#atlas-arr)"/>
+  <rect x="58.0" y="148.0" width="27.5" height="84.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="58.0,148.0 72.9,137.4 100.4,137.4 85.5,148.0" fill="#F1F5F9" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="85.5,148.0 100.4,137.4 100.4,221.4 85.5,232.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="77.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">input_ids</text>
+  <text x="77.7" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="154.4" y="148.0" width="27.5" height="84.0" fill="#FCA5A5" stroke="#7F1D1D" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="154.4,148.0 169.2,137.4 196.7,137.4 181.8,148.0" fill="#FECACA" stroke="#7F1D1D" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="181.8,148.0 196.7,137.4 196.7,221.4 181.8,232.0" fill="#F87171" stroke="#7F1D1D" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="174.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">embeddings.word_embeddings</text>
+  <text x="174.1" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="174.1" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">32.8K params</text>
+  <rect x="250.7" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="250.7,148.0 265.6,137.4 293.1,137.4 278.2,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="278.2,148.0 293.1,137.4 293.1,221.4 278.2,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="270.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">embeddings</text>
+  <text x="270.4" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="347.1" y="148.0" width="27.5" height="84.0" fill="#FCA5A5" stroke="#7F1D1D" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="347.1,148.0 361.9,137.4 389.4,137.4 374.5,148.0" fill="#FECACA" stroke="#7F1D1D" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="374.5,148.0 389.4,137.4 389.4,221.4 374.5,232.0" fill="#F87171" stroke="#7F1D1D" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="366.8" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">embeddings.position_embeddings</text>
+  <text x="366.8" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="366.8" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.1K params</text>
+  <circle cx="458.4" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="451.4" y1="190.0" x2="465.4" y2="190.0" stroke="#78350F" stroke-width="2.0"/>
+  <line x1="458.4" y1="183.0" x2="458.4" y2="197.0" stroke="#78350F" stroke-width="2.0"/>
+  <text x="458.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">embeddings</text>
+  <rect x="527.4" y="148.0" width="27.5" height="84.0" fill="#FDE68A" stroke="#78350F" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="527.4,148.0 542.3,137.4 569.8,137.4 554.9,148.0" fill="#FEF3C7" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="554.9,148.0 569.8,137.4 569.8,221.4 554.9,232.0" fill="#FCD34D" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="547.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">embeddings.LayerNorm</text>
+  <text x="547.1" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="547.1" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">128 params</text>
+  <rect x="623.8" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="623.8,148.0 638.6,137.4 666.1,137.4 651.2,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="651.2,148.0 666.1,137.4 666.1,221.4 651.2,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="643.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">embeddings.dropout</text>
+  <text x="643.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="720.1" y="154.0" width="28.0" height="72.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="720.1,154.0 736.2,142.6 764.2,142.6 748.1,154.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="748.1,154.0 764.2,142.6 764.2,214.6 748.1,226.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="740.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">arange</text>
+  <rect x="818.2" y="154.0" width="28.0" height="72.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="818.2,154.0 834.4,142.6 862.4,142.6 846.2,154.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="846.2,154.0 862.4,142.6 862.4,214.6 846.2,226.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="838.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">arange</text>
+  <rect x="916.4" y="154.0" width="28.0" height="72.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="916.4,154.0 932.5,142.6 960.5,142.6 944.4,154.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="944.4,154.0 960.5,142.6 960.5,214.6 944.4,226.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="936.9" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">arange</text>
+  <circle cx="1029.5" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="1022.5" y1="190.0" x2="1036.5" y2="190.0" stroke="#78350F" stroke-width="2.0"/>
+  <line x1="1029.5" y1="183.0" x2="1029.5" y2="197.0" stroke="#78350F" stroke-width="2.0"/>
+  <text x="1029.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Add (+)</text>
+  <rect x="1098.5" y="154.0" width="28.0" height="72.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1098.5,154.0 1114.6,142.6 1142.6,142.6 1126.5,154.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1126.5,154.0 1142.6,142.6 1142.6,214.6 1126.5,226.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1119.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">arange</text>
+  <circle cx="1211.6" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="1204.6" y1="190.0" x2="1218.6" y2="190.0" stroke="#78350F" stroke-width="2.0"/>
+  <line x1="1211.6" y1="183.0" x2="1211.6" y2="197.0" stroke="#78350F" stroke-width="2.0"/>
+  <text x="1211.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Add (+)</text>
+  <rect x="1280.6" y="148.0" width="18.0" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1280.6,148.0 1295.5,137.4 1313.5,137.4 1298.6,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1298.6,148.0 1313.5,137.4 1313.5,221.4 1298.6,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1295.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">unsqueeze</text>
+  <text x="1295.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1</text>
+  <rect x="1367.5" y="148.0" width="18.0" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1367.5,148.0 1382.4,137.4 1400.4,137.4 1385.5,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1385.5,148.0 1400.4,137.4 1400.4,221.4 1385.5,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1382.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">unsqueeze</text>
+  <text x="1382.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1</text>
+  <rect x="1454.4" y="168.0" width="16.0" height="44.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1454.4,168.0 1466.8,159.2 1482.8,159.2 1470.4,168.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1470.4,168.0 1482.8,159.2 1482.8,203.2 1470.4,212.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1467.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">unsqueeze</text>
+  <text x="1467.4" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1×1×1</text>
+  <rect x="1536.8" y="148.0" width="18.0" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1536.8,148.0 1551.6,137.4 1569.6,137.4 1554.8,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1554.8,148.0 1569.6,137.4 1569.6,221.4 1554.8,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1551.8" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">unsqueeze</text>
+  <text x="1551.8" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1</text>
+  <rect x="1623.6" y="148.0" width="18.0" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1623.6,148.0 1638.5,137.4 1656.5,137.4 1641.6,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1641.6,148.0 1656.5,137.4 1656.5,221.4 1641.6,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1638.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">unsqueeze</text>
+  <text x="1638.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1</text>
+  <rect x="1710.5" y="168.0" width="16.0" height="44.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1710.5,168.0 1722.9,159.2 1738.9,159.2 1726.5,168.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1726.5,168.0 1738.9,159.2 1738.9,203.2 1726.5,212.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1723.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">unsqueeze</text>
+  <text x="1723.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1×1×1</text>
+  <rect x="1792.9" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1792.9,148.0 1807.8,137.4 1835.3,137.4 1820.4,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1820.4,148.0 1835.3,137.4 1835.3,221.4 1820.4,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1812.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">unsqueeze</text>
+  <text x="1812.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="1889.3" y="148.0" width="18.0" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1889.3,148.0 1904.1,137.4 1922.1,137.4 1907.3,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1907.3,148.0 1922.1,137.4 1922.1,221.4 1907.3,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1904.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">unsqueeze</text>
+  <text x="1904.3" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1</text>
+  <rect x="1976.1" y="146.0" width="16.0" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="1976.1,146.0 1988.5,137.2 2004.5,137.2 1992.1,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="1992.1,146.0 2004.5,137.2 2004.5,225.2 1992.1,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="1989.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">unsqueeze</text>
+  <text x="1989.1" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×1×1</text>
+  <rect x="2058.5" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2058.5,148.0 2073.4,137.4 2100.9,137.4 2086.0,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2086.0,148.0 2100.9,137.4 2100.9,221.4 2086.0,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2078.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">unsqueeze</text>
+  <text x="2078.3" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="2154.9" y="148.0" width="18.0" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2154.9,148.0 2169.8,137.4 2187.8,137.4 2172.9,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2172.9,148.0 2187.8,137.4 2187.8,221.4 2172.9,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2169.9" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">unsqueeze</text>
+  <text x="2169.9" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1</text>
+  <rect x="2241.8" y="168.0" width="16.0" height="44.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2241.8,168.0 2261.4,154.1 2277.4,154.1 2257.8,168.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2257.8,168.0 2277.4,154.1 2277.4,198.1 2257.8,212.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2257.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">unsqueeze</text>
+  <text x="2257.7" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">1×12×1</text>
+  <rect x="2331.4" y="146.0" width="16.0" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2331.4,146.0 2343.8,137.2 2359.8,137.2 2347.4,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2347.4,146.0 2359.8,137.2 2359.8,225.2 2347.4,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2344.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">ge</text>
+  <text x="2344.4" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×1×1</text>
+  <rect x="2413.8" y="146.0" width="16.0" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2413.8,146.0 2433.4,132.1 2449.4,132.1 2429.8,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2429.8,146.0 2449.4,132.1 2449.4,220.1 2429.8,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2429.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">expand</text>
+  <text x="2429.7" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×12×1</text>
+  <rect x="2503.4" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2503.4,148.0 2518.3,137.4 2545.7,137.4 2530.9,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2530.9,148.0 2545.7,137.4 2545.7,221.4 2530.9,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2523.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.attention.q_lin</text>
+  <text x="2523.1" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="2523.1" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <rect x="2599.7" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2599.7,157.5 2620.3,142.9 2653.0,142.9 2632.4,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2632.4,157.5 2653.0,142.9 2653.0,207.9 2632.4,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2624.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.attention</text>
+  <text x="2624.4" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="2707.0" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2707.0,146.0 2727.5,131.4 2751.9,131.4 2731.4,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2731.4,146.0 2751.9,131.4 2751.9,219.4 2731.4,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2727.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.attention</text>
+  <text x="2727.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="2805.9" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2805.9,148.0 2820.8,137.4 2848.3,137.4 2833.4,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2833.4,148.0 2848.3,137.4 2848.3,221.4 2833.4,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2825.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.attention.k_lin</text>
+  <text x="2825.7" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="2825.7" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <rect x="2902.3" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="2902.3,157.5 2922.9,142.9 2955.5,142.9 2934.9,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="2934.9,157.5 2955.5,142.9 2955.5,207.9 2934.9,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="2926.9" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.attention</text>
+  <text x="2926.9" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="3009.5" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3009.5,146.0 3030.1,131.4 3054.5,131.4 3033.9,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3033.9,146.0 3054.5,131.4 3054.5,219.4 3033.9,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3030.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.attention</text>
+  <text x="3030.0" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="3108.5" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3108.5,148.0 3123.4,137.4 3150.9,137.4 3136.0,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3136.0,148.0 3150.9,137.4 3150.9,221.4 3136.0,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3128.2" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.attention.v_lin</text>
+  <text x="3128.2" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="3128.2" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <rect x="3204.9" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3204.9,157.5 3225.4,142.9 3258.1,142.9 3237.5,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3237.5,157.5 3258.1,142.9 3258.1,207.9 3237.5,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3229.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.attention</text>
+  <text x="3229.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="3312.1" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3312.1,146.0 3332.7,131.4 3357.1,131.4 3336.5,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3336.5,146.0 3357.1,131.4 3357.1,219.4 3336.5,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3332.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.attention</text>
+  <text x="3332.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="3413.1" y="156.0" width="186.0" height="66.0" rx="6" fill="#FED7AA" stroke="#7C2D12" stroke-width="1.15"/>
+  <rect x="3408.1" y="160.5" width="186.0" height="66.0" rx="6" fill="#FED7AA" stroke="#7C2D12" stroke-width="1.15"/>
+  <rect x="3403.1" y="165.0" width="186.0" height="66.0" rx="6" fill="#FDBA74" stroke="#7C2D12" stroke-width="1.15"/>
+  <line x1="3444.0" y1="231.0" x2="3444.0" y2="244.0" stroke="#7C2D12" stroke-width="1.2"/>
+  <text x="3444.0" y="255.0" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" font-weight="700" fill="#7C2D12">Q</text>
+  <line x1="3496.1" y1="231.0" x2="3496.1" y2="244.0" stroke="#7C2D12" stroke-width="1.2"/>
+  <text x="3496.1" y="255.0" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" font-weight="700" fill="#7C2D12">K</text>
+  <line x1="3548.2" y1="231.0" x2="3548.2" y2="244.0" stroke="#7C2D12" stroke-width="1.2"/>
+  <text x="3548.2" y="255.0" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" font-weight="700" fill="#7C2D12">V</text>
+  <text x="3496.1" y="192.7" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#431407">Multi-Head Attention</text>
+  <text x="3496.1" y="212.5" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#7C2D12">softmax(QK^T / sqrt(d_k)) V  (h=1)</text>
+  <text x="3510.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.attention</text>
+  <rect x="3666.0" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3666.0,146.0 3686.5,131.4 3710.9,131.4 3690.4,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3690.4,146.0 3710.9,131.4 3710.9,219.4 3690.4,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3686.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.attention</text>
+  <text x="3686.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="3764.9" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3764.9,157.5 3785.5,142.9 3818.2,142.9 3797.6,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3797.6,157.5 3818.2,142.9 3818.2,207.9 3797.6,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3789.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.attention</text>
+  <text x="3789.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="3872.2" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3872.2,148.0 3887.0,137.4 3914.5,137.4 3899.6,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3899.6,148.0 3914.5,137.4 3914.5,221.4 3899.6,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3891.9" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.attention</text>
+  <text x="3891.9" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="3968.5" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="3968.5,148.0 3983.4,137.4 4010.9,137.4 3996.0,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="3996.0,148.0 4010.9,137.4 4010.9,221.4 3996.0,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="3988.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.attention.out_lin</text>
+  <text x="3988.3" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="3988.3" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <circle cx="4079.9" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="4072.9" y1="190.0" x2="4086.9" y2="190.0" stroke="#78350F" stroke-width="2.0"/>
+  <line x1="4079.9" y1="183.0" x2="4079.9" y2="197.0" stroke="#78350F" stroke-width="2.0"/>
+  <text x="4079.9" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0</text>
+  <rect x="4148.9" y="148.0" width="27.5" height="84.0" fill="#FDE68A" stroke="#78350F" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4148.9,148.0 4163.7,137.4 4191.2,137.4 4176.3,148.0" fill="#FEF3C7" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4176.3,148.0 4191.2,137.4 4191.2,221.4 4176.3,232.0" fill="#FCD34D" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4168.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.sa_layer_norm</text>
+  <text x="4168.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="4168.6" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">128 params</text>
+  <rect x="4245.2" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4245.2,148.0 4260.1,137.4 4287.6,137.4 4272.7,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4272.7,148.0 4287.6,137.4 4287.6,221.4 4272.7,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4265.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.ffn.lin1</text>
+  <text x="4265.0" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="4265.0" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">8.3K params</text>
+  <rect x="4341.6" y="148.0" width="27.5" height="84.0" fill="#99F6E4" stroke="#115E59" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4341.6,148.0 4356.4,137.4 4383.9,137.4 4369.0,148.0" fill="#CCFBF1" stroke="#115E59" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4369.0,148.0 4383.9,137.4 4383.9,221.4 4369.0,232.0" fill="#5EEAD4" stroke="#115E59" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4361.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.ffn.activation</text>
+  <text x="4361.3" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="4437.9" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4437.9,148.0 4452.8,137.4 4480.3,137.4 4465.4,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4465.4,148.0 4480.3,137.4 4480.3,221.4 4465.4,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4457.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.ffn.lin2</text>
+  <text x="4457.7" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="4457.7" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">8.3K params</text>
+  <rect x="4534.3" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4534.3,148.0 4549.2,137.4 4576.6,137.4 4561.7,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4561.7,148.0 4576.6,137.4 4576.6,221.4 4561.7,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4554.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.ffn.dropout</text>
+  <text x="4554.0" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <circle cx="4645.6" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="4638.6" y1="190.0" x2="4652.6" y2="190.0" stroke="#78350F" stroke-width="2.0"/>
+  <line x1="4645.6" y1="183.0" x2="4645.6" y2="197.0" stroke="#78350F" stroke-width="2.0"/>
+  <text x="4645.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0</text>
+  <rect x="4714.6" y="148.0" width="27.5" height="84.0" fill="#FDE68A" stroke="#78350F" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4714.6,148.0 4729.5,137.4 4757.0,137.4 4742.1,148.0" fill="#FEF3C7" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4742.1,148.0 4757.0,137.4 4757.0,221.4 4742.1,232.0" fill="#FCD34D" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4734.4" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.0.output_layer_norm</text>
+  <text x="4734.4" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="4734.4" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">128 params</text>
+  <rect x="4811.0" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4811.0,148.0 4825.9,137.4 4853.3,137.4 4838.4,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4838.4,148.0 4853.3,137.4 4853.3,221.4 4838.4,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4830.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.attention.q_lin</text>
+  <text x="4830.7" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="4830.7" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <rect x="4907.3" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="4907.3,157.5 4927.9,142.9 4960.6,142.9 4940.0,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="4940.0,157.5 4960.6,142.9 4960.6,207.9 4940.0,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="4932.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.attention</text>
+  <text x="4932.0" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="5014.6" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5014.6,146.0 5035.1,131.4 5059.5,131.4 5039.0,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5039.0,146.0 5059.5,131.4 5059.5,219.4 5039.0,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5035.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.attention</text>
+  <text x="5035.1" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="5113.5" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5113.5,148.0 5128.4,137.4 5155.9,137.4 5141.0,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5141.0,148.0 5155.9,137.4 5155.9,221.4 5141.0,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5133.3" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.attention.k_lin</text>
+  <text x="5133.3" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="5133.3" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <rect x="5209.9" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5209.9,157.5 5230.5,142.9 5263.1,142.9 5242.5,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5242.5,157.5 5263.1,142.9 5263.1,207.9 5242.5,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5234.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.attention</text>
+  <text x="5234.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="5317.1" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5317.1,146.0 5337.7,131.4 5362.1,131.4 5341.5,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5341.5,146.0 5362.1,131.4 5362.1,219.4 5341.5,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5337.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.attention</text>
+  <text x="5337.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="5416.1" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5416.1,148.0 5431.0,137.4 5458.5,137.4 5443.6,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5443.6,148.0 5458.5,137.4 5458.5,221.4 5443.6,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5435.8" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.attention.v_lin</text>
+  <text x="5435.8" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="5435.8" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <rect x="5512.5" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5512.5,157.5 5533.0,142.9 5565.7,142.9 5545.1,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5545.1,157.5 5565.7,142.9 5565.7,207.9 5545.1,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5537.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.attention</text>
+  <text x="5537.1" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="5619.7" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5619.7,146.0 5640.3,131.4 5664.7,131.4 5644.1,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5644.1,146.0 5664.7,131.4 5664.7,219.4 5644.1,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5640.2" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.attention</text>
+  <text x="5640.2" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="5720.7" y="156.0" width="186.0" height="66.0" rx="6" fill="#FED7AA" stroke="#7C2D12" stroke-width="1.15"/>
+  <rect x="5715.7" y="160.5" width="186.0" height="66.0" rx="6" fill="#FED7AA" stroke="#7C2D12" stroke-width="1.15"/>
+  <rect x="5710.7" y="165.0" width="186.0" height="66.0" rx="6" fill="#FDBA74" stroke="#7C2D12" stroke-width="1.15"/>
+  <line x1="5751.6" y1="231.0" x2="5751.6" y2="244.0" stroke="#7C2D12" stroke-width="1.2"/>
+  <text x="5751.6" y="255.0" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" font-weight="700" fill="#7C2D12">Q</text>
+  <line x1="5803.7" y1="231.0" x2="5803.7" y2="244.0" stroke="#7C2D12" stroke-width="1.2"/>
+  <text x="5803.7" y="255.0" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" font-weight="700" fill="#7C2D12">K</text>
+  <line x1="5855.7" y1="231.0" x2="5855.7" y2="244.0" stroke="#7C2D12" stroke-width="1.2"/>
+  <text x="5855.7" y="255.0" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" font-weight="700" fill="#7C2D12">V</text>
+  <text x="5803.7" y="192.7" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#431407">Multi-Head Attention</text>
+  <text x="5803.7" y="212.5" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-style="italic" fill="#7C2D12">softmax(QK^T / sqrt(d_k)) V  (h=1)</text>
+  <text x="5817.7" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.attention</text>
+  <rect x="5973.5" y="146.0" width="24.4" height="88.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="5973.5,146.0 5994.1,131.4 6018.5,131.4 5997.9,146.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="5997.9,146.0 6018.5,131.4 6018.5,219.4 5997.9,234.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="5994.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.attention</text>
+  <text x="5994.0" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12×16×4</text>
+  <rect x="6072.5" y="157.5" width="32.6" height="65.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="6072.5,157.5 6093.1,142.9 6125.8,142.9 6105.2,157.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6105.2,157.5 6125.8,142.9 6125.8,207.9 6105.2,222.5" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6097.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.attention</text>
+  <text x="6097.1" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">4×16×12</text>
+  <rect x="6179.8" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="6179.8,148.0 6194.6,137.4 6222.1,137.4 6207.2,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6207.2,148.0 6222.1,137.4 6222.1,221.4 6207.2,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6199.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.attention</text>
+  <text x="6199.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="6276.1" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="6276.1,148.0 6291.0,137.4 6318.5,137.4 6303.6,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6303.6,148.0 6318.5,137.4 6318.5,221.4 6303.6,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6295.8" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.attention.out_lin</text>
+  <text x="6295.8" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="6295.8" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">4.2K params</text>
+  <circle cx="6387.5" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="6380.5" y1="190.0" x2="6394.5" y2="190.0" stroke="#78350F" stroke-width="2.0"/>
+  <line x1="6387.5" y1="183.0" x2="6387.5" y2="197.0" stroke="#78350F" stroke-width="2.0"/>
+  <text x="6387.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1</text>
+  <rect x="6456.5" y="148.0" width="27.5" height="84.0" fill="#FDE68A" stroke="#78350F" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="6456.5,148.0 6471.3,137.4 6498.8,137.4 6483.9,148.0" fill="#FEF3C7" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6483.9,148.0 6498.8,137.4 6498.8,221.4 6483.9,232.0" fill="#FCD34D" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6476.2" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.sa_layer_norm</text>
+  <text x="6476.2" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="6476.2" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">128 params</text>
+  <rect x="6552.8" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="6552.8,148.0 6567.7,137.4 6595.2,137.4 6580.3,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6580.3,148.0 6595.2,137.4 6595.2,221.4 6580.3,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6572.5" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.ffn.lin1</text>
+  <text x="6572.5" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="6572.5" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">8.3K params</text>
+  <rect x="6649.2" y="148.0" width="27.5" height="84.0" fill="#99F6E4" stroke="#115E59" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="6649.2,148.0 6664.0,137.4 6691.5,137.4 6676.6,148.0" fill="#CCFBF1" stroke="#115E59" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6676.6,148.0 6691.5,137.4 6691.5,221.4 6676.6,232.0" fill="#5EEAD4" stroke="#115E59" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6668.9" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.ffn.activation</text>
+  <text x="6668.9" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <rect x="6745.5" y="148.0" width="27.5" height="84.0" fill="#6EE7B7" stroke="#065F46" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="6745.5,148.0 6760.4,137.4 6787.9,137.4 6773.0,148.0" fill="#A7F3D0" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6773.0,148.0 6787.9,137.4 6787.9,221.4 6773.0,232.0" fill="#34D399" stroke="#065F46" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6765.2" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.ffn.lin2</text>
+  <text x="6765.2" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="6765.2" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">8.3K params</text>
+  <rect x="6841.9" y="148.0" width="27.5" height="84.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="6841.9,148.0 6856.7,137.4 6884.2,137.4 6869.3,148.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="6869.3,148.0 6884.2,137.4 6884.2,221.4 6869.3,232.0" fill="#94A3B8" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="6861.6" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.ffn.dropout</text>
+  <text x="6861.6" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <circle cx="6953.2" cy="190.0" r="14" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+  <line x1="6946.2" y1="190.0" x2="6960.2" y2="190.0" stroke="#78350F" stroke-width="2.0"/>
+  <line x1="6953.2" y1="183.0" x2="6953.2" y2="197.0" stroke="#78350F" stroke-width="2.0"/>
+  <text x="6953.2" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1</text>
+  <rect x="7022.2" y="148.0" width="27.5" height="84.0" fill="#FDE68A" stroke="#78350F" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="7022.2,148.0 7037.1,137.4 7064.6,137.4 7049.7,148.0" fill="#FEF3C7" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="7049.7,148.0 7064.6,137.4 7064.6,221.4 7049.7,232.0" fill="#FCD34D" stroke="#78350F" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="7042.0" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">transformer.layer.1.output_layer_norm</text>
+  <text x="7042.0" y="315" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#334155">12</text>
+  <text x="7042.0" y="329" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-style="italic" fill="#64748B">128 params</text>
+  <rect x="7118.6" y="154.0" width="28.0" height="72.0" fill="#E2E8F0" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="7118.6,154.0 7134.7,142.6 7162.7,142.6 7146.6,154.0" fill="#F1F5F9" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <polygon points="7146.6,154.0 7162.7,142.6 7162.7,214.6 7146.6,226.0" fill="#CBD5E1" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+  <text x="7139.1" y="300" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Output</text>
+  <text x="3622.3" y="356" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" fill="#0F172A">Figure 1: DistilBertModel (72 nodes, 103.9K params).</text>
+</svg>

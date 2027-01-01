@@ -1,0 +1,10 @@
+{
+  "model": "vit_image_classification",
+  "class": "ViTForImageClassification",
+  "input_shape": [
+    1,
+    3,
+    64,
+    64
+  ]
+}

@@ -31,7 +31,7 @@ try:
 
     __version__ = _pkg_version("modelviz")
 except Exception:
-    __version__ = "0.9.8"
+    __version__ = "0.9.20"
 
 __all__ = [
     "BackendError",
