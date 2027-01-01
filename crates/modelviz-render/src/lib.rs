@@ -4,11 +4,13 @@
 
 pub mod compare;
 pub mod html;
+pub mod paper;
 pub mod svg;
 pub mod theme;
 
 pub use compare::render_comparison_svg;
 pub use html::render_html;
+pub use paper::render_paper_svg;
 pub use svg::{render_svg, render_svg_with_layout, xml_escape, RenderOptions};
 pub use theme::{Theme, VisualStyle};
 

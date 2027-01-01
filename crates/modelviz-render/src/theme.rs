@@ -7,6 +7,8 @@ use modelviz_core::{EdgeKind, NodeCategory};
 pub enum VisualStyle {
     /// Clean, restrained Nature/IEEE scientific figure style.
     Scientific,
+    /// NeurIPS / ICML vertical orthogonal diagram (*Attention Is All You Need* style).
+    Paper,
     /// Precise engineering diagram with subtle grid and explicit annotations.
     Technical,
     /// Sleek modern dark canvas with 3D-inspired stacked blocks and soft gradients.
@@ -18,7 +20,8 @@ impl VisualStyle {
     #[must_use]
     pub fn parse(s: &str) -> Option<Self> {
         match s.to_ascii_lowercase().as_str() {
-            "scientific" | "sci" | "paper" => Some(Self::Scientific),
+            "paper" | "neurips" | "icml" | "vaswani" => Some(Self::Paper),
+            "scientific" | "sci" => Some(Self::Scientific),
             "technical" | "tech" | "blueprint" => Some(Self::Technical),
             "modern" | "dark" | "3d" => Some(Self::Modern),
             _ => None,
@@ -30,6 +33,7 @@ impl VisualStyle {
     pub const fn label(self) -> &'static str {
         match self {
             Self::Scientific => "scientific",
+            Self::Paper => "paper",
             Self::Technical => "technical",
             Self::Modern => "modern",
         }
@@ -76,7 +80,7 @@ impl Theme {
     #[must_use]
     pub const fn for_style(style: VisualStyle) -> Self {
         match style {
-            VisualStyle::Scientific => Self {
+            VisualStyle::Scientific | VisualStyle::Paper => Self {
                 style,
                 bg: "#FFFFFF",
                 surface: "#F8FAFC",

@@ -1,7 +1,12 @@
 """Analysis & deep visualization modules for ModelViz 0.4."""
 
 from .activations import ActivationRecord, capture_activations, render_activations_svg
-from .attention import AttentionRecord, capture_attention, render_attention_svg
+from .attention import (
+    AttentionRecord,
+    capture_attention,
+    render_attention_arcs_svg,
+    render_attention_svg,
+)
 from .composer import FigureComposer, FigurePanel
 from .interpretability import (
     AttributionResult,
@@ -28,6 +33,7 @@ __all__ = [
     "compute_input_saliency_tensor",
     "compute_integrated_gradients",
     "render_activations_svg",
+    "render_attention_arcs_svg",
     "render_attention_svg",
     "render_attribution_svg",
     "render_parameter_analysis_svg",

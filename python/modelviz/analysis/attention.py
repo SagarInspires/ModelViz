@@ -169,3 +169,91 @@ def render_attention_svg(
 
     parts.append("</svg>\n")
     return "".join(parts)
+
+
+_HEAD_COLORS = [
+    "#7C3AED",
+    "#2563EB",
+    "#059669",
+    "#DC2626",
+    "#D97706",
+    "#0891B2",
+    "#DB2777",
+    "#4F46E5",
+]
+
+
+def render_attention_arcs_svg(
+    model_name: str,
+    record: AttentionRecord,
+    *,
+    tokens: list[str] | None = None,
+    head_indices: list[int] | None = None,
+    min_weight: float = 0.06,
+) -> str:
+    """Renders Vaswani et al. (2017) Figures 3–5 style bipartite attention arcs.
+
+    Left column: query tokens. Right column: key tokens. Line opacity is
+    proportional to the real attention weight; color identifies each head.
+    """
+    n_tok = len(record.matrices[0]) if record.matrices else 0
+    if n_tok == 0:
+        return (
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="100" viewBox="0 0 520 100">'
+            f'<rect width="520" height="100" fill="#FFFFFF"/></svg>\n'
+        )
+    tok_labels = tokens[:n_tok] if tokens and len(tokens) >= n_tok else [f"t{i}" for i in range(n_tok)]
+    heads = head_indices if head_indices is not None else list(range(len(record.matrices)))
+
+    row_h = 22.0
+    top_pad = 58.0
+    left_x = 128.0
+    right_x = 352.0
+    width = 480.0
+    height = top_pad + n_tok * row_h + 44.0
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" height="{height:.0f}" viewBox="0 0 {width:.0f} {height:.0f}">',
+        f'<rect width="{width:.0f}" height="{height:.0f}" fill="#FFFFFF"/>',
+        f'<text x="24" y="28" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#111827">'
+        f'{xml_escape(record.layer_name)} — Attention Flow</text>',
+        f'<text x="24" y="44" font-family="Georgia,serif" font-size="10.5" font-style="italic" fill="#4B5563">'
+        f'Opacity ∝ attention weight · Color = head ({len(heads)} shown)</text>',
+    ]
+
+    # Weighted bipartite lines (drawn behind labels)
+    for hi in heads:
+        if hi < 0 or hi >= len(record.matrices):
+            continue
+        color = _HEAD_COLORS[hi % len(_HEAD_COLORS)]
+        mat = record.matrices[hi]
+        for q_idx, row in enumerate(mat):
+            y1 = top_pad + q_idx * row_h
+            for k_idx, w in enumerate(row):
+                if w < min_weight:
+                    continue
+                y2 = top_pad + k_idx * row_h
+                alpha = min(0.95, max(0.08, float(w) * 1.4))
+                sw = 0.8 + min(2.6, float(w) * 3.0)
+                parts.append(
+                    f'<line x1="{left_x:.1f}" y1="{y1:.1f}" x2="{right_x:.1f}" y2="{y2:.1f}" '
+                    f'stroke="{color}" stroke-opacity="{alpha:.2f}" stroke-width="{sw:.2f}"/>'
+                )
+
+    # Token columns (left query, right key)
+    for i, tok in enumerate(tok_labels):
+        y = top_pad + i * row_h + 4.0
+        parts.append(
+            f'<text x="{left_x - 8:.1f}" y="{y:.1f}" text-anchor="end" font-family="Georgia,serif" font-size="11" fill="#111827">{xml_escape(tok)}</text>'
+        )
+        parts.append(
+            f'<text x="{right_x + 8:.1f}" y="{y:.1f}" text-anchor="start" font-family="Georgia,serif" font-size="11" fill="#111827">{xml_escape(tok)}</text>'
+        )
+
+    cap_y = height - 16.0
+    parts.append(
+        f'<text x="{width * 0.5:.1f}" y="{cap_y:.1f}" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#111827">'
+        f'Figure: {xml_escape(model_name)} self-attention arcs (Vaswani et al., 2017 style).</text>'
+    )
+    parts.append("</svg>\n")
+    return "".join(parts)

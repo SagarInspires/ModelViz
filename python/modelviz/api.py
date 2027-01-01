@@ -37,7 +37,7 @@ from .backend import compare_ir_via_rust, render_ir_via_rust, validate_ir_via_ru
 from .exceptions import ExtractionError
 from .ir import ModelIR
 
-StyleName = Literal["modern", "scientific", "technical"]
+StyleName = Literal["paper", "modern", "scientific", "technical"]
 OutputFormat = Literal["svg", "html", "json"]
 
 

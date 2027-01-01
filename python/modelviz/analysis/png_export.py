@@ -129,15 +129,23 @@ def _render_with_pillow(svg: str, *, scale: float = 2.0) -> bytes:
             if stroke:
                 sw = max(1, int(round(float(elem.attrib.get("stroke-width", 1)) * sx)))
                 draw.line([(x1, y1), (x2, y2)], fill=stroke, width=sw)
+                if "marker-end" in elem.attrib:
+                    import math
+
+                    ang = math.atan2(y2 - y1, x2 - x1)
+                    ah = 7.0 * sx
+                    p1 = (x2 - ah * math.cos(ang - 0.42), y2 - ah * math.sin(ang - 0.42))
+                    p2 = (x2 - ah * math.cos(ang + 0.42), y2 - ah * math.sin(ang + 0.42))
+                    draw.polygon([(x2, y2), p1, p2], fill=stroke)
         elif tag == "path":
             stroke = _parse_color(elem.attrib.get("stroke"))
             d = elem.attrib.get("d", "")
             if stroke and d:
                 sw = max(1, int(round(float(elem.attrib.get("stroke-width", 1.2)) * sx)))
                 nums = [float(v) for v in _NUM_RE.findall(d)]
+                pts: list[tuple[float, float]] = []
                 if "C" in d and len(nums) >= 8:
                     x0, y0, c1x, c1y, c2x, c2y, x3, y3 = nums[:8]
-                    pts = []
                     for step in range(21):
                         t = step / 20.0
                         mt = 1.0 - t
@@ -148,6 +156,16 @@ def _render_with_pillow(svg: str, *, scale: float = 2.0) -> bytes:
                 elif len(nums) >= 4:
                     pts = [(ox + nums[i] * sx, oy + nums[i + 1] * sy) for i in range(0, len(nums) - 1, 2)]
                     draw.line(pts, fill=stroke, width=sw)
+                if "marker-end" in elem.attrib and len(pts) >= 2:
+                    import math
+
+                    x1, y1 = pts[-2]
+                    x2, y2 = pts[-1]
+                    ang = math.atan2(y2 - y1, x2 - x1)
+                    ah = 7.0 * sx
+                    p1 = (x2 - ah * math.cos(ang - 0.42), y2 - ah * math.sin(ang - 0.42))
+                    p2 = (x2 - ah * math.cos(ang + 0.42), y2 - ah * math.sin(ang + 0.42))
+                    draw.polygon([(x2, y2), p1, p2], fill=stroke)
         elif tag == "text":
             txt = "".join(elem.itertext()).strip()
             if txt:
