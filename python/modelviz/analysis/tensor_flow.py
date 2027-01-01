@@ -37,12 +37,12 @@ def render_tensor_flow_svg(
             f'No tensor shape metadata available (supply input_data to capture runtime shapes).</text></svg>\n'
         )
 
-    bar_w = 88.0
-    gap = 26.0
+    bar_w = 104.0
+    gap = 28.0
     header_h = 74.0
-    base_y = 248.0
-    width = max(780.0, 56.0 + len(items) * (bar_w + gap))
-    height = 316.0
+    base_y = 252.0
+    width = max(840.0, 56.0 + len(items) * (bar_w + gap))
+    height = 326.0
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" height="{height:.0f}" viewBox="0 0 {width:.0f} {height:.0f}">',
@@ -71,9 +71,8 @@ def render_tensor_flow_svg(
         parts.append(
             f'<text x="{x + bar_w * 0.5:.1f}" y="{by - 8:.1f}" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="{th.text}">{xml_escape(shape_s)}</text>'
         )
-        short = label if len(label) <= 13 else label[:12] + "…"
         parts.append(
-            f'<text x="{x + bar_w * 0.5:.1f}" y="{base_y + 18:.1f}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="600" fill="{th.text}">{xml_escape(short)}</text>'
+            f'<text x="{x + bar_w * 0.5:.1f}" y="{base_y + 18:.1f}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="600" fill="{th.text}">{xml_escape(label)}</text>'
         )
         parts.append(
             f'<text x="{x + bar_w * 0.5:.1f}" y="{base_y + 34:.1f}" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9" fill="{th.muted}">{src}</text>'

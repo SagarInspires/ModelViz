@@ -10,6 +10,7 @@ from .interpretability import (
     compute_integrated_gradients,
     render_attribution_svg,
 )
+from .overview import collapse_to_stage_overview
 from .parameters import render_parameter_analysis_svg
 from .tensor_flow import render_tensor_flow_svg
 
@@ -21,6 +22,7 @@ __all__ = [
     "FigurePanel",
     "capture_activations",
     "capture_attention",
+    "collapse_to_stage_overview",
     "compute_gradcam_or_saliency",
     "compute_input_saliency_tensor",
     "compute_integrated_gradients",

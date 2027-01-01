@@ -35,6 +35,29 @@ def _infer_family(model: Any) -> str:
     return "generic"
 
 
+def _estimate_module_flops(mod: Any, out_shape: tuple[int, ...] | None) -> int | None:
+    """Estimates FLOPs using the explicit convention ``FLOPs = 2 * MACs`` (1 mul + 1 add).
+
+    Returns ``None`` for unsupported layers or unknown output shapes (never fabricates).
+    """
+    cls_name = type(mod).__name__
+    if cls_name in {"Conv2d", "ConvTranspose2d"} and out_shape and len(out_shape) == 4:
+        b, c_out, h_out, w_out = out_shape
+        kh = mod.kernel_size[0] if isinstance(mod.kernel_size, tuple) else int(mod.kernel_size)
+        kw = mod.kernel_size[1] if isinstance(mod.kernel_size, tuple) else int(mod.kernel_size)
+        groups = max(int(getattr(mod, "groups", 1)), 1)
+        c_in = int(mod.in_channels)
+        macs = b * c_out * h_out * w_out * (c_in // groups) * kh * kw
+        return int(2 * macs)
+    if cls_name == "Linear" and out_shape:
+        tokens = 1
+        for d in out_shape[:-1]:
+            tokens *= max(int(d), 1)
+        macs = tokens * int(mod.in_features) * int(mod.out_features)
+        return int(2 * macs)
+    return None
+
+
 def _module_params(mod: Any, seen_ptrs: set[tuple[int, int]]) -> ParameterStats:
     total = 0
     trainable = 0
@@ -174,6 +197,10 @@ def extract_pytorch_model(
                     op_sig, op_type, extra = _map_module_op(mod)
                     params = _module_params(mod, seen_ptrs)
                     cov = "verified" if op_type != "custom" else "inferred"
+                    out_shape = out_specs[0].shape if out_specs else None
+                    flops = _estimate_module_flops(mod, out_shape)
+                    if flops is not None:
+                        extra["execution"] = {"flops": flops}
                 else:
                     op_sig, op_type, extra = target, "custom", {}
                     params = ParameterStats()

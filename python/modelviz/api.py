@@ -219,6 +219,7 @@ def visualize(
         FigureComposer,
         capture_activations,
         capture_attention,
+        collapse_to_stage_overview,
         compute_gradcam_or_saliency,
         render_activations_svg,
         render_attention_svg,
@@ -253,9 +254,21 @@ def visualize(
         act_records = capture_activations(model, input_data)
 
     if "architecture" in wanted:
-        arch_svg = render_ir_via_rust(ir_dict, style=style, fmt="svg")
-        files["01_architecture.svg"] = arch_svg
-        panels_html.append(f'<section class="panel"><h2>01 · Architecture</h2>{arch_svg}</section>')
+        overview_ir = collapse_to_stage_overview(ir)
+        if len(overview_ir.nodes) < len(ir.nodes):
+            overview_svg = render_ir_via_rust(overview_ir.to_dict(), style=style, fmt="svg")
+            detailed_svg = render_ir_via_rust(ir_dict, style=style, fmt="svg")
+            files["01_architecture.svg"] = overview_svg
+            files["01_architecture_detailed.svg"] = detailed_svg
+            panels_html.append(
+                f'<section class="panel"><h2>01 · Architecture Overview</h2>{overview_svg}</section>'
+            )
+        else:
+            arch_svg = render_ir_via_rust(ir_dict, style=style, fmt="svg")
+            files["01_architecture.svg"] = arch_svg
+            panels_html.append(
+                f'<section class="panel"><h2>01 · Architecture</h2>{arch_svg}</section>'
+            )
 
     if "activations" in wanted and act_records is not None:
         act_svg = render_activations_svg(ir.name, act_records, style=style)
